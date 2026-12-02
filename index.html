@@ -21136,7 +21136,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
 <script id="v116-history-date-order">
 function historyTime116(game) {
- const match = String(game && game.date || '').match(/(\d{4})[\/年-](\d{1,2})[\/月-](\d{1,2})(?:日)?(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+ const match = String(game && game.date || '').match(/(\d{4})[\/年-](\d{1,2})[\/月-](\d{1,2})(?:日)?(?:(?:\s+|T)(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
  if (!match) return 0;
  return Date.UTC(+match[1], +match[2]-1, +match[3], +(match[4] || 0), +(match[5] || 0), +(match[6] || 0));
 }
