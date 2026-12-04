@@ -5692,17 +5692,18 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       if (state.inputMode === "editRound") return value;
       return Math.abs(value) < 1000 ? value * 100 : value;
     }
-    function displayInputValue() {
-      if (state.inputBuffer) return state.inputBuffer;
-      const value = state.pointDrafts?.[state.currentInputIndex];
+    function formatPointDraft(value) {
       if (value == null) return "00";
       return state.inputMode === "editRound" ? String(value) : String(Math.round(value / 100));
+    }
+    function displayInputValue() {
+      if (state.inputBuffer) return state.inputBuffer;
+      return formatPointDraft(state.pointDrafts?.[state.currentInputIndex]);
     }
     function selectInputPlayer(index) {
       ensurePointDrafts();
       state.currentInputIndex = index;
-      const value = state.pointDrafts[index];
-      state.inputBuffer = value == null ? "00" : (state.inputMode === "editRound" ? String(value) : String(Math.round(value / 100)));
+      state.inputBuffer = formatPointDraft(state.pointDrafts[index]);
       save();
       renderInputs();
     }
@@ -5738,8 +5739,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       state.pointDrafts[state.currentInputIndex] = point;
       const next = state.pointDrafts.findIndex((value) => value == null);
       state.currentInputIndex = next >= 0 ? next : Math.min(state.currentInputIndex + 1, state.players.length - 1);
-      const currentDraft = state.pointDrafts[state.currentInputIndex];
-      state.inputBuffer = currentDraft == null ? "00" : (state.inputMode === "editRound" ? String(currentDraft) : String(Math.round(currentDraft / 100)));
+      state.inputBuffer = formatPointDraft(state.pointDrafts[state.currentInputIndex]);
       save();
       renderInputs();
     }
@@ -5772,8 +5772,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         state.pointDrafts = Array(state.players.length).fill(null);
       }
       state.currentInputIndex = 0;
-      const first = state.pointDrafts[0];
-      state.inputBuffer = first == null ? "00" : (state.inputMode === "editRound" ? String(first) : String(Math.round(first / 100)));
+      state.inputBuffer = formatPointDraft(state.pointDrafts[0]);
       state.bonusDrafts = {};
       save();
       renderInputs();
