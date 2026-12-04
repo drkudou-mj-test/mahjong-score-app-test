@@ -21049,10 +21049,16 @@ body.stats-landscape-mode #statsView .stats-scroll{
     }
   }
 
+  function historyScrollElements() {
+    return {
+      view: document.querySelector("#historyView"),
+      phone: document.querySelector(".phone")
+    };
+  }
+
   let historyScrollSnapshot = null;
   function readHistoryScroll() {
-    const view = document.querySelector("#historyView");
-    const phone = document.querySelector(".phone");
+    const { view, phone } = historyScrollElements();
     return {
       windowTop: Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0),
       viewTop: view ? view.scrollTop || 0 : 0,
@@ -21061,8 +21067,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
   }
   function writeHistoryScroll(snapshot) {
     if (!snapshot) return;
-    const view = document.querySelector("#historyView");
-    const phone = document.querySelector(".phone");
+    const { view, phone } = historyScrollElements();
     window.scrollTo({ top: snapshot.windowTop || 0, left: 0, behavior: "auto" });
     document.documentElement.scrollTop = snapshot.windowTop || 0;
     document.body.scrollTop = snapshot.windowTop || 0;
