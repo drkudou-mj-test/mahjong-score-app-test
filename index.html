@@ -3832,12 +3832,16 @@ body.stats-landscape-mode #statsView .stat-head{
     return (card.querySelector("span")?.textContent || "").trim() === TEXT.title;
   }
 
+  function splitItems(text){
+    return text.split("/").map((item) => item.trim()).filter(Boolean);
+  }
+
   function countItems(text){
     const raw = String(text || "").trim();
     const matches = Array.from(raw.matchAll(/(\d+)\s*\u56de/g));
     if (matches.length) return matches.reduce((total, match) => total + Number(match[1] || 0), 0);
     if (!raw || raw === "-") return 0;
-    return raw.split("/").map((item) => item.trim()).filter(Boolean).length;
+    return splitItems(raw).length;
   }
 
   function splitItem(item){
@@ -3857,7 +3861,7 @@ body.stats-landscape-mode #statsView .stat-head{
   }
 
   function openDetail(detail){
-    const items = String(detail || "").split("/").map((item) => item.trim()).filter(Boolean);
+    const items = splitItems(String(detail || ""));
     const html = `<div class="v90-yakuman-list">${items.map((item) => {
       const parsed = splitItem(item);
       const count = parsed.count ? `<span class="v90-yakuman-count">${esc(parsed.count)}</span>` : "";
