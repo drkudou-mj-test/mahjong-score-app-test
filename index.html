@@ -19233,7 +19233,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       svg.parentNode?.insertBefore(toolbar, svg);
     }
     const current = mode();
-    toolbar.innerHTML = MODES.map((item) => `<button class="v94-trend-mode ${item === current ? "active" : ""}" data-v94-trend-mode="${item}" type="button">${LABELS[item]}</button>`).join("");
+    toolbar.innerHTML = MODES.map((item) => `<button class="v94-trend-mode ${item === current ? "active" : ""}" data-v94-trend-mode="${item}" aria-pressed="${item === current}" type="button">${LABELS[item]}</button>`).join("");
   }
 
   function renderEnhancedTrend(){
