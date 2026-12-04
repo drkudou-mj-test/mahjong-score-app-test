@@ -21029,6 +21029,13 @@ body.stats-landscape-mode #statsView .stats-scroll{
     return null;
   }
 
+  function normalizeRoundExtra(extra) {
+    return {
+      yakitori: arr(extra && extra.yakitori).map(Number),
+      shugi: arr(extra && extra.shugi).map(Number)
+    };
+  }
+
   function isolateCurrentBonusFromHistory() {
     if (typeof state === "undefined" || !state) return;
     const game = currentHistoryGame();
@@ -21038,10 +21045,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     if (!Array.isArray(game.yakitoriRecords)) state.yakitoriRecords = [];
     if (!Array.isArray(game.streakRecords)) state.streakRecords = [];
     if (Array.isArray(game.roundExtras)) {
-      state.roundExtras = game.roundExtras.map((extra) => ({
-        yakitori: arr(extra && extra.yakitori).map(Number),
-        shugi: arr(extra && extra.shugi).map(Number)
-      }));
+      state.roundExtras = game.roundExtras.map(normalizeRoundExtra);
     }
   }
 
@@ -21112,10 +21116,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
         ...base,
         yakitoriRecords: arr(state && state.yakitoriRecords).map(clone),
         streakRecords: arr(state && state.streakRecords).map(clone),
-        roundExtras: arr(state && state.roundExtras).map((extra) => ({
-          yakitori: arr(extra && extra.yakitori).map(Number),
-          shugi: arr(extra && extra.shugi).map(Number)
-        }))
+        roundExtras: arr(state && state.roundExtras).map(normalizeRoundExtra)
       };
     };
     wrappedSummary.__v113Wrapped = true;
