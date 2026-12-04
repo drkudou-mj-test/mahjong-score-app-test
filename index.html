@@ -6826,7 +6826,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const resetPlayersBtn = $('#resetPlayersBtn');
       if (addRoundBtn) addRoundBtn.addEventListener('click', addRound);
       if (addPlayerBtn) addPlayerBtn.addEventListener('click', addPlayer);
-      if (newPlayerName) newPlayerName.addEventListener('keydown', (event) => { if (event.key === 'Enter') addPlayer(); });
+      if (newPlayerName) newPlayerName.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) addPlayer(); });
       if (sampleBtn) sampleBtn.addEventListener('click', () => {
         const sample = state.players.length === 3 ? [56300, 34200, 14500] : [42100, 28600, 20300, 9000];
         state.pointDrafts = state.players.map((_, index) => state.inputMode === 'editRound' ? Math.round((sample[index] || 0) / 1000) : (sample[index] || 0));
