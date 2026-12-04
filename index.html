@@ -4810,20 +4810,20 @@ body.stats-landscape-mode #statsView .stat-head{
 
     <section class="view" id="iconView">
       <div class="topbar">
-        <div class="title"><span id="iconPlayerTitle">&#12450;&#12452;&#12467;&#12531;&#36984;&#25246;</span></div>
-        <button class="rect" data-action="back" type="button">&#25147;&#12427;</button>
+        <div class="title"><span id="iconPlayerTitle">アイコン選択</span></div>
+        <button class="rect" data-action="back" type="button">戻る</button>
       </div>
       <div class="icon-picker-screen">
         <div class="icon-current-card">
           <span class="avatar icon-current-preview" id="iconCurrentPreview" aria-hidden="true"></span>
           <div>
             <div class="icon-current-name" id="iconCurrentName"></div>
-            <div class="icon-current-note">&#12450;&#12452;&#12467;&#12531;&#12434;&#12479;&#12483;&#12503;&#12375;&#12390;&#22793;&#26356;</div>
+            <div class="icon-current-note">アイコンをタップして変更</div>
           </div>
         </div>
-        <label class="wide-btn icon-add-btn" for="iconPhotoInput">iPhone&#12398;&#20889;&#30495;&#12363;&#12425;&#36861;&#21152;</label>
+        <label class="wide-btn icon-add-btn" for="iconPhotoInput">iPhoneの写真から追加</label>
         <input id="iconPhotoInput" class="icon-photo-input" type="file" accept="image/*">
-        <div class="icon-photo-note">&#30011;&#20687;&#12399;&#33258;&#21205;&#12391;256px&#12398;&#27491;&#26041;&#24418;&#12395;&#20999;&#12426;&#25244;&#12363;&#12428;&#12414;&#12377;&#12290;</div>
+        <div class="icon-photo-note">画像は自動で256pxの正方形に切り抜かれます。</div>
         <div class="icon-grid" id="iconGrid"></div>
       </div>
     </section>
@@ -5143,7 +5143,7 @@ body.stats-landscape-mode #statsView .stat-head{
           </label>
         </div>
         <label>共有プレビュー
-          <textarea class="share-box" id="sharePreview" readonly=""></textarea>
+          <textarea class="share-box" id="sharePreview" readonly></textarea>
         </label>
         <div class="form-actions">
           <button class="wide-btn" id="saveSettingsBtn">保存</button>
@@ -5173,7 +5173,7 @@ body.stats-landscape-mode #statsView .stat-head{
         <button data-action="clear">現在の対局を消去</button>
       </div>
     </div>
-    <div class="dramatic-confirm" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden="">
+    <div class="dramatic-confirm" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
       <div class="confirm-card">
         <div class="confirm-kicker">勝負の分岐点</div>
         <h2 class="confirm-title" id="confirmTitle"></h2>
