@@ -18999,8 +18999,12 @@ body.stats-landscape-mode #statsView .stats-scroll{
     });
   }
 
+  function builtinIconPath(number){
+    return `player-icons/icon-${String(number).padStart(2, "0")}.png`;
+  }
+
   function builtinIcon(index){
-    return `player-icons/icon-${String((index % 52) + 1).padStart(2, "0")}.png`;
+    return builtinIconPath((index % 52) + 1);
   }
 
   function iconFor(name, index){
@@ -19008,7 +19012,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     if (selectedId) {
       if (/^builtin-\d+$/.test(selectedId)) {
         const n = Math.max(1, Number(selectedId.replace("builtin-", "")) || 1);
-        return `player-icons/icon-${String(n).padStart(2, "0")}.png`;
+        return builtinIconPath(n);
       }
       if (/^original-\d+$/.test(selectedId) && typeof PLAYER_AVATAR_IMAGES !== "undefined" && Array.isArray(PLAYER_AVATAR_IMAGES)) {
         const n = Math.max(1, Number(selectedId.replace("original-", "")) || 1);
