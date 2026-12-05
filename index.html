@@ -19388,13 +19388,13 @@ body.stats-landscape-mode #statsView .stats-scroll{
 <script id="v95-custom-icon-delete-script">
 (function(){
   const TEXT = {
-    title: "\u30a2\u30a4\u30b3\u30f3\u3092\u524a\u9664",
-    message: "\u8ffd\u52a0\u3057\u305f\u30a2\u30a4\u30b3\u30f3\u3092\u524a\u9664\u3057\u307e\u3059\u304b\uff1f",
-    warning: "\u3053\u306e\u30a2\u30a4\u30b3\u30f3\u3092\u4f7f\u3063\u3066\u3044\u308b\u30d7\u30ec\u30a4\u30e4\u30fc\u306f\u521d\u671f\u30a2\u30a4\u30b3\u30f3\u306b\u623b\u308a\u307e\u3059\u3002",
-    ok: "\u524a\u9664",
-    cancel: "\u30ad\u30e3\u30f3\u30bb\u30eb",
-    deleted: "\u30a2\u30a4\u30b3\u30f3\u3092\u524a\u9664\u3057\u307e\u3057\u305f",
-    label: "\u524a\u9664"
+    title: "アイコンを削除",
+    message: "追加したアイコンを削除しますか？",
+    warning: "このアイコンを使っているプレイヤーは初期アイコンに戻ります。",
+    ok: "削除",
+    cancel: "キャンセル",
+    deleted: "アイコンを削除しました",
+    label: "削除"
   };
 
   function isCustomIconId(id){
@@ -19422,7 +19422,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       button.type = "button";
       button.dataset.v95DeleteIcon = id;
       button.setAttribute("aria-label", TEXT.label);
-      button.textContent = "\u00d7";
+      button.textContent = "×";
       wrap.appendChild(button);
     });
   }
@@ -20076,9 +20076,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const cells = Array.from(grid.querySelectorAll(":scope > .stat-cell"));
     if (!heads.length || !cells.length) return;
     const labels = heads.map((head) => (head.textContent || "").replace(/\s+/g, ""));
-    const scoreIndex = labels.indexOf("\u30b9\u30b3\u30a2");
-    const totalIndex = labels.indexOf("\u5408\u8a08\u30b9\u30b3\u30a2");
-    const incomeIndex = labels.indexOf("\u53ce\u652f");
+    const scoreIndex = labels.indexOf("スコア");
+    const totalIndex = labels.indexOf("合計スコア");
+    const incomeIndex = labels.indexOf("収支");
     if (totalIndex < 0 || incomeIndex < 0) return;
     const order = [totalIndex, incomeIndex].concat(
       labels.map((_, index) => index).filter((index) => ![scoreIndex, totalIndex, incomeIndex].includes(index))
