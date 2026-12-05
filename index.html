@@ -11397,11 +11397,15 @@ body.stats-v59-landscape #statsView.view.active{
     `);
   };
 
+  function v62ExportYakumanMoney(game, records){
+    return records.length ? v62YakumanIncome(records, game.names || []) : v62SumRows(game.roundExtras || [], 'shugi', game.names || []);
+  }
+
   shareText = function(game = currentGameSummary()){
     const lines = [`${state.appName || '麻雀集計'} 結果`, game.date];
     const yakitori = v62YakitoriStats(game);
     const records = v62YakumanRecords(game);
-    const yakumanMoney = records.length ? v62YakumanIncome(records, game.names || []) : v62SumRows(game.roundExtras || [], 'shugi', game.names || []);
+    const yakumanMoney = v62ExportYakumanMoney(game, records);
     (game.names || state.players || []).forEach((name, index) => {
       const score = Number(game.score && game.score[index] || 0);
       const chips = Number(game.chips && game.chips[index] || 0);
@@ -11422,7 +11426,7 @@ body.stats-v59-landscape #statsView.view.active{
       const ranks = v62Ranks(game.score || []);
       const yakitori = v62YakitoriStats(game);
       const records = v62YakumanRecords(game);
-      const yakumanMoney = records.length ? v62YakumanIncome(records, game.names || []) : v62SumRows(game.roundExtras || [], 'shugi', game.names || []);
+      const yakumanMoney = v62ExportYakumanMoney(game, records);
       const recordsText = records.map((record, i) => `${i + 1}. ${v62YakumanText(record, game.names || [])}`).join(' / ');
       (game.names || []).forEach((name, index) => {
         const score = Number(game.score && game.score[index] || 0);
