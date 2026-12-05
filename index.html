@@ -17863,16 +17863,16 @@ body.stats-landscape-mode #statsView .stats-scroll{
   });
 
   const TEXT = {
-    iconTitle: "\u30a2\u30a4\u30b3\u30f3\u9078\u629e",
-    changed: "\u30a2\u30a4\u30b3\u30f3\u3092\u5909\u66f4\u3057\u307e\u3057\u305f",
-    added: "\u5199\u771f\u3092\u30a2\u30a4\u30b3\u30f3\u306b\u8ffd\u52a0\u3057\u307e\u3057\u305f",
-    failed: "\u5199\u771f\u306e\u8aad\u307f\u8fbc\u307f\u306b\u5931\u6557\u3057\u307e\u3057\u305f",
-    custom: "\u8ffd\u52a0",
-    choose: "\u30a2\u30a4\u30b3\u30f3\u3092\u9078\u3076",
-    selected: "\u8a2d\u5b9a\u4e2d",
-    rename: "\u540d\u524d\u5909\u66f4",
-    renamePrompt: "\u30a2\u30a4\u30b3\u30f3\u306e\u540d\u524d",
-    renamed: "\u30a2\u30a4\u30b3\u30f3\u540d\u3092\u5909\u66f4\u3057\u307e\u3057\u305f"
+    iconTitle: "アイコン選択",
+    changed: "アイコンを変更しました",
+    added: "写真をアイコンに追加しました",
+    failed: "写真の読み込みに失敗しました",
+    custom: "追加",
+    choose: "アイコンを選ぶ",
+    selected: "設定中",
+    rename: "名前変更",
+    renamePrompt: "アイコンの名前",
+    renamed: "アイコン名を変更しました"
   };
 
   const escapeText = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -17916,8 +17916,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
       .map((src, index) => ({
         id: `original-${String(index + 1).padStart(2, "0")}`,
         src,
-        label: `\u5143 ${String(index + 1).padStart(2, "0")}`,
-        team: "\u5143\u30a2\u30a4\u30b3\u30f3"
+        label: `元 ${String(index + 1).padStart(2, "0")}`,
+        team: "元アイコン"
       }));
     const customIcons = (state.customPlayerIcons || []).map((icon, index) => ({
       ...icon,
