@@ -20960,9 +20960,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
   }
 
   function afterAdd111(){
-    setTimeout(scrollYakitoriLast111, 0);
-    setTimeout(scrollYakitoriLast111, 80);
-    setTimeout(scrollYakitoriLast111, 180);
+    for (const delay of [0, 80, 180]) {
+      setTimeout(scrollYakitoriLast111, delay);
+    }
   }
 
   ["pointerdown", "touchstart", "click"].forEach((eventName) => {
