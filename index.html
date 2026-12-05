@@ -17083,7 +17083,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
         <div class="v77-rule-note">この対局詳細から、スコア単価・チップ単価・場代・持ち点・返し点・ウマを変更できます。保存すると現在の集計表示に反映します。</div>
         <div class="v77-rule-grid">
           <label>スコア単価<input id="v77ScoreRate" type="number" inputmode="numeric" enterkeyhint="next" value="${esc77(state.scoreRate ?? 30)}"></label>
-          <label>チップ単価<input id="v77ChipRate" type="number" inputmode="numeric" value="${esc77(state.chipRate ?? 100)}"></label>
+          <label>チップ単価<input id="v77ChipRate" type="number" inputmode="numeric" enterkeyhint="next" value="${esc77(state.chipRate ?? 100)}"></label>
           <label>場代<input id="v77TableFee" type="number" inputmode="numeric" value="${esc77(state.tableFee ?? 0)}"></label>
           <label>開始持ち点<input id="v77StartPoint" type="number" inputmode="numeric" value="${esc77(state.startPoint ?? 25000)}"></label>
           <label>返し点<input id="v77ReturnPoint" type="number" inputmode="numeric" value="${esc77(state.returnPoint ?? 30000)}"></label>
