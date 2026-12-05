@@ -19973,10 +19973,11 @@ body.stats-landscape-mode #statsView .stats-scroll{
       const y = (value) => top + (max - value) / range * plotH;
       const x = (idx) => left + (idx / steps) * plotW;
       const zeroY = y(0);
+      const roundLabel = (idx) => idx === 0 ? "開始" : `${idx}回戦`;
 
       const roundTicks = Array.from({ length: steps + 1 }, (_, idx) => {
         const tx = x(idx);
-        const label = idx === 0 ? "開始" : `${idx}回戦`;
+        const label = roundLabel(idx);
         return `
           <line x1="${tx.toFixed(1)}" y1="${top}" x2="${tx.toFixed(1)}" y2="${height - bottom}" stroke="rgba(255,255,255,.10)" stroke-width="1"></line>
           <text x="${tx.toFixed(1)}" y="${height - 24}" fill="rgba(247,247,242,.76)" font-size="13" text-anchor="middle">${label}</text>
@@ -19987,7 +19988,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
         const color = colors[pi % colors.length];
         const pts = values.map((v, idx) => `${x(idx).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
         const dots = values.map((v, idx) => {
-          const title = `${names[pi] || ""} ${idx === 0 ? "開始" : `${idx}回戦`} ${fmtV100(v)}pt`;
+          const title = `${names[pi] || ""} ${roundLabel(idx)} ${fmtV100(v)}pt`;
           return `
             <circle cx="${x(idx).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${idx === values.length - 1 ? 5.2 : 4.1}" fill="${color}" stroke="#101010" stroke-width="2">
               <title>${escV100(title)}</title>
