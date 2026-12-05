@@ -7,9 +7,11 @@ const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
 
 const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+const multiplierDeclarations = html.match(/^    function normalizeYakumanMultiplier\(record\) \{\r?\n[^\r\n]+\r?\n    \}(?=\r?$)/gm) ?? [];
+assert.equal(multiplierDeclarations.length, 1);
 const names = Object.freeze(['A', 'B', 'C', 'D']);
 
-function loadCalculations(scriptId, bindingNames) {
+function loadCalculations(scriptId, bindingNames, dependencies = []) {
   const scripts = [...html.matchAll(new RegExp(`<script id="${scriptId}">([\\s\\S]*?)</script>`, 'g'))];
   assert.equal(scripts.length, 1, `${scriptId} のスクリプトは1つ必要`);
   const declarations = bindingNames.map((name) => {
@@ -19,12 +21,12 @@ function loadCalculations(scriptId, bindingNames) {
     return matches[0];
   });
   // ブラウザ用スクリプトは起動せず、精算関数と依存する宣言だけを実行する。
-  return runInNewContext(`${declarations.join('\n')}\n({ ${bindingNames.join(', ')} })`);
+  return runInNewContext(`${[...dependencies, ...declarations].join('\n')}\n({ ${bindingNames.join(', ')} })`);
 }
 
 const { yakumanIncome } = loadCalculations('v74-stats-yakuman-fixed-preview-script', [
-  'players', 'zeroRow', 'yakumanMultiplier', 'yakumanIncome',
-]);
+  'players', 'zeroRow', 'yakumanIncome',
+], multiplierDeclarations);
 const { yakitoriIncomeFromSelected, streakIncome } = loadCalculations('v68-yakitori-keypad-landscape-script', [
   'players', 'zeroRow', 'yakitoriIncomeFromSelected', 'streakRate', 'normalizeStreakCount', 'normalizeStreak', 'streakIncome',
 ]);

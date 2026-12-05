@@ -5565,6 +5565,10 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     }
 
 
+    function normalizeYakumanMultiplier(record) {
+      return Math.max(1, Number(record && (record.multiplier || record.double) || 1));
+    }
+
     function formatRoundedMoney(value) {
       return fmt(Math.round(Number(value || 0)));
     }
@@ -9960,14 +9964,13 @@ body.stats-virtual-landscape{
     });
     return total;
   }
-  function v58Multiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function v58RecordName(record){ return (record && record.yakumanName) ? String(record.yakumanName) : '役満'; }
   function v58YakumanRecords(game){ return Array.isArray(game && game.yakumanRecords) ? game.yakumanRecords : []; }
   function v58YakumanIncome(records, names){
     const total = (names || []).map(() => 0);
     (records || []).forEach((record) => {
       const winner = Number(record && record.winner);
-      const mul = v58Multiplier(record);
+      const mul = normalizeYakumanMultiplier(record);
       if (!Number.isInteger(winner) || winner < 0 || winner >= total.length) return;
       if (record && record.type === 'tsumo') {
         total.forEach((_, i) => {
@@ -9987,7 +9990,7 @@ body.stats-virtual-landscape{
   function v58YakumanText(record, names){
     const players = names || state.players || [];
     const winner = players[Number(record && record.winner)] || '-';
-    const mul = v58Multiplier(record);
+    const mul = normalizeYakumanMultiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
     const yaku = v58RecordName(record);
     if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${v58Money(2000 * mul)}円オール）`;
@@ -10359,7 +10362,6 @@ body.stats-v59-landscape #statsView.view.active{
   window.__mahjongV59PatchInstalled = true;
 
   function v59ZeroRow(names){ return (names || state.players || []).map(() => 0); }
-  function v59Multiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function v59YakumanRecords(game){ return Array.isArray(game && game.yakumanRecords) ? game.yakumanRecords : []; }
   function v59YakumanIncome(records, names){
     const players = names || state.players || [];
@@ -10368,7 +10370,7 @@ body.stats-v59-landscape #statsView.view.active{
       const winner = Number(record && record.winner);
       const type = record && record.type === 'tsumo' ? 'tsumo' : 'ron';
       const from = Number(record && record.from);
-      const mul = v59Multiplier(record);
+      const mul = normalizeYakumanMultiplier(record);
       if (!Number.isInteger(winner) || winner < 0 || winner >= players.length) return;
       if (type === 'tsumo') {
         const pay = 2000 * mul;
@@ -10385,7 +10387,7 @@ body.stats-v59-landscape #statsView.view.active{
   function v59YakumanText(record, names){
     const players = names || state.players || [];
     const winner = players[Number(record && record.winner)] || '-';
-    const mul = v59Multiplier(record);
+    const mul = normalizeYakumanMultiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
     const yaku = (record && (record.yakumanName || record.name)) || '役満';
     if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`;
@@ -10923,7 +10925,6 @@ body.stats-v59-landscape #statsView.view.active{
     state.roundExtras[last].yakitori = income;
     state.roundExtras[last].yakitoriSelected = (state.players || []).map((_, i) => !!selected[i]);
   }
-  function v61YakumanMultiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function v61YakumanIncome(records, names){
     const players = names || state.players || [];
     const total = players.map(() => 0);
@@ -10931,7 +10932,7 @@ body.stats-v59-landscape #statsView.view.active{
       const winner = Number(record && record.winner);
       const type = record && record.type === 'tsumo' ? 'tsumo' : 'ron';
       const from = Number(record && record.from);
-      const mul = v61YakumanMultiplier(record);
+      const mul = normalizeYakumanMultiplier(record);
       if (!Number.isInteger(winner) || winner < 0 || winner >= players.length) return;
       if (type === 'tsumo') {
         const pay = 2000 * mul;
@@ -11135,7 +11136,7 @@ body.stats-v59-landscape #statsView.view.active{
       lines.push('役満記録');
       records.forEach((record, i) => {
         const winner = (game.names || [])[Number(record.winner)] || '-';
-        const mul = v61YakumanMultiplier(record);
+        const mul = normalizeYakumanMultiplier(record);
         const prefix = mul >= 2 ? 'ダブル役満' : '役満';
         const yaku = record.yakumanName || record.name || '役満';
         if (record.type === 'tsumo') lines.push(`${i + 1}. ${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`);
@@ -11234,14 +11235,13 @@ body.stats-v59-landscape #statsView.view.active{
     });
     return { income, count, paid };
   }
-  function v62Multiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function v62YakumanRecords(game){ return Array.isArray(game && game.yakumanRecords) ? game.yakumanRecords : []; }
   function v62YakumanIncome(records, names){
     const players = names || [];
     const total = players.map(() => 0);
     (records || []).forEach((record) => {
       const winner = Number(record && record.winner);
-      const mul = v62Multiplier(record);
+      const mul = normalizeYakumanMultiplier(record);
       if (!Number.isInteger(winner) || winner < 0 || winner >= players.length) return;
       if (record && record.type === 'tsumo') {
         const pay = 2000 * mul;
@@ -11260,7 +11260,7 @@ body.stats-v59-landscape #statsView.view.active{
   function v62YakumanText(record, names){
     const players = names || [];
     const winner = players[Number(record && record.winner)] || '-';
-    const mul = v62Multiplier(record);
+    const mul = normalizeYakumanMultiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
     const yaku = v62RecordName(record);
     if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`;
@@ -11674,7 +11674,6 @@ body.stats-v59-landscape #statsView.view.active{
     });
     return { income, count, paid };
   }
-  function v63Multiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function v63YakumanRecords(game){ return Array.isArray(game && game.yakumanRecords) ? game.yakumanRecords : []; }
   function v63YakumanIncome(records, names){
     const players = names || state.players || [];
@@ -11683,7 +11682,7 @@ body.stats-v59-landscape #statsView.view.active{
       const winner = Number(record && record.winner);
       const type = record && record.type === 'tsumo' ? 'tsumo' : 'ron';
       const from = Number(record && record.from);
-      const mul = v63Multiplier(record);
+      const mul = normalizeYakumanMultiplier(record);
       if (!Number.isInteger(winner) || winner < 0 || winner >= players.length) return;
       if (type === 'tsumo') {
         const pay = 2000 * mul;
@@ -11714,7 +11713,7 @@ body.stats-v59-landscape #statsView.view.active{
   function v63YakumanText(record, names){
     const players = names || state.players || [];
     const winner = players[Number(record && record.winner)] || '-';
-    const mul = v63Multiplier(record);
+    const mul = normalizeYakumanMultiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
     const yaku = v63RecordName(record);
     if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`;
@@ -12885,13 +12884,12 @@ return [];
     const set = v64FilterSet();
     return set ? source.filter((game) => (game.names || []).some((name) => set.has(name))) : source;
   }
-  function v64Multiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function v64YakumanRecords(game){ return Array.isArray(game && game.yakumanRecords) ? game.yakumanRecords : []; }
   function v64RecordName(record){ return (record && (record.yakumanName || record.name)) || '役満'; }
   function v64YakumanIncome(records, names){
     const players = v64Players(names); const total = v64ZeroRow(players);
     (records || []).forEach((record) => {
-      const winner = Number(record && record.winner); const mul = v64Multiplier(record);
+      const winner = Number(record && record.winner); const mul = normalizeYakumanMultiplier(record);
       if (!Number.isInteger(winner) || winner < 0 || winner >= players.length) return;
       if (record && record.type === 'tsumo') {
         const pay = 2000 * mul; players.forEach((_, i) => { total[i] += i === winner ? pay * (players.length - 1) : -pay; });
@@ -12904,7 +12902,7 @@ return [];
   }
   function v64YakumanText(record, names){
     const players = v64Players(names); const winner = players[Number(record && record.winner)] || '-';
-    const mul = v64Multiplier(record); const prefix = mul >= 2 ? 'ダブル役満' : '役満'; const yaku = v64RecordName(record);
+    const mul = normalizeYakumanMultiplier(record); const prefix = mul >= 2 ? 'ダブル役満' : '役満'; const yaku = v64RecordName(record);
     if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${v64Money(2000 * mul)}円オール）`;
     return `${prefix} ${yaku} ロン：${winner} ← ${players[Number(record && record.from)] || '-'}（${v64Money(3000 * mul)}円）`;
   }
@@ -13317,11 +13315,10 @@ return [];
     saveRefresh('連勝を保存しました');
   }
 
-  function yakumanMultiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function yakumanIncome(records, names){
     const ps = players(names); const total = zeroRow(ps);
     (records || []).forEach((record) => {
-      const winner = Number(record && record.winner); const type = record && record.type === 'tsumo' ? 'tsumo' : 'ron'; const from = Number(record && record.from); const mul = yakumanMultiplier(record);
+      const winner = Number(record && record.winner); const type = record && record.type === 'tsumo' ? 'tsumo' : 'ron'; const from = Number(record && record.from); const mul = normalizeYakumanMultiplier(record);
       if (!Number.isInteger(winner) || winner < 0 || winner >= ps.length) return;
       if (type === 'tsumo') { const pay = 2000 * mul; ps.forEach((_, i) => { total[i] += i === winner ? pay * (ps.length - 1) : -pay; }); }
       else { if (!Number.isInteger(from) || from < 0 || from >= ps.length || from === winner) return; const pay = 3000 * mul; total[winner] += pay; total[from] -= pay; }
@@ -13337,12 +13334,12 @@ return [];
   function playerOptions(selected, blank){ return `${blank ? '<option value="">未入力</option>' : ''}${(state.players || []).map((name, i) => `<option value="${i}" ${Number(selected) === i ? 'selected' : ''}>${esc65(name)}</option>`).join('')}`; }
   function yakumanOptions(selected){ const current = selected || YAKUMAN_NAMES_V65[0]; return YAKUMAN_NAMES_V65.map((name) => `<option value="${esc65(name)}" ${name === current ? 'selected' : ''}>${esc65(name)}</option>`).join(''); }
   function yakumanText(record, names){
-    const ps = players(names); const winner = ps[Number(record && record.winner)] || '-'; const mul = yakumanMultiplier(record); const prefix = mul >= 2 ? 'ダブル役満' : '役満'; const yaku = (record && (record.yakumanName || record.name)) || '役満';
+    const ps = players(names); const winner = ps[Number(record && record.winner)] || '-'; const mul = normalizeYakumanMultiplier(record); const prefix = mul >= 2 ? 'ダブル役満' : '役満'; const yaku = (record && (record.yakumanName || record.name)) || '役満';
     if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${money65(2000 * mul)}円オール）`;
     return `${prefix} ${yaku} ロン：${winner} ← ${ps[Number(record && record.from)] || '-'}（${money65(3000 * mul)}円）`;
   }
   function yakumanRowHtml(record, idx){
-    const type = record && record.type === 'tsumo' ? 'tsumo' : 'ron'; const multiplier = yakumanMultiplier(record || {});
+    const type = record && record.type === 'tsumo' ? 'tsumo' : 'ron'; const multiplier = normalizeYakumanMultiplier(record || {});
     return `<div class="v65-yakuman-row" data-v65-yakuman-row="${idx}">
       <div class="v65-row-head"><span>${idx + 1}回目</span><button class="v65-delete-btn" data-v65-yakuman-remove type="button">削除</button></div>
       <label class="v65-wide">役満名<select class="v65YakumanName">${yakumanOptions(record && record.yakumanName)}</select></label>
@@ -13908,11 +13905,10 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
   function allNames(){ const set=new Set(); if (typeof ARCHIVE_PLAYERS !== 'undefined' && Array.isArray(ARCHIVE_PLAYERS)) ARCHIVE_PLAYERS.forEach((name)=>name&&set.add(name)); (state.roster||[]).forEach((name)=>name&&set.add(name)); (state.players||[]).forEach((name)=>name&&set.add(name)); (state.history||[]).forEach((game)=>(game.names||[]).forEach((name)=>name&&set.add(name))); return Array.from(set); }
   function filterSet(){ const all=allNames(); const saved=Array.isArray(state.historyFilterPlayers)?state.historyFilterPlayers.filter((name)=>all.includes(name)):[]; if (!saved.length || saved.length===all.length) return null; return new Set(saved); }
   function historySource(){ const source=(state.history&&state.history.length)?state.history:((state.rounds&&state.rounds.length)?[currentGameSummary()]:[]); const set=filterSet(); return set?source.filter((game)=>(game.names||[]).some((name)=>set.has(name))):source; }
-  function multiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function yakumanRecords(game){ return Array.isArray(game && game.yakumanRecords) ? game.yakumanRecords : []; }
   function recordName(record){ return (record && (record.yakumanName || record.name)) || '役満'; }
-  function yakumanIncome(records, names){ const ps=players(names), total=zeroRow(ps); (records||[]).forEach((record)=>{ const winner=Number(record&&record.winner), mul=multiplier(record); if(!Number.isInteger(winner)||winner<0||winner>=ps.length)return; if(record&&record.type==='tsumo'){ const pay=2000*mul; ps.forEach((_,i)=>{total[i]+=i===winner?pay*(ps.length-1):-pay;}); } else { const from=Number(record&&record.from); if(!Number.isInteger(from)||from<0||from>=ps.length||from===winner)return; const pay=3000*mul; total[winner]+=pay; total[from]-=pay; } }); return total; }
-  function yakumanText(record, names){ const ps=players(names), winner=ps[Number(record&&record.winner)]||'-', mul=multiplier(record), prefix=mul>=2?'ダブル役満':'役満', yaku=recordName(record); if(record&&record.type==='tsumo') return `${prefix} ${yaku} ツモ：${winner}（${money68(2000*mul)}円オール）`; return `${prefix} ${yaku} ロン：${winner} ← ${ps[Number(record&&record.from)]||'-'}（${money68(3000*mul)}円）`; }
+  function yakumanIncome(records, names){ const ps=players(names), total=zeroRow(ps); (records||[]).forEach((record)=>{ const winner=Number(record&&record.winner), mul=normalizeYakumanMultiplier(record); if(!Number.isInteger(winner)||winner<0||winner>=ps.length)return; if(record&&record.type==='tsumo'){ const pay=2000*mul; ps.forEach((_,i)=>{total[i]+=i===winner?pay*(ps.length-1):-pay;}); } else { const from=Number(record&&record.from); if(!Number.isInteger(from)||from<0||from>=ps.length||from===winner)return; const pay=3000*mul; total[winner]+=pay; total[from]-=pay; } }); return total; }
+  function yakumanText(record, names){ const ps=players(names), winner=ps[Number(record&&record.winner)]||'-', mul=normalizeYakumanMultiplier(record), prefix=mul>=2?'ダブル役満':'役満', yaku=recordName(record); if(record&&record.type==='tsumo') return `${prefix} ${yaku} ツモ：${winner}（${money68(2000*mul)}円オール）`; return `${prefix} ${yaku} ロン：${winner} ← ${ps[Number(record&&record.from)]||'-'}（${money68(3000*mul)}円）`; }
   function typeText(types){ const entries=Object.entries(types||{}).filter(([,n])=>Number(n||0)>0); return entries.length?entries.map(([name,n])=>`${name}×${n}`).join(' / '):'-'; }
   function winnerTypesForGame(game, playerIndex){ const types={}; yakumanRecords(game).forEach((record)=>{ if(Number(record&&record.winner)!==Number(playerIndex))return; const name=recordName(record); types[name]=Number(types[name]||0)+1; }); return typeText(types); }
   function streakRecords(game){ return Array.isArray(game && game.streakRecords) ? game.streakRecords : []; }
@@ -15136,11 +15132,10 @@ body.stats-landscape-mode #statsView .stats-grid{
   const signed = (value) => { const n = Math.round(Number(value || 0)); return `${n > 0 ? '+' : ''}${fmtNum(n)}`; };
   const players = (names) => Array.isArray(names) ? names : (Array.isArray(state.players) ? state.players : []);
   const zeroRow = (names) => players(names).map(() => 0);
-  function yakumanMultiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function yakumanIncome(records, names){
     const ps = players(names); const total = zeroRow(ps);
     (records || []).forEach((record) => {
-      const winner = Number(record && record.winner); const type = record && record.type === 'tsumo' ? 'tsumo' : 'ron'; const from = Number(record && record.from); const mul = yakumanMultiplier(record);
+      const winner = Number(record && record.winner); const type = record && record.type === 'tsumo' ? 'tsumo' : 'ron'; const from = Number(record && record.from); const mul = normalizeYakumanMultiplier(record);
       if (!Number.isInteger(winner) || winner < 0 || winner >= ps.length) return;
       if (type === 'tsumo') { const pay = 2000 * mul; ps.forEach((_, i) => { total[i] += i === winner ? pay * (ps.length - 1) : -pay; }); }
       else { if (!Number.isInteger(from) || from < 0 || from >= ps.length || from === winner) return; const pay = 3000 * mul; total[winner] += pay; total[from] -= pay; }
@@ -15150,13 +15145,13 @@ body.stats-landscape-mode #statsView .stats-grid{
   function playerOptions(selected, blank){ return `${blank ? '<option value="">未入力</option>' : ''}${players().map((name, i) => `<option value="${i}" ${Number(selected) === i ? 'selected' : ''}>${esc(name)}</option>`).join('')}`; }
   function yakumanOptions(selected){ const current = selected || YAKUMAN_NAMES_V74[0]; return YAKUMAN_NAMES_V74.map((name) => `<option value="${esc(name)}" ${name === current ? 'selected' : ''}>${esc(name)}</option>`).join(''); }
   function yakumanText(record, names){
-    const ps = players(names); const winner = ps[Number(record && record.winner)] || '-'; const mul = yakumanMultiplier(record); const prefix = mul >= 2 ? 'ダブル役満' : '役満'; const yaku = (record && (record.yakumanName || record.name)) || '役満';
+    const ps = players(names); const winner = ps[Number(record && record.winner)] || '-'; const mul = normalizeYakumanMultiplier(record); const prefix = mul >= 2 ? 'ダブル役満' : '役満'; const yaku = (record && (record.yakumanName || record.name)) || '役満';
     if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${fmtNum(2000 * mul)}円オール）`;
     return `${prefix} ${yaku} ロン：${winner} ← ${ps[Number(record && record.from)] || '-'}（${fmtNum(3000 * mul)}円）`;
   }
   function yakumanRowHtml(record, idx){
     record = record || {};
-    const type = record.type === 'tsumo' ? 'tsumo' : 'ron'; const multiplier = yakumanMultiplier(record || {});
+    const type = record.type === 'tsumo' ? 'tsumo' : 'ron'; const multiplier = normalizeYakumanMultiplier(record || {});
     return `<div class="v65-yakuman-row" data-v65-yakuman-row="${idx}">
       <div class="v65-row-head"><span>${idx + 1}回目</span><button class="v65-delete-btn" data-v65-yakuman-remove type="button">削除</button></div>
       <label class="v65-wide">役満名<select class="v65YakumanName">${yakumanOptions(record.yakumanName || record.name)}</select></label>

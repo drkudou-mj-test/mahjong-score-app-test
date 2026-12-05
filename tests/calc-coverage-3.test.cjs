@@ -29,9 +29,9 @@ const { streakRate, normalizeStreak, yakitoriIncome, ranks } = loadCalculations(
   ['players', 'zeroRow', 'yakitoriIncomeFromSelected', 'normalizeYakitoriRecords',
     'yakitoriIncome', 'streakRate', 'normalizeStreakCount', 'normalizeStreak', 'ranks'],
 );
-const { yakumanMultiplier } = loadCalculations(
-  'v74-stats-yakuman-fixed-preview-script', ['yakumanMultiplier'],
-);
+const multiplierDeclarations = html.match(/^    function normalizeYakumanMultiplier\(record\) \{\r?\n[^\r\n]+\r?\n    \}(?=\r?$)/gm) ?? [];
+assert.equal(multiplierDeclarations.length, 1);
+const normalizeYakumanMultiplier = runInNewContext(`(${multiplierDeclarations[0]})`);
 
 test('連勝単価は3・4連勝で300円、5連勝以上で500円', () => {
   for (const [count, expected] of [[3, 300], [4, 300], [5, 500], ['6', 500]]) {
@@ -88,6 +88,6 @@ test('役満倍率の既定値・下限・旧形式との優先順を判定す�
     [{ multiplier: 2 }, 2], [{ double: '2' }, 2],
     [{ multiplier: 0, double: 2 }, 2], [{ multiplier: 1, double: 2 }, 1],
   ]) {
-    assert.equal(yakumanMultiplier(record), expected, JSON.stringify(record));
+    assert.equal(normalizeYakumanMultiplier(record), expected, JSON.stringify(record));
   }
 });
