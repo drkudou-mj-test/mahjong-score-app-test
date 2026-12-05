@@ -5685,12 +5685,11 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       if (!raw || raw === "-" || raw === "00" || raw === "-00") return null;
       const value = Number(raw);
       if (Number.isNaN(value)) return null;
-      if (state.inputMode === "editRound") return value;
       return Math.abs(value) < 1000 ? value * 100 : value;
     }
     function formatPointDraft(value) {
       if (value == null) return "00";
-      return state.inputMode === "editRound" ? String(value) : String(Math.round(value / 100));
+      return String(Math.round(value / 100));
     }
     function displayInputValue() {
       if (state.inputBuffer) return state.inputBuffer;
@@ -5729,7 +5728,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       ensurePointDrafts();
       const point = bufferToPoint();
       if (point == null) {
-        toast(state.inputMode === "editRound" ? "ptを入力してください" : "点数を入力してください");
+        toast("点数を入力してください");
         return;
       }
       state.pointDrafts[state.currentInputIndex] = point;
@@ -6027,7 +6026,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       };
       state.showBonusPanel = true;
       state.currentInputIndex = 0;
-      state.inputBuffer = String(state.pointDrafts[0] ?? "00");
+      state.inputBuffer = String(Math.round(Number(state.pointDrafts[0] || 0) / 100));
       save();
       show("inputView");
       toast(`${roundIndex + 1}回戦を修正します`);
@@ -6692,7 +6691,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       };
       state.showBonusPanel = true;
       state.currentInputIndex = 0;
-      state.inputBuffer = String(state.pointDrafts[0] ?? '00');
+      state.inputBuffer = String(Math.round(Number(state.pointDrafts[0] || 0) / 100));
       save();
       show('inputView');
       toast(`${roundIndex + 1}回戦を修正します`);

@@ -62,21 +62,21 @@ test('半荘をまたいで席ごとに合計し、通算ポイントを精算�
   }
 });
 
-test('持ち点入力は絶対値1000を境に換算し、半荘編集では入力値を使う', () => {
-  for (const [inputBuffer, expectedPoint, expectedEdit] of [
-    ['', null, null],
-    ['-', null, null],
-    ['00', null, null],
-    ['-00', null, null],
-    ['0', 0, 0],
-    ['999', 99900, 999],
-    ['1000', 1000, 1000],
-    ['1001', 1001, 1001],
-    ['-999', -99900, -999],
-    ['-1000', -1000, -1000],
-    [' -1001 ', -1001, -1001],
+test('持ち点入力はモードによらず絶対値1000を境に換算する', () => {
+  for (const [inputBuffer, expected] of [
+    ['', null],
+    ['-', null],
+    ['00', null],
+    ['-00', null],
+    ['0', 0],
+    ['999', 99900],
+    ['1000', 1000],
+    ['1001', 1001],
+    ['-999', -99900],
+    ['-1000', -1000],
+    [' -1001 ', -1001],
   ]) {
-    for (const [inputMode, expected] of [['point', expectedPoint], ['editRound', expectedEdit]]) {
+    for (const inputMode of ['point', 'editRound']) {
       const bufferToPoint = loadCalculation('bufferToPoint', { inputBuffer, inputMode });
       assert.equal(bufferToPoint(), expected, `${inputMode}で「${inputBuffer}」を入力`);
     }
