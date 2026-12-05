@@ -200,3 +200,23 @@ archive-embedded-history/ に原文のまま保存してあります。index.htm
 ## ウマ1位の入力
 
 - 設定のウマ1位入力欄（`#uma1Input`）に `enterkeyhint="next"` を追加し、対応する端末のキーボードに次の入力欄へ進むためのヒントを設定しました（e34acfe）。
+
+## 計算まわりの詳細資料
+
+- `docs/CALC-REFERENCE.md` を新規作成し、麻雀スコア集計の計算ルールと関連する処理をまとめました（ea94d1c）。
+
+## 連勝・焼き鳥・役満の計算テスト
+
+- `tests/calc-coverage-3.test.cjs` を新規作成し、連勝・焼き鳥・役満の計算を検証するテストを追加しました（38fb142）。
+
+## 確認ダイアログの読み上げ
+
+- 確認ダイアログ（`#confirmModal`）に `aria-describedby="confirmMessage confirmWarning"` を追加し、説明と警告をスクリーンリーダーの読み上げに関連付けました（935e6ee）。
+
+## 設定保存時の通知文言
+
+- 設定保存時の通知文言「設定を保存しました」をローカル定数 `savedMessage` にまとめました（1c0ca8c）。
+
+## ウマ2位の入力
+
+- 設定のウマ2位入力欄（`#uma2Input`）に `enterkeyhint="next"` を追加し、対応する端末のキーボードに次の入力欄へ進むためのヒントを設定しました（f33f4b1）。
