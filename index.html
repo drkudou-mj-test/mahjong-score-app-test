@@ -6575,8 +6575,9 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       state.appName = $("#appNameInput").value.trim() || "ざわ…卓スコア管理";
       save();
       render();
-      $("#settingsNotice").textContent = "設定を保存しました";
-      toast("設定を保存しました");
+      const savedMessage = "設定を保存しました";
+      $("#settingsNotice").textContent = savedMessage;
+      toast(savedMessage);
     }
     function savePlayers() {
       const names = (state.players || []).filter(Boolean);
