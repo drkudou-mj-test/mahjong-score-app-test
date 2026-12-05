@@ -20985,9 +20985,10 @@ body.stats-landscape-mode #statsView .stats-scroll{
   function writeHistoryScroll(snapshot) {
     if (!snapshot) return;
     const { view, phone } = historyScrollElements();
-    window.scrollTo({ top: snapshot.windowTop || 0, left: 0, behavior: "auto" });
-    document.documentElement.scrollTop = snapshot.windowTop || 0;
-    document.body.scrollTop = snapshot.windowTop || 0;
+    const windowTop = snapshot.windowTop || 0;
+    window.scrollTo({ top: windowTop, left: 0, behavior: "auto" });
+    document.documentElement.scrollTop = windowTop;
+    document.body.scrollTop = windowTop;
     if (view) view.scrollTop = snapshot.viewTop || 0;
     if (phone) phone.scrollTop = snapshot.phoneTop || 0;
   }
