@@ -26,7 +26,7 @@ const { yakumanIncome } = loadCalculations('v74-stats-yakuman-fixed-preview-scri
   'players', 'zeroRow', 'yakumanMultiplier', 'yakumanIncome',
 ]);
 const { yakitoriIncomeFromSelected, streakIncome } = loadCalculations('v68-yakitori-keypad-landscape-script', [
-  'players', 'zeroRow', 'yakitoriIncomeFromSelected', 'streakRate', 'normalizeStreak', 'streakIncome',
+  'players', 'zeroRow', 'yakitoriIncomeFromSelected', 'streakRate', 'normalizeStreakCount', 'normalizeStreak', 'streakIncome',
 ]);
 
 for (const [label, records, expected] of [

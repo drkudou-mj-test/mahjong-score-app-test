@@ -27,7 +27,7 @@ function loadCalculations(scriptId, names) {
 const { streakRate, normalizeStreak, yakitoriIncome, ranks } = loadCalculations(
   'v68-yakitori-keypad-landscape-script',
   ['players', 'zeroRow', 'yakitoriIncomeFromSelected', 'normalizeYakitoriRecords',
-    'yakitoriIncome', 'streakRate', 'normalizeStreak', 'ranks'],
+    'yakitoriIncome', 'streakRate', 'normalizeStreakCount', 'normalizeStreak', 'ranks'],
 );
 const { yakumanMultiplier } = loadCalculations(
   'v74-stats-yakuman-fixed-preview-script', ['yakumanMultiplier'],
