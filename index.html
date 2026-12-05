@@ -9558,6 +9558,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     v57PatchHistoryTitle();
   }
 
+  function v57SaveSessionBonus(){
+    if (typeof archiveCurrentGame === 'function') archiveCurrentGame();
+    if (typeof save === 'function') save();
+    if (typeof renderDetail === 'function') renderDetail();
+  }
+
   async function v57OpenChipEditor(){
     const chipTotal = v57SumRows(state.roundChips);
     const sumNow = () => (state.players || []).reduce((acc, _, i) => acc + Number(document.querySelector(`.v57ChipInput[data-index="${i}"]`)?.value || 0), 0);
@@ -9607,9 +9613,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       return;
     }
     v57SetSessionChips(chips);
-    if (typeof archiveCurrentGame === 'function') archiveCurrentGame();
-    if (typeof save === 'function') save();
-    if (typeof renderDetail === 'function') renderDetail();
+    v57SaveSessionBonus();
     if (typeof toast === 'function') toast('チップ枚数を保存しました');
   }
 
@@ -9638,9 +9642,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     if (!ok) return;
     const yakitori = (state.players || []).map((_, i) => Number(document.querySelector(`.v57YakitoriInput[data-index="${i}"]`)?.value || 0));
     v57SetSessionYakitori(yakitori);
-    if (typeof archiveCurrentGame === 'function') archiveCurrentGame();
-    if (typeof save === 'function') save();
-    if (typeof renderDetail === 'function') renderDetail();
+    v57SaveSessionBonus();
     if (typeof toast === 'function') toast('焼き鳥を保存しました');
   }
 
