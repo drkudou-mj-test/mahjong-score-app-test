@@ -3962,6 +3962,25 @@ body.stats-landscape-mode #statsView .stat-head{
   }, true);
 })();
 </script>
+<script>
+function historyEditGameKey(game) {
+  "use strict";
+  if (!game) return "";
+  const compact = {
+    date: String(game.date || ""),
+    names: Array.isArray(game.names) ? game.names : [],
+    score: Array.isArray(game.score) ? game.score : [],
+    chips: Array.isArray(game.chips) ? game.chips : [],
+    rounds: Array.isArray(game.rounds) ? game.rounds : [],
+    roundChips: Array.isArray(game.roundChips) ? game.roundChips : []
+  };
+  try {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
+  } catch {
+    return compact.date + "|" + compact.names.join(",") + "|" + compact.score.join(",");
+  }
+}
+</script>
 <script id="v105-history-edit-catch-all-date-lock">
 (function(){
   "use strict";
@@ -3982,20 +4001,6 @@ body.stats-landscape-mode #statsView .stat-head{
     const dateNode = row.querySelector(".history-fold-date,[data-history-date]");
     const text = dateNode ? dateNode.textContent : row.textContent;
     return dateOnly105(text);
-  }
-
-  function key105(game){
-    if (!game) return "";
-    const compact = {
-      date: String(game.date || ""),
-      names: Array.isArray(game.names) ? game.names : [],
-      score: Array.isArray(game.score) ? game.score : [],
-      chips: Array.isArray(game.chips) ? game.chips : [],
-      rounds: Array.isArray(game.rounds) ? game.rounds : [],
-      roundChips: Array.isArray(game.roundChips) ? game.roundChips : []
-    };
-    try { return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))); }
-    catch(e) { return compact.date + "|" + compact.names.join(",") + "|" + compact.score.join(","); }
   }
 
   function datasetKey105(button){
@@ -4026,7 +4031,7 @@ body.stats-landscape-mode #statsView .stat-head{
     const history = Array.isArray(state.history) ? state.history : [];
     const key = datasetKey105(button);
     if (key) {
-      const byKey = history.find((game) => key105(game) === key);
+      const byKey = history.find((game) => historyEditGameKey(game) === key);
       if (byKey) return byKey;
     }
     const shownDate = visibleDate105(button) || button.dataset.v104HistoryDate || button.dataset.v103HistoryDate || "";
@@ -4050,7 +4055,7 @@ body.stats-landscape-mode #statsView .stat-head{
     else if (typeof v57LoadHistoryGame === "function") v57LoadHistoryGame(game);
     state.date = targetDate;
     state.v58EditingHistoryDate = targetDate;
-    state.v105EditingHistoryKey = key105(game);
+    state.v105EditingHistoryKey = historyEditGameKey(game);
     if (typeof renderDetail === "function") renderDetail();
     setTimeout(() => {
       state.date = targetDate;
@@ -4124,27 +4129,10 @@ body.stats-landscape-mode #statsView .stat-head{
     try { return JSON.parse(JSON.stringify(value)); } catch(e){ return value; }
   }
 
-  function key103(game){
-    if (!game) return "";
-    const compact = {
-      date: String(game.date || ""),
-      names: Array.isArray(game.names) ? game.names : [],
-      score: Array.isArray(game.score) ? game.score : [],
-      chips: Array.isArray(game.chips) ? game.chips : [],
-      rounds: Array.isArray(game.rounds) ? game.rounds : [],
-      roundChips: Array.isArray(game.roundChips) ? game.roundChips : []
-    };
-    try {
-      return btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
-    } catch(e) {
-      return compact.date + "|" + compact.names.join(",") + "|" + compact.score.join(",");
-    }
-  }
-
   function findGame103(key, fallbackIndex, visibleDate){
     const history = Array.isArray(state.history) ? state.history : [];
     if (key) {
-      const byKey = history.find((game) => key103(game) === key);
+      const byKey = history.find((game) => historyEditGameKey(game) === key);
       if (byKey) return byKey;
     }
     if (visibleDate) {
@@ -4164,7 +4152,7 @@ body.stats-landscape-mode #statsView .stat-head{
     const list = Array.isArray(state.history) ? state.history : [];
     const set = filterSet103();
     return list
-      .map((game, historyIndex) => ({ game, historyIndex, key: key103(game) }))
+      .map((game, historyIndex) => ({ game, historyIndex, key: historyEditGameKey(game) }))
       .filter(({ game }) => !set || (game.names || []).some((name) => set.has(name)));
   }
 
@@ -4213,8 +4201,8 @@ body.stats-landscape-mode #statsView .stat-head{
     state.chips = state.players.map((_, i) => (state.roundChips || []).reduce((sum, row) => sum + Number(row && row[i] || 0), 0));
     state.date = originalDate;
     state.v58EditingHistoryDate = originalDate;
-    state.v101EditingHistoryKey = key103(game);
-    state.v103EditingHistoryKey = key103(game);
+    state.v101EditingHistoryKey = historyEditGameKey(game);
+    state.v103EditingHistoryKey = historyEditGameKey(game);
     state.v103EditingHistorySnapshot = clone103(game);
     if (typeof show === "function") show("detailView");
     state.date = originalDate;
@@ -4280,7 +4268,7 @@ body.stats-landscape-mode #statsView .stat-head{
     const targetDate = state.v58EditingHistoryDate || (state.v103EditingHistorySnapshot && state.v103EditingHistorySnapshot.date) || summary.date;
     let replaced = false;
     state.history = (Array.isArray(state.history) ? state.history : []).map((game) => {
-      const sameKey = targetKey && key103(game) === targetKey;
+      const sameKey = targetKey && historyEditGameKey(game) === targetKey;
       const sameDate = !targetKey && dateOnly103(game.date) === dateOnly103(targetDate);
       if (!sameKey && !sameDate) return game;
       replaced = true;
@@ -19730,26 +19718,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
     return Array(Math.max(0, (names || []).length)).fill(0);
   }
 
-  function key101(game){
-    if (!game) return "";
-    const compact = {
-      date: String(game.date || ""),
-      names: Array.isArray(game.names) ? game.names : [],
-      score: Array.isArray(game.score) ? game.score : [],
-      chips: Array.isArray(game.chips) ? game.chips : [],
-      rounds: Array.isArray(game.rounds) ? game.rounds : [],
-      roundChips: Array.isArray(game.roundChips) ? game.roundChips : []
-    };
-    try {
-      return btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
-    } catch(e) {
-      return String(compact.date) + "|" + compact.names.join(",") + "|" + compact.score.join(",");
-    }
-  }
-
   function findGameByKey101(key, fallbackIndex){
     const history = Array.isArray(state.history) ? state.history : [];
-    const byKey = history.find((game) => key101(game) === key);
+    const byKey = history.find((game) => historyEditGameKey(game) === key);
     if (byKey) return byKey;
     const index = Number(fallbackIndex);
     return Number.isInteger(index) ? history[index] : null;
@@ -19764,7 +19735,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const list = Array.isArray(state.history) ? state.history : [];
     const set = filterSet101();
     return list
-      .map((game, historyIndex) => ({ game, historyIndex, key: key101(game) }))
+      .map((game, historyIndex) => ({ game, historyIndex, key: historyEditGameKey(game) }))
       .filter(({ game }) => !set || (game.names || []).some((name) => set.has(name)));
   }
 
@@ -19812,7 +19783,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     state.chips = state.players.map((_, i) => (state.roundChips || []).reduce((sum, row) => sum + Number(row && row[i] || 0), 0));
     state.date = game.date;
     state.v58EditingHistoryDate = game.date;
-    state.v101EditingHistoryKey = key101(game);
+    state.v101EditingHistoryKey = historyEditGameKey(game);
     if (typeof show === "function") show("detailView");
     if (typeof renderDetail === "function") renderDetail();
     if (typeof save === "function") save();
@@ -20184,23 +20155,6 @@ body.stats-landscape-mode #statsView .stats-scroll{
     return Array(Math.max(0, (names || []).length)).fill(0);
   }
 
-  function key104(game){
-    if (!game) return "";
-    const compact = {
-      date: String(game.date || ""),
-      names: Array.isArray(game.names) ? game.names : [],
-      score: Array.isArray(game.score) ? game.score : [],
-      chips: Array.isArray(game.chips) ? game.chips : [],
-      rounds: Array.isArray(game.rounds) ? game.rounds : [],
-      roundChips: Array.isArray(game.roundChips) ? game.roundChips : []
-    };
-    try {
-      return btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
-    } catch(e) {
-      return compact.date + "|" + compact.names.join(",") + "|" + compact.score.join(",");
-    }
-  }
-
   function filterSet104(){
     const selected = Array.isArray(state.historyFilterPlayers) ? state.historyFilterPlayers.filter(Boolean) : [];
     return selected.length ? new Set(selected) : null;
@@ -20210,14 +20164,14 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const list = Array.isArray(state.history) ? state.history : [];
     const set = filterSet104();
     return list
-      .map((game, historyIndex) => ({ game, historyIndex, key: key104(game) }))
+      .map((game, historyIndex) => ({ game, historyIndex, key: historyEditGameKey(game) }))
       .filter(({ game }) => !set || (game.names || []).some((name) => set.has(name)));
   }
 
   function findGame104(key, index, dateText){
     const history = Array.isArray(state.history) ? state.history : [];
     if (key) {
-      const byKey = history.find((game) => key104(game) === key);
+      const byKey = history.find((game) => historyEditGameKey(game) === key);
       if (byKey) return byKey;
     }
     if (dateText) {
@@ -20249,8 +20203,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
     state.chips = state.players.map((_, i) => (state.roundChips || []).reduce((sum, row) => sum + Number(row && row[i] || 0), 0));
     state.date = originalDate;
     state.v58EditingHistoryDate = originalDate;
-    state.v101EditingHistoryKey = key104(game);
-    state.v104EditingHistoryKey = key104(game);
+    state.v101EditingHistoryKey = historyEditGameKey(game);
+    state.v104EditingHistoryKey = historyEditGameKey(game);
     if (typeof show === "function") show("detailView");
     state.date = originalDate;
     if (typeof renderDetail === "function") renderDetail();
@@ -20305,7 +20259,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
   function saveHistoryDraft104(){
     const history = Array.isArray(state.history) ? state.history : [];
     const key = state.v109EditingHistoryKey || state.v108EditingHistoryKey || state.v104EditingHistoryKey || state.v101EditingHistoryKey;
-    const matches = key ? history.filter(game => key104(game) === key) : [];
+    const matches = key ? history.filter(game => historyEditGameKey(game) === key) : [];
     const target = matches.length === 1 ? matches[0] : null;
     if (!target || target.date !== state.date || JSON.stringify(target.names) !== JSON.stringify(state.players)) {
       window.alert('保存を中止しました。編集元の対局と日付・メンバーが一致しません。履歴から対象の対局を開き直してください。');
@@ -20405,20 +20359,6 @@ body.stats-landscape-mode #statsView .stats-scroll{
     return match[0].split("/").map((part, index) => index === 0 ? part : part.padStart(2, "0")).join("/");
   }
 
-  function key106(game){
-    if (!game) return "";
-    const compact = {
-      date: String(game.date || ""),
-      names: Array.isArray(game.names) ? game.names : [],
-      score: Array.isArray(game.score) ? game.score : [],
-      chips: Array.isArray(game.chips) ? game.chips : [],
-      rounds: Array.isArray(game.rounds) ? game.rounds : [],
-      roundChips: Array.isArray(game.roundChips) ? game.roundChips : []
-    };
-    try { return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))); }
-    catch(e) { return compact.date + "|" + compact.names.join(",") + "|" + compact.score.join(","); }
-  }
-
   function detailIndex106(button){
     return button.dataset.v104HistoryDetail
       || button.dataset.v103HistoryDetail
@@ -20452,7 +20392,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const history = Array.isArray(state.history) ? state.history : [];
     const key = detailKey106(button);
     if (key) {
-      const byKey = history.find((game) => key106(game) === key);
+      const byKey = history.find((game) => historyEditGameKey(game) === key);
       if (byKey) return byKey;
     }
     const dateText = button.dataset.v104HistoryDate || button.dataset.v103HistoryDate || rowDate106(button);
@@ -20475,7 +20415,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     else if (typeof v57LoadHistoryGame === "function") v57LoadHistoryGame(game);
     state.date = targetDate;
     state.v58EditingHistoryDate = targetDate;
-    state.v106EditingHistoryKey = key106(game);
+    state.v106EditingHistoryKey = historyEditGameKey(game);
     if (typeof renderDetail === "function") renderDetail();
     setTimeout(() => {
       state.date = targetDate;
@@ -20525,20 +20465,6 @@ body.stats-landscape-mode #statsView .stats-scroll{
     return normalizeDate107(value).split(/\s+/)[0];
   }
 
-  function key107(game){
-    if (!game) return "";
-    const compact = {
-      date: String(game.date || ""),
-      names: Array.isArray(game.names) ? game.names : [],
-      score: Array.isArray(game.score) ? game.score : [],
-      chips: Array.isArray(game.chips) ? game.chips : [],
-      rounds: Array.isArray(game.rounds) ? game.rounds : [],
-      roundChips: Array.isArray(game.roundChips) ? game.roundChips : []
-    };
-    try { return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))); }
-    catch(e) { return compact.date + "|" + compact.names.join(",") + "|" + compact.score.join(","); }
-  }
-
   function row107(button){
     return button.closest(".history-item,[data-v104-history-item],[data-v103-history-item],[data-v101-history-item],[data-v82-history-item],[data-v81-history-item]");
   }
@@ -20577,7 +20503,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const history = Array.isArray(state.history) ? state.history : [];
     const key = rowKey107(button);
     if (key) {
-      const byKey = history.find((game) => key107(game) === key);
+      const byKey = history.find((game) => historyEditGameKey(game) === key);
       if (byKey) return byKey;
     }
     const dateText = normalizeDate107(button.dataset.v104HistoryDate || button.dataset.v103HistoryDate || rowDate107(button));
@@ -20611,7 +20537,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     state.chips = state.players.map((_, i) => (state.roundChips || []).reduce((sum, row) => sum + Number(row && row[i] || 0), 0));
     state.date = game.date;
     state.v58EditingHistoryDate = game.date;
-    state.v107EditingHistoryKey = key107(game);
+    state.v107EditingHistoryKey = historyEditGameKey(game);
     if (typeof show === "function") show("detailView");
     state.date = game.date;
     if (typeof renderDetail === "function") renderDetail();
@@ -20677,20 +20603,6 @@ body.stats-landscape-mode #statsView .stats-scroll{
     return match[0].split("/").map((part, index) => index === 0 ? part : part.padStart(2, "0")).join("/");
   }
 
-  function key108(game){
-    if (!game) return "";
-    const compact = {
-      date: String(game.date || ""),
-      names: Array.isArray(game.names) ? game.names : [],
-      score: Array.isArray(game.score) ? game.score : [],
-      chips: Array.isArray(game.chips) ? game.chips : [],
-      rounds: Array.isArray(game.rounds) ? game.rounds : [],
-      roundChips: Array.isArray(game.roundChips) ? game.roundChips : []
-    };
-    try { return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))); }
-    catch(e) { return compact.date + "|" + compact.names.join(",") + "|" + compact.score.join(","); }
-  }
-
   function zero108(names){
     return Array(Math.max(0, (names || []).length)).fill(0);
   }
@@ -20704,13 +20616,13 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const list = Array.isArray(state.history) ? state.history : [];
     const set = filterSet108();
     return list
-      .map((game, historyIndex) => ({ game, historyIndex, key: key108(game) }))
+      .map((game, historyIndex) => ({ game, historyIndex, key: historyEditGameKey(game) }))
       .filter(({ game }) => !set || (game.names || []).some((name) => set.has(name)));
   }
 
   function findByKey108(key, index){
     const history = Array.isArray(state.history) ? state.history : [];
-    const byKey = key ? history.find((game) => key108(game) === key) : null;
+    const byKey = key ? history.find((game) => historyEditGameKey(game) === key) : null;
     if (byKey) return byKey;
     const n = Number(index);
     return Number.isInteger(n) && n >= 0 ? history[n] || null : null;
@@ -20735,7 +20647,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     state.chips = state.players.map((_, i) => (state.roundChips || []).reduce((sum, row) => sum + Number(row && row[i] || 0), 0));
     state.date = game.date;
     state.v58EditingHistoryDate = game.date;
-    state.v108EditingHistoryKey = key108(game);
+    state.v108EditingHistoryKey = historyEditGameKey(game);
     if (typeof show === "function") show("detailView");
     state.date = game.date;
     if (typeof renderDetail === "function") renderDetail();
@@ -20832,20 +20744,6 @@ body.stats-landscape-mode #statsView .stats-scroll{
   if (window.__mahjongV109HistoryEditTouchFinalOpen) return;
   window.__mahjongV109HistoryEditTouchFinalOpen = true;
 
-  function key109(game){
-    if (!game) return "";
-    const compact = {
-      date: String(game.date || ""),
-      names: Array.isArray(game.names) ? game.names : [],
-      score: Array.isArray(game.score) ? game.score : [],
-      chips: Array.isArray(game.chips) ? game.chips : [],
-      rounds: Array.isArray(game.rounds) ? game.rounds : [],
-      roundChips: Array.isArray(game.roundChips) ? game.roundChips : []
-    };
-    try { return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))); }
-    catch(e) { return compact.date + "|" + compact.names.join(",") + "|" + compact.score.join(","); }
-  }
-
   function row109(el){
     return el && el.closest && el.closest(".history-item,[data-v108-history-item],[data-v104-history-item],[data-v103-history-item],[data-v101-history-item],[data-v82-history-item],[data-v81-history-item],[data-history]");
   }
@@ -20886,7 +20784,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       || (item && (item.dataset.v108HistoryKey || item.dataset.v104HistoryKey || item.dataset.v103HistoryKey || item.dataset.v101HistoryKey))
       || "";
     if (key) {
-      const byKey = history.find((game) => key109(game) === key);
+      const byKey = history.find((game) => historyEditGameKey(game) === key);
       if (byKey) return byKey;
     }
     const n = Number(index109(button));
@@ -20916,7 +20814,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     state.streakRecords = JSON.parse(JSON.stringify(game.streakRecords || []));
     state.date = game.date;
     state.v58EditingHistoryDate = game.date;
-    state.v109EditingHistoryKey = key109(game);
+    state.v109EditingHistoryKey = historyEditGameKey(game);
     if (typeof show === "function") show("detailView");
     state.date = game.date;
     if (typeof renderDetail === "function") renderDetail();
