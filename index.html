@@ -5577,6 +5577,10 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     }
 
 
+    function formatRoundedMoney(value) {
+      return fmt(Math.round(Number(value || 0)));
+    }
+
     function fmt(value) {
       return Number(value || 0).toLocaleString("ja-JP");
     }
@@ -8164,9 +8168,6 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     state.roundChips.length = len;
     state.roundExtras.length = len;
   }
-  function v53Money(value) {
-    return fmt(Math.round(Number(value || 0)));
-  }
   function v53RecordMultiplier(record) {
     return Math.max(1, Number(record.multiplier || record.double || 1));
   }
@@ -8226,9 +8227,9 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const winner = players[Number(record.winner)] || '-';
     const mul = v53RecordMultiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
-    if (record.type === 'tsumo') return `${prefix} ツモ：${winner}（${v53Money(2000 * mul)}円オール）`;
+    if (record.type === 'tsumo') return `${prefix} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`;
     const from = players[Number(record.from)] || '-';
-    return `${prefix} ロン：${winner} ← ${from}（${v53Money(3000 * mul)}円）`;
+    return `${prefix} ロン：${winner} ← ${from}（${formatRoundedMoney(3000 * mul)}円）`;
   }
 
   const oldCurrentGameSummaryV53 = typeof currentGameSummary === 'function' ? currentGameSummary : null;
@@ -8259,7 +8260,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       : v53SumRows(game.roundExtras || [], 'shugi', game.names);
     const totalMoney = game.score.map((score, index) => scoreIncome(score) + chipIncome(game.chips[index]) + Number(shugi[index] || 0) - Number(state.tableFee || 0));
     game.names.forEach((name, index) => {
-      lines.push(`${index + 1}. ${name}  スコア ${fmt(game.score[index])} / チップ ${fmt(game.chips[index])} / 役満収支 ${v53Money(shugi[index])} / 収支 ${v53Money(totalMoney[index])}`);
+      lines.push(`${index + 1}. ${name}  スコア ${fmt(game.score[index])} / チップ ${fmt(game.chips[index])} / 役満収支 ${formatRoundedMoney(shugi[index])} / 収支 ${formatRoundedMoney(totalMoney[index])}`);
     });
     const records = v53YakumanRecordsForGame(game);
     if (records.length) {
@@ -8321,12 +8322,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     rows.push(`<div class="round-label">合計</div>${total.map((v) => `<div>${fmt(v)}</div>`).join('')}`);
     rows.push(`<div class="divider"></div>`);
     addRow('チップ枚数', chipTotal.map((v) => fmt(v)));
-    addRow('スコア収支', scoreMoney.map((v) => v53Money(v)));
-    addRow('チップ収支', chipMoney.map((v) => v53Money(v)));
-    if (shugiMoney.some((v) => Number(v || 0) !== 0)) addRow('役満収支', shugiMoney.map((v) => v53Money(v)));
-    if (fee) addRow('場代', state.players.map(() => `-${v53Money(fee)}`));
+    addRow('スコア収支', scoreMoney.map((v) => formatRoundedMoney(v)));
+    addRow('チップ収支', chipMoney.map((v) => formatRoundedMoney(v)));
+    if (shugiMoney.some((v) => Number(v || 0) !== 0)) addRow('役満収支', shugiMoney.map((v) => formatRoundedMoney(v)));
+    if (fee) addRow('場代', state.players.map(() => `-${formatRoundedMoney(fee)}`));
     rows.push(`<div class="divider"></div>`);
-    addRow('合計収支', totalMoney.map((v) => v53Money(v)), 'bonus-money-row');
+    addRow('合計収支', totalMoney.map((v) => formatRoundedMoney(v)), 'bonus-money-row');
     $('#roundGrid').innerHTML = rows.join('');
     $$('[data-edit-round]').forEach((el) => {
       el.addEventListener('click', (event) => {
@@ -8765,9 +8766,6 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     '数え役満（かぞえやくまん）'
   ];
 
-  function v55Money(value) {
-    return fmt(Math.round(Number(value || 0)));
-  }
   function v55RecordMultiplier(record) {
     return Math.max(1, Number(record?.multiplier || record?.double || 1));
   }
@@ -8784,9 +8782,9 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const mul = v55RecordMultiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
     const yaku = record?.yakumanName || '役満';
-    if (record?.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${v55Money(2000 * mul)}円オール）`;
+    if (record?.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`;
     const from = players[Number(record?.from)] || '-';
-    return `${prefix} ${yaku} ロン：${winner} ← ${from}（${v55Money(3000 * mul)}円）`;
+    return `${prefix} ${yaku} ロン：${winner} ← ${from}（${formatRoundedMoney(3000 * mul)}円）`;
   }
   function v55YakumanIncome(records, names) {
     const players = names || state.players || [];
@@ -8868,7 +8866,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const shugi = records.length ? v55YakumanIncome(records, game.names) : (game.names || state.players).map(() => 0);
     const totalMoney = game.score.map((score, index) => scoreIncome(score) + chipIncome(game.chips[index]) + Number(shugi[index] || 0) - Number(state.tableFee || 0));
     game.names.forEach((name, index) => {
-      lines.push(`${index + 1}. ${name}  スコア ${fmt(game.score[index])} / チップ ${fmt(game.chips[index])} / 役満収支 ${v55Money(shugi[index])} / 収支 ${v55Money(totalMoney[index])}`);
+      lines.push(`${index + 1}. ${name}  スコア ${fmt(game.score[index])} / チップ ${fmt(game.chips[index])} / 役満収支 ${formatRoundedMoney(shugi[index])} / 収支 ${formatRoundedMoney(totalMoney[index])}`);
     });
     if (records.length) {
       lines.push('役満記録');
@@ -9125,9 +9123,6 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   if (window.__mahjongV56PatchInstalled) return;
   window.__mahjongV56PatchInstalled = true;
 
-  function v56Money(value){
-    return fmt(Math.round(Number(value || 0)));
-  }
   function v56Multiplier(record){
     return Math.max(1, Number(record?.multiplier || record?.double || 1));
   }
@@ -9173,7 +9168,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const labels = children.filter((el) => el.classList && el.classList.contains('round-label'));
     const chipLabel = labels.find((el) => el.textContent.trim() === 'チップ収支');
     if (!chipLabel) return;
-    const values = v56YakumanMoney().map((v) => v56Money(v));
+    const values = v56YakumanMoney().map((v) => formatRoundedMoney(v));
     let yakuLabel = labels.find((el) => el.textContent.trim() === '役満収支');
     if (yakuLabel) {
       let node = yakuLabel.nextElementSibling;
@@ -9528,7 +9523,6 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   function v57PlayerOptions(selected, includeBlank){
     return `${includeBlank ? '<option value="">未入力</option>' : ''}${(state.players || []).map((name, i) => `<option value="${i}" ${Number(selected) === i ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('')}`;
   }
-  function v57Money(value){ return fmt(Math.round(Number(value || 0))); }
   function v57Multiplier(record){ return Math.max(1, Number(record?.multiplier || record?.double || 1)); }
   function v57YakumanText(record, names){
     const players = names || state.players || [];
@@ -9536,9 +9530,9 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const mul = v57Multiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
     const yaku = record?.yakumanName || '役満';
-    if (record?.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${v57Money(2000 * mul)}円オール）`;
+    if (record?.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`;
     const from = players[Number(record?.from)] || '-';
-    return `${prefix} ${yaku} ロン：${winner} ← ${from}（${v57Money(3000 * mul)}円）`;
+    return `${prefix} ${yaku} ロン：${winner} ← ${from}（${formatRoundedMoney(3000 * mul)}円）`;
   }
   function v57YakumanRecordsForGame(game){ return Array.isArray(game?.yakumanRecords) ? game.yakumanRecords : []; }
   function v57DateOnly(date){ return String(date || '').split(/[ T]/)[0] || String(date || ''); }
@@ -9996,7 +9990,7 @@ body.stats-virtual-landscape{
     });
     return total;
   }
-  function v58Money(value){ return (typeof fmt === 'function') ? fmt(Math.round(Number(value || 0))) : String(Math.round(Number(value || 0))); }
+  function v58Money(value){ return (typeof fmt === 'function') ? formatRoundedMoney(value) : String(Math.round(Number(value || 0))); }
   function v58DateOnly(date){ return String(date || '').split(/[ T]/)[0] || String(date || ''); }
   function v58YakumanText(record, names){
     const players = names || state.players || [];
@@ -10373,7 +10367,6 @@ body.stats-v59-landscape #statsView.view.active{
   window.__mahjongV59PatchInstalled = true;
 
   function v59ZeroRow(names){ return (names || state.players || []).map(() => 0); }
-  function v59Money(value){ return fmt(Math.round(Number(value || 0))); }
   function v59Multiplier(record){ return Math.max(1, Number(record && (record.multiplier || record.double) || 1)); }
   function v59YakumanRecords(game){ return Array.isArray(game && game.yakumanRecords) ? game.yakumanRecords : []; }
   function v59YakumanIncome(records, names){
@@ -10403,9 +10396,9 @@ body.stats-v59-landscape #statsView.view.active{
     const mul = v59Multiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
     const yaku = (record && (record.yakumanName || record.name)) || '役満';
-    if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${v59Money(2000 * mul)}円オール）`;
+    if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`;
     const from = players[Number(record && record.from)] || '-';
-    return `${prefix} ${yaku} ロン：${winner} ← ${from}（${v59Money(3000 * mul)}円）`;
+    return `${prefix} ${yaku} ロン：${winner} ← ${from}（${formatRoundedMoney(3000 * mul)}円）`;
   }
   function v59TypeText(types){
     const entries = Object.entries(types || {}).filter(([, n]) => Number(n || 0) > 0);
@@ -10893,7 +10886,6 @@ body.stats-v59-landscape #statsView.view.active{
     });
     return total;
   }
-  function v61Money(value){ return fmt(Math.round(Number(value || 0))); }
   function v61MoneySigned(value){
     const n = Math.round(Number(value || 0));
     return `${n > 0 ? '+' : ''}${fmt(n)}`;
@@ -10993,7 +10985,7 @@ body.stats-v59-landscape #statsView.view.active{
     const cells = [label];
     values.forEach((value) => {
       const div = document.createElement('div');
-      div.textContent = v61Money(value);
+      div.textContent = formatRoundedMoney(value);
       cells.push(div);
     });
     return cells;
@@ -11020,7 +11012,7 @@ body.stats-v59-landscape #statsView.view.active{
     const totalMoney = (state.players || []).map((_, i) => scoreMoney[i] + chipMoney[i] + Number(yakitoriMoney[i] || 0) + Number(yakumanMoney[i] || 0) - fee);
     const totalRow = v61FindGridRow('合計収支');
     if (totalRow) {
-      totalRow.cells.slice(1).forEach((cell, i) => { cell.textContent = v61Money(totalMoney[i]); });
+      totalRow.cells.slice(1).forEach((cell, i) => { cell.textContent = formatRoundedMoney(totalMoney[i]); });
     }
 
     const summary = document.querySelector('#detailBonusSummary');
@@ -11030,7 +11022,7 @@ body.stats-v59-landscape #statsView.view.active{
       const yakiLine = bonusLines.find((line) => line.querySelector('button')?.textContent.trim() === '焼き鳥');
       if (yakiLine) {
         yakiLine.querySelector('button').dataset.action = 'v61YakitoriForm';
-        yakiLine.querySelectorAll('span').forEach((span, i) => { span.textContent = v61Money(yakitoriMoney[i]); });
+        yakiLine.querySelectorAll('span').forEach((span, i) => { span.textContent = formatRoundedMoney(yakitoriMoney[i]); });
       }
     }
   }
@@ -11144,7 +11136,7 @@ body.stats-v59-landscape #statsView.view.active{
       const score = Number(game.score && game.score[index] || 0);
       const chips = Number(game.chips && game.chips[index] || 0);
       const income = scoreIncome(score) + chipIncome(chips) + Number(yakitoriMoney[index] || 0) + Number(yakumanMoney[index] || 0) - Number(state.tableFee || 0);
-      lines.push(`${index + 1}. ${name}  スコア ${fmt(score)} / チップ ${fmt(chips)} / 焼き鳥収支 ${v61Money(yakitoriMoney[index])} / 役満収支 ${v61Money(yakumanMoney[index])} / 収支 ${v61Money(income)}`);
+      lines.push(`${index + 1}. ${name}  スコア ${fmt(score)} / チップ ${fmt(chips)} / 焼き鳥収支 ${formatRoundedMoney(yakitoriMoney[index])} / 役満収支 ${formatRoundedMoney(yakumanMoney[index])} / 収支 ${formatRoundedMoney(income)}`);
     });
     if (oldShareTextV61 && !(game.yakumanRecords || []).length) return lines.join('\n');
     if (records.length) {
@@ -11154,8 +11146,8 @@ body.stats-v59-landscape #statsView.view.active{
         const mul = v61YakumanMultiplier(record);
         const prefix = mul >= 2 ? 'ダブル役満' : '役満';
         const yaku = record.yakumanName || record.name || '役満';
-        if (record.type === 'tsumo') lines.push(`${i + 1}. ${prefix} ${yaku} ツモ：${winner}（${v61Money(2000 * mul)}円オール）`);
-        else lines.push(`${i + 1}. ${prefix} ${yaku} ロン：${winner} ← ${(game.names || [])[Number(record.from)] || '-'}（${v61Money(3000 * mul)}円）`);
+        if (record.type === 'tsumo') lines.push(`${i + 1}. ${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`);
+        else lines.push(`${i + 1}. ${prefix} ${yaku} ロン：${winner} ← ${(game.names || [])[Number(record.from)] || '-'}（${formatRoundedMoney(3000 * mul)}円）`);
       });
     }
     return lines.join('\n');
@@ -11199,7 +11191,6 @@ body.stats-v59-landscape #statsView.view.active{
   window.__mahjongV62PatchInstalled = true;
 
   function v62ZeroRow(names){ return (names || state.players || []).map(() => 0); }
-  function v62Money(value){ return fmt(Math.round(Number(value || 0))); }
   function v62AllNames(){
     const set = new Set();
     if (typeof ARCHIVE_PLAYERS !== 'undefined' && Array.isArray(ARCHIVE_PLAYERS)) ARCHIVE_PLAYERS.forEach((name) => name && set.add(name));
@@ -11280,8 +11271,8 @@ body.stats-v59-landscape #statsView.view.active{
     const mul = v62Multiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
     const yaku = v62RecordName(record);
-    if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${v62Money(2000 * mul)}円オール）`;
-    return `${prefix} ${yaku} ロン：${winner} ← ${players[Number(record && record.from)] || '-'}（${v62Money(3000 * mul)}円）`;
+    if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`;
+    return `${prefix} ${yaku} ロン：${winner} ← ${players[Number(record && record.from)] || '-'}（${formatRoundedMoney(3000 * mul)}円）`;
   }
   function v62TypeText(types){
     const entries = Object.entries(types || {}).filter(([, n]) => Number(n || 0) > 0);
@@ -11411,7 +11402,7 @@ body.stats-v59-landscape #statsView.view.active{
     metrics.querySelectorAll('[data-v62-yakitori-card]').forEach((el) => el.remove());
     metrics.insertAdjacentHTML('beforeend', `
       <div class="metric-card v62-yakitori-card" data-v62-yakitori-card="1"><span>焼き鳥回数</span><strong>${fmt(found.yakitoriCount || 0)} 回</strong></div>
-      <div class="metric-card v62-yakitori-card" data-v62-yakitori-card="1"><span>焼き鳥支払額</span><strong>${v62Money(found.yakitoriPaid || 0)} 円</strong></div>
+      <div class="metric-card v62-yakitori-card" data-v62-yakitori-card="1"><span>焼き鳥支払額</span><strong>${formatRoundedMoney(found.yakitoriPaid || 0)} 円</strong></div>
     `);
   };
 
@@ -11424,7 +11415,7 @@ body.stats-v59-landscape #statsView.view.active{
       const score = Number(game.score && game.score[index] || 0);
       const chips = Number(game.chips && game.chips[index] || 0);
       const income = scoreIncome(score) + chipIncome(chips) + Number(yakitori.income[index] || 0) + Number(yakumanMoney[index] || 0) - Number(state.tableFee || 0);
-      lines.push(`${index + 1}. ${name}  スコア ${fmt(score)} / チップ ${fmt(chips)} / 焼き鳥 ${fmt(yakitori.count[index] || 0)}回・支払${v62Money(yakitori.paid[index] || 0)}円 / 焼き鳥収支 ${v62Money(yakitori.income[index] || 0)} / 役満収支 ${v62Money(yakumanMoney[index] || 0)} / 収支 ${v62Money(income)}`);
+      lines.push(`${index + 1}. ${name}  スコア ${fmt(score)} / チップ ${fmt(chips)} / 焼き鳥 ${fmt(yakitori.count[index] || 0)}回・支払${formatRoundedMoney(yakitori.paid[index] || 0)}円 / 焼き鳥収支 ${formatRoundedMoney(yakitori.income[index] || 0)} / 役満収支 ${formatRoundedMoney(yakumanMoney[index] || 0)} / 収支 ${formatRoundedMoney(income)}`);
     });
     if (records.length) {
       lines.push('役満記録');
@@ -11632,7 +11623,6 @@ body.stats-v59-landscape #statsView.view.active{
     });
     return total;
   }
-  function v63Money(value){ return fmt(Math.round(Number(value || 0))); }
   function v63MoneySigned(value){
     const n = Math.round(Number(value || 0));
     return `${n > 0 ? '+' : ''}${fmt(n)}`;
@@ -11731,14 +11721,14 @@ body.stats-v59-landscape #statsView.view.active{
     const mul = v63Multiplier(record);
     const prefix = mul >= 2 ? 'ダブル役満' : '役満';
     const yaku = v63RecordName(record);
-    if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${v63Money(2000 * mul)}円オール）`;
-    return `${prefix} ${yaku} ロン：${winner} ← ${players[Number(record && record.from)] || '-'}（${v63Money(3000 * mul)}円）`;
+    if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${formatRoundedMoney(2000 * mul)}円オール）`;
+    return `${prefix} ${yaku} ロン：${winner} ← ${players[Number(record && record.from)] || '-'}（${formatRoundedMoney(3000 * mul)}円）`;
   }
   function v63StreakText(record, names){
     const players = names || state.players || [];
     const normalized = v63NormalizeStreak(record);
     const winner = players[normalized.winner] || '-';
-    return `${winner} ${normalized.count}連勝（${v63Money(v63StreakRate(normalized.count))}円オール）`;
+    return `${winner} ${normalized.count}連勝（${formatRoundedMoney(v63StreakRate(normalized.count))}円オール）`;
   }
 
   const oldCurrentGameSummaryV63 = typeof currentGameSummary === 'function' ? currentGameSummary : null;
@@ -11783,7 +11773,7 @@ body.stats-v59-landscape #statsView.view.active{
     const cells = [label];
     values.forEach((value) => {
       const div = document.createElement('div');
-      div.textContent = v63Money(value);
+      div.textContent = formatRoundedMoney(value);
       cells.push(div);
     });
     return cells;
@@ -11812,14 +11802,14 @@ body.stats-v59-landscape #statsView.view.active{
     const fee = Number(state.tableFee || 0);
     const totalMoney = (state.players || []).map((_, i) => scoreMoney[i] + chipMoney[i] + Number(yakitoriMoney[i] || 0) + Number(yakumanMoney[i] || 0) + Number(streakMoney[i] || 0) - fee);
     const totalRow = v63FindGridRow('合計収支');
-    if (totalRow) totalRow.cells.slice(1).forEach((cell, i) => { cell.textContent = v63Money(totalMoney[i]); });
+    if (totalRow) totalRow.cells.slice(1).forEach((cell, i) => { cell.textContent = formatRoundedMoney(totalMoney[i]); });
   }
   function v63PatchBonusSummary(){
     const summary = document.querySelector('#detailBonusSummary');
     if (!summary) return;
     const streakMoney = v63StreakIncome(state.streakRecords || [], state.players || []);
     let line = summary.querySelector('.v63-streak-line');
-    const html = `<button class="bonus-line-btn" data-action="v63StreakForm" type="button">連勝</button>${streakMoney.map((value) => `<span>${v63Money(value)}</span>`).join('')}`;
+    const html = `<button class="bonus-line-btn" data-action="v63StreakForm" type="button">連勝</button>${streakMoney.map((value) => `<span>${formatRoundedMoney(value)}</span>`).join('')}`;
     if (!line) {
       line = document.createElement('div');
       line.className = 'bonus-line v63-streak-line';
@@ -11851,7 +11841,7 @@ body.stats-v59-landscape #statsView.view.active{
       <div class="v63-streak-row" data-v63-streak-row="${index}">
         <label>連勝数<input class="v63StreakRowCount" type="number" inputmode="numeric" min="3" value="${count}"></label>
         <label>プレイヤー<select class="v63StreakWinner">${v63PlayerOptions(winner)}</select></label>
-        <div class="v63-streak-rate">${v63Money(v63StreakRate(count))}円<br>オール</div>
+        <div class="v63-streak-rate">${formatRoundedMoney(v63StreakRate(count))}円<br>オール</div>
         <button class="v63-streak-remove" type="button">削除</button>
       </div>`;
   }
@@ -11892,7 +11882,7 @@ body.stats-v59-landscape #statsView.view.active{
       document.querySelectorAll('.v63-streak-row').forEach((row) => {
         const c = Math.max(3, Math.floor(Number(row.querySelector('.v63StreakRowCount')?.value || 3)));
         const rate = row.querySelector('.v63-streak-rate');
-        if (rate) rate.innerHTML = `${v63Money(v63StreakRate(c))}円<br>オール`;
+        if (rate) rate.innerHTML = `${formatRoundedMoney(v63StreakRate(c))}円<br>オール`;
       });
       const preview = document.querySelector('#v63StreakPreview');
       if (!preview) return;
@@ -12097,7 +12087,7 @@ body.stats-v59-landscape #statsView.view.active{
     metrics.insertAdjacentHTML('beforeend', `
       <div class="metric-card v63-streak-card" data-v63-streak-card="1"><span>連勝回数</span><strong>${fmt(found.streakWin || 0)} 回</strong></div>
       <div class="metric-card v63-streak-card" data-v63-streak-card="1"><span>最高連勝</span><strong>${fmt(found.streakMax || 0)} 連勝</strong></div>
-      <div class="metric-card v63-streak-card" data-v63-streak-card="1"><span>連勝収支</span><strong>${v63Money(found.streakIncome || 0)} 円</strong></div>
+      <div class="metric-card v63-streak-card" data-v63-streak-card="1"><span>連勝収支</span><strong>${formatRoundedMoney(found.streakIncome || 0)} 円</strong></div>
     `);
   };
 
@@ -12111,7 +12101,7 @@ body.stats-v59-landscape #statsView.view.active{
       const score = Number(game.score && game.score[index] || 0);
       const chips = Number(game.chips && game.chips[index] || 0);
       const income = scoreIncome(score) + chipIncome(chips) + Number(yakitori.income[index] || 0) + Number(yakumanMoney[index] || 0) + Number(streak.income[index] || 0) - Number(state.tableFee || 0);
-      lines.push(`${index + 1}. ${name}  スコア ${fmt(score)} / チップ ${fmt(chips)} / 焼き鳥 ${fmt(yakitori.count[index] || 0)}回・支払${v63Money(yakitori.paid[index] || 0)}円 / 連勝 ${fmt(streak.winCount[index] || 0)}回・最高${fmt(streak.maxStreak[index] || 0)}連勝 / 焼き鳥収支 ${v63Money(yakitori.income[index] || 0)} / 役満収支 ${v63Money(yakumanMoney[index] || 0)} / 連勝収支 ${v63Money(streak.income[index] || 0)} / 収支 ${v63Money(income)}`);
+      lines.push(`${index + 1}. ${name}  スコア ${fmt(score)} / チップ ${fmt(chips)} / 焼き鳥 ${fmt(yakitori.count[index] || 0)}回・支払${formatRoundedMoney(yakitori.paid[index] || 0)}円 / 連勝 ${fmt(streak.winCount[index] || 0)}回・最高${fmt(streak.maxStreak[index] || 0)}連勝 / 焼き鳥収支 ${formatRoundedMoney(yakitori.income[index] || 0)} / 役満収支 ${formatRoundedMoney(yakumanMoney[index] || 0)} / 連勝収支 ${formatRoundedMoney(streak.income[index] || 0)} / 収支 ${formatRoundedMoney(income)}`);
     });
     if (records.length) {
       lines.push('役満記録');
@@ -12484,7 +12474,7 @@ body.stats-v59-landscape #statsView.view.active{
 
   function v64Players(names){ return names || state.players || []; }
   function v64ZeroRow(names){ return v64Players(names).map(() => 0); }
-  function v64Fmt(value){ return typeof fmt === 'function' ? fmt(Math.round(Number(value || 0))) : String(Math.round(Number(value || 0))); }
+  function v64Fmt(value){ return typeof fmt === 'function' ? formatRoundedMoney(value) : String(Math.round(Number(value || 0))); }
   function v64Money(value){ return v64Fmt(value); }
   function v64MoneySigned(value){ const n = Math.round(Number(value || 0)); return `${n > 0 ? '+' : ''}${v64Fmt(n)}`; }
   function v64SumRows(rows, key, names){
@@ -13113,7 +13103,7 @@ return [];
   ];
   const players = (names) => names || state.players || [];
   const zeroRow = (names) => players(names).map(() => 0);
-  const fmt65 = (value) => typeof fmt === 'function' ? fmt(Math.round(Number(value || 0))) : String(Math.round(Number(value || 0)));
+  const fmt65 = (value) => typeof fmt === 'function' ? formatRoundedMoney(value) : String(Math.round(Number(value || 0)));
   const money65 = (value) => fmt65(value);
   const signedMoney65 = (value) => { const n = Math.round(Number(value || 0)); return `${n > 0 ? '+' : ''}${fmt65(n)}`; };
   const esc65 = (value) => typeof escapeHtml === 'function' ? escapeHtml(value) : String(value ?? '').replace(/[&<>"]/g, (s) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]));
@@ -13856,7 +13846,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
   window.__mahjongV68PatchInstalled = true;
   const players = (names) => names || state.players || [];
   const zeroRow = (names) => players(names).map(() => 0);
-  const fmt68 = (value) => typeof fmt === 'function' ? fmt(Math.round(Number(value || 0))) : String(Math.round(Number(value || 0)));
+  const fmt68 = (value) => typeof fmt === 'function' ? formatRoundedMoney(value) : String(Math.round(Number(value || 0)));
   const money68 = (value) => fmt68(value);
   const signedMoney68 = (value) => { const n = Math.round(Number(value || 0)); return `${n > 0 ? '+' : ''}${fmt68(n)}`; };
   const esc68 = (value) => typeof escapeHtml === 'function' ? escapeHtml(value) : String(value ?? '').replace(/[&<>\"]/g, (s) => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[s] || s));
@@ -13967,7 +13957,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
   if (window.__mahjongV69PatchInstalled) return;
   window.__mahjongV69PatchInstalled = true;
   const esc = (value) => typeof escapeHtml === 'function' ? escapeHtml(value) : String(value ?? '').replace(/[&<>\"]/g, (s) => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[s] || s));
-  const fmtLocal = (value) => typeof fmt === 'function' ? fmt(Math.round(Number(value || 0))) : String(Math.round(Number(value || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const fmtLocal = (value) => typeof fmt === 'function' ? formatRoundedMoney(value) : String(Math.round(Number(value || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const signed = (value) => { const n = Math.round(Number(value || 0)); return `${n > 0 ? '+' : ''}${fmtLocal(n)}`; };
   const players = () => Array.isArray(state && state.players) ? state.players : [];
   const rate = (count) => Number(count) >= 5 ? 500 : 300;
@@ -14347,7 +14337,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
   if (window.__mahjongV70PatchInstalled) return;
   window.__mahjongV70PatchInstalled = true;
   const esc = (value) => typeof escapeHtml === 'function' ? escapeHtml(value) : String(value ?? '').replace(/[&<>\"]/g, (s) => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[s] || s));
-  const fmtLocal = (value) => typeof fmt === 'function' ? fmt(Math.round(Number(value || 0))) : String(Math.round(Number(value || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const fmtLocal = (value) => typeof fmt === 'function' ? formatRoundedMoney(value) : String(Math.round(Number(value || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const signed = (value) => { const n = Math.round(Number(value || 0)); return `${n > 0 ? '+' : ''}${fmtLocal(n)}`; };
   const players = () => Array.isArray(state && state.players) ? state.players : [];
   const rate = (count) => Number(count) >= 5 ? 500 : 300;
@@ -15142,7 +15132,7 @@ body.stats-landscape-mode #statsView .stats-grid{
     '四暗刻（スーアンコウ）','四暗刻単騎（スーアンコウ）','国士無双（コクシムソウ）','国士無双十三面待ち（コクシムソウジュウサンメンマチ）','大三元（ダイサンゲン）','字一色（ツーイーソー）','緑一色（リューイーソー）','清老頭（チンロウトウ）','小四喜（ショウスーシー）','大四喜（ダイスーシー）','九蓮宝燈（チュウレンポウトウ）','純正九蓮宝燈（ジュンセイチュウレンポウトウ）','地和（チーホー）','天和（テンホー）','四槓子（スーカンツ）','数え役満（かぞえやくまん）'
   ];
   const esc = (value) => typeof escapeHtml === 'function' ? escapeHtml(value) : String(value ?? '').replace(/[&<>\"]/g, (s) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s] || s));
-  const fmtNum = (value) => typeof fmt === 'function' ? fmt(Math.round(Number(value || 0))) : String(Math.round(Number(value || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const fmtNum = (value) => typeof fmt === 'function' ? formatRoundedMoney(value) : String(Math.round(Number(value || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const signed = (value) => { const n = Math.round(Number(value || 0)); return `${n > 0 ? '+' : ''}${fmtNum(n)}`; };
   const players = (names) => Array.isArray(names) ? names : (Array.isArray(state.players) ? state.players : []);
   const zeroRow = (names) => players(names).map(() => 0);
