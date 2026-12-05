@@ -13857,7 +13857,8 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     const promise = dramaticConfirm({ title:'チップ枚数の入力', html, warning:'合計が0ならOKです。0でない場合は保存時に止めます。', okLabel:'保存', cancelLabel:'キャンセル' });
     let activeInput = null; let guard = null;
     const inputs = () => Array.from(document.querySelectorAll('.v68-chip-input'));
-    const sumNow = () => (state.players || []).reduce((acc, _, i) => acc + Number(document.querySelector(`.v68-chip-input[data-index="${i}"]`)?.value || 0), 0);
+    const readChipCount = (i) => Number(document.querySelector(`.v68-chip-input[data-index="${i}"]`)?.value || 0);
+    const sumNow = () => (state.players || []).reduce((acc, _, i) => acc + readChipCount(i), 0);
     const setActive = (input) => { inputs().forEach((el) => el.classList.toggle('active', el === input)); activeInput = input || activeInput; };
     const update = () => { const status = document.querySelector('#v68ChipSum'); if (!status) return; const sum = sumNow(); status.textContent = sum === 0 ? '合計 0：OK' : `合計 ${fmt68(sum)}：合っていません`; status.classList.toggle('bad', sum !== 0); };
     setTimeout(() => {
@@ -13868,7 +13869,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       const ok = document.querySelector('#confirmOk'); if (ok) ok.addEventListener('click', guard, true); update();
     }, 0);
     const ok = await promise; const okButton = document.querySelector('#confirmOk'); if (okButton && guard) okButton.removeEventListener('click', guard, true); if (!ok) return;
-    const chips = (state.players || []).map((_, i) => Number(document.querySelector(`.v68-chip-input[data-index="${i}"]`)?.value || 0)); if (chips.reduce((a,b)=>a+b,0) !== 0) { if (typeof toast === 'function') toast('チップ合計が0ではありません'); return; } setSessionChips(chips); saveRefresh('チップ枚数を保存しました');
+    const chips = (state.players || []).map((_, i) => readChipCount(i)); if (chips.reduce((a,b)=>a+b,0) !== 0) { if (typeof toast === 'function') toast('チップ合計が0ではありません'); return; } setSessionChips(chips); saveRefresh('チップ枚数を保存しました');
   }
   function yakitoriIncomeFromSelected(selected, names){
     const ps = players(names); const picked = ps.map((_, i) => !!(selected || [])[i]); const yakiIndexes = picked.map((v,i)=>v?i:null).filter((v)=>v!=null); const safeIndexes = picked.map((v,i)=>!v?i:null).filter((v)=>v!=null); const total = ps.map(()=>0); const yaki = yakiIndexes.length; const safe = safeIndexes.length; if (!yaki || !safe) return total;
