@@ -3814,11 +3814,11 @@ body.stats-landscape-mode #statsView .stat-head{
 <script id="v90-analysis-yakuman-compact-script">
 (function(){
   const TEXT = {
-    title: "\u4e0a\u304c\u308a\u5f79\u6e80",
-    yakuman: "\u5f79\u6e80",
-    item: "\u4ef6",
-    close: "\u9589\u3058\u308b",
-    back: "\u623b\u308b"
+    title: "上がり役満",
+    yakuman: "役満",
+    item: "件",
+    close: "閉じる",
+    back: "戻る"
   };
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;",
@@ -3848,7 +3848,7 @@ body.stats-landscape-mode #statsView .stat-head{
     const text = String(item || "").trim();
     const match = text.match(/^(.*?)(\d+)\s*\u56de$/);
     if (!match) return { name: text, count: "" };
-    return { name: match[1].trim(), count: `${match[2]}\u56de` };
+    return { name: match[1].trim(), count: `${match[2]}回` };
   }
 
   function nameSize(name){
@@ -4469,7 +4469,7 @@ body.stats-landscape-mode #statsView .stat-head{
     if (typeof show === "function") show("detailView");
     state.date = game.date;
     if (typeof renderDetail === "function") renderDetail();
-    if (typeof toast === "function") toast(`${dateOnly102(game.date)} \u3092\u7de8\u96c6\u7528\u306b\u958b\u304d\u307e\u3057\u305f`);
+    if (typeof toast === "function") toast(`${dateOnly102(game.date)} を編集用に開きました`);
     return true;
   }
 
@@ -4487,7 +4487,7 @@ body.stats-landscape-mode #statsView .stat-head{
     const targetKey = state.v101EditingHistoryKey || key102(state.v102EditingHistorySnapshot);
     const targetDate = state.v58EditingHistoryDate || state.date;
     if (!targetKey && !targetDate) {
-      if (typeof toast === "function") toast("\u5c65\u6b74\u7de8\u96c6\u4e2d\u3067\u306f\u3042\u308a\u307e\u305b\u3093");
+      if (typeof toast === "function") toast("履歴編集中ではありません");
       return;
     }
     const summary = { ...summary102(), date: targetDate };
@@ -4511,7 +4511,7 @@ body.stats-landscape-mode #statsView .stat-head{
     delete state.v102EditingHistorySnapshot;
     if (typeof save === "function") save();
     if (typeof render === "function") render();
-    if (typeof toast === "function") toast(updated ? "\u5c65\u6b74\u3078\u4fdd\u5b58\u3057\u307e\u3057\u305f" : "\u4fdd\u5b58\u5bfe\u8c61\u306e\u5c65\u6b74\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093");
+    if (typeof toast === "function") toast(updated ? "履歴へ保存しました" : "保存対象の履歴が見つかりません");
   }
 
   const oldArchive102 = typeof archiveCurrentGame === "function" ? archiveCurrentGame : null;
@@ -7542,9 +7542,9 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
 <script id="v91-analysis-yakuman-final-script">
 (function(){
   const TEXT = {
-    title: "\u4e0a\u304c\u308a\u5f79\u6e80",
-    yakuman: "\u5f79\u6e80",
-    item: "\u4ef6"
+    title: "上がり役満",
+    yakuman: "役満",
+    item: "件"
   };
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;",
@@ -18565,11 +18565,11 @@ body.stats-landscape-mode #statsView .stats-scroll{
 <script id="v87-yakuman-cell-collapse-final-script">
 (function(){
   const TEXT = {
-    yakuman: "\u5f79\u6e80",
-    item: "\u4ef6",
-    title: "\u4e0a\u304c\u308a\u5f79\u6e80",
-    close: "\u9589\u3058\u308b",
-    back: "\u623b\u308b"
+    yakuman: "役満",
+    item: "件",
+    title: "上がり役満",
+    close: "閉じる",
+    back: "戻る"
   };
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;",
@@ -18789,9 +18789,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
 <script id="v92-analysis-yakuman-after-final-style-script">
 (function(){
-  const TITLE = "\u4e0a\u304c\u308a\u5f79\u6e80";
-  const YAKUMAN = "\u5f79\u6e80";
-  const ITEM = "\u4ef6";
+  const TITLE = "上がり役満";
+  const YAKUMAN = "役満";
+  const ITEM = "件";
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -18962,12 +18962,12 @@ body.stats-landscape-mode #statsView .stats-scroll{
 <script id="v93-analysis-player-picker-script">
 (function(){
   const TEXT = {
-    title: "\u5bfe\u8c61\u30d7\u30ec\u30a4\u30e4\u30fc\u3092\u9078\u629e",
-    selected: "\u9078\u629e\u4e2d",
-    games: "\u534a\u8358",
-    close: "\u9589\u3058\u308b",
-    back: "\u623b\u308b",
-    changed: "\u5bfe\u8c61\u3092\u5909\u66f4\u3057\u307e\u3057\u305f"
+    title: "対象プレイヤーを選択",
+    selected: "選択中",
+    games: "半荘",
+    close: "閉じる",
+    back: "戻る",
+    changed: "対象を変更しました"
   };
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;",
@@ -19139,10 +19139,10 @@ body.stats-landscape-mode #statsView .stats-scroll{
 <script id="v94-analysis-trend-period-script">
 (function(){
   const LABELS = {
-    day: "\u65e5\u5225",
-    month: "\u6708\u5225",
-    year: "\u5e74\u5225",
-    noData: "\u8868\u793a\u3067\u304d\u308b\u5bfe\u5c40\u30c7\u30fc\u30bf\u304c\u3042\u308a\u307e\u305b\u3093"
+    day: "日別",
+    month: "月別",
+    year: "年別",
+    noData: "表示できる対局データがありません"
   };
   const MODES = ["day", "month", "year"];
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -19559,13 +19559,13 @@ body.stats-landscape-mode #statsView .stats-scroll{
 <script id="v97-roster-player-delete-script">
 (function(){
   const TEXT = {
-    title: "\u30d7\u30ec\u30a4\u30e4\u30fc\u3092\u524a\u9664",
-    messageSuffix: "\u3092\u767b\u9332\u6e08\u307f\u30d7\u30ec\u30a4\u30e4\u30fc\u304b\u3089\u524a\u9664\u3057\u307e\u3059\u304b\uff1f",
-    warning: "\u5bfe\u5c40\u5c65\u6b74\u306f\u524a\u9664\u3057\u307e\u305b\u3093\u3002\u73fe\u5728\u306e\u9078\u629e\u304b\u3089\u3082\u5916\u308c\u307e\u3059\u3002",
-    ok: "\u524a\u9664",
-    cancel: "\u30ad\u30e3\u30f3\u30bb\u30eb",
-    deletedSuffix: "\u3092\u524a\u9664\u3057\u307e\u3057\u305f",
-    label: "\u524a\u9664"
+    title: "プレイヤーを削除",
+    messageSuffix: "を登録済みプレイヤーから削除しますか？",
+    warning: "対局履歴は削除しません。現在の選択からも外れます。",
+    ok: "削除",
+    cancel: "キャンセル",
+    deletedSuffix: "を削除しました",
+    label: "削除"
   };
 
   function normalizeName(name){
@@ -19599,7 +19599,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       button.type = "button";
       button.dataset.v97DeletePlayer = name;
       button.setAttribute("aria-label", `${name} ${TEXT.label}`);
-      button.textContent = "\u00d7";
+      button.textContent = "×";
       wrap.appendChild(button);
     });
   }
@@ -19778,7 +19778,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
         ? v59YakumanText
         : (typeof v58YakumanText === "function" ? v58YakumanText : null);
       return `<div class="yakuman-log">${records.map((record, i) => {
-        const text = textFn ? textFn(record, game.names || []) : ((record && (record.yakumanName || record.name)) || "\u5f79\u6e80");
+        const text = textFn ? textFn(record, game.names || []) : ((record && (record.yakumanName || record.name)) || "役満");
         return `<div>${i + 1}. ${esc101(text)}</div>`;
       }).join("")}</div>`;
     } catch(e) {
@@ -19810,7 +19810,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     if (typeof show === "function") show("detailView");
     if (typeof renderDetail === "function") renderDetail();
     if (typeof save === "function") save();
-    if (typeof toast === "function") toast("\u7de8\u96c6\u7528\u306b\u958b\u304d\u307e\u3057\u305f");
+    if (typeof toast === "function") toast("編集用に開きました");
   }
 
   function renderHistory101(){
@@ -19818,12 +19818,12 @@ body.stats-landscape-mode #statsView .stats-scroll{
     if (!historyList) return;
     const count = Array.isArray(state.history) ? state.history.length : 0;
     if (!count) {
-      historyList.innerHTML = '<div class="v81-history-empty">\u5bfe\u5c40\u5c65\u6b74\u306f\u3042\u308a\u307e\u305b\u3093\u3002</div>';
+      historyList.innerHTML = '<div class="v81-history-empty">対局履歴はありません。</div>';
       return;
     }
     const rows = entries101();
     if (!rows.length) {
-      historyList.innerHTML = '<div class="v81-history-empty">\u30d5\u30a3\u30eb\u30bf\u6761\u4ef6\u306b\u5408\u3046\u5c65\u6b74\u306f\u3042\u308a\u307e\u305b\u3093\u3002</div>';
+      historyList.innerHTML = '<div class="v81-history-empty">フィルタ条件に合う履歴はありません。</div>';
       return;
     }
 
@@ -19831,7 +19831,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       <article class="history-item" data-v101-history-item="${historyIndex}" data-v101-history-key="${attr101(key)}">
         <div class="history-fold-head">
           <div class="history-fold-date">${esc101(dateOnly101(game.date))}</div>
-          <button class="history-toggle-btn" data-v101-history-toggle="${historyIndex}" data-v101-history-key="${attr101(key)}" type="button">\u958b\u304f</button>
+          <button class="history-toggle-btn" data-v101-history-toggle="${historyIndex}" data-v101-history-key="${attr101(key)}" type="button">開く</button>
         </div>
         <div class="history-fold-body" data-v101-history-body="${historyIndex}" data-v101-history-key="${attr101(key)}" hidden>
           <div class="history-grid">
@@ -19839,16 +19839,16 @@ body.stats-landscape-mode #statsView .stats-scroll{
               <div>
                 <div class="history-name">${esc101(name)}</div>
                 <div class="history-score">${fmt101(game.score && game.score[i] || 0)}</div>
-                <div class="chip">\u30c1 ${fmt101(game.chips && game.chips[i] || 0)}</div>
-                <div class="chip">\u5f79 ${esc101(winnerTypes101(game, i))}</div>
+                <div class="chip">チ ${fmt101(game.chips && game.chips[i] || 0)}</div>
+                <div class="chip">役 ${esc101(winnerTypes101(game, i))}</div>
               </div>
             `).join("")}
           </div>
           ${yakumanLog101(game)}
-          <div class="history-draft-note">\u7de8\u96c6\u3067\u958b\u3044\u3066\u3082\u3001\u5c65\u6b74\u3078\u4fdd\u5b58\u3059\u308b\u307e\u3067\u5143\u30c7\u30fc\u30bf\u306f\u5909\u66f4\u3057\u307e\u305b\u3093\u3002</div>
+          <div class="history-draft-note">編集で開いても、履歴へ保存するまで元データは変更しません。</div>
           <div class="history-actions-row">
-            <button class="mini-btn" data-v101-history-detail="${historyIndex}" data-v101-history-key="${attr101(key)}" type="button">\u7de8\u96c6\u3067\u958b\u304f</button>
-            <button class="mini-btn" data-v82-delete-history="${historyIndex}" type="button">\u524a\u9664</button>
+            <button class="mini-btn" data-v101-history-detail="${historyIndex}" data-v101-history-key="${attr101(key)}" type="button">編集で開く</button>
+            <button class="mini-btn" data-v82-delete-history="${historyIndex}" type="button">削除</button>
           </div>
         </div>
       </article>
@@ -19866,7 +19866,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       if (!body) return;
       const opening = body.hidden;
       body.hidden = !opening;
-      toggle.textContent = opening ? "\u9589\u3058\u308b" : "\u958b\u304f";
+      toggle.textContent = opening ? "閉じる" : "開く";
       return;
     }
 
@@ -19877,7 +19877,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       event.stopImmediatePropagation();
       const game = findGameByKey101(detail.dataset.v101HistoryKey || "", detail.dataset.v101HistoryDetail);
       if (!game) {
-        if (typeof toast === "function") toast("\u958b\u304f\u5c65\u6b74\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093");
+        if (typeof toast === "function") toast("開く履歴が見つかりません");
         if (typeof renderHistory === "function") renderHistory();
         return;
       }
@@ -19992,7 +19992,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
       const roundTicks = Array.from({ length: steps + 1 }, (_, idx) => {
         const tx = x(idx);
-        const label = idx === 0 ? "\u958b\u59cb" : `${idx}\u56de\u6226`;
+        const label = idx === 0 ? "開始" : `${idx}回戦`;
         return `
           <line x1="${tx.toFixed(1)}" y1="${top}" x2="${tx.toFixed(1)}" y2="${height - bottom}" stroke="rgba(255,255,255,.10)" stroke-width="1"></line>
           <text x="${tx.toFixed(1)}" y="${height - 24}" fill="rgba(247,247,242,.76)" font-size="13" text-anchor="middle">${label}</text>
@@ -20003,7 +20003,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
         const color = colors[pi % colors.length];
         const pts = values.map((v, idx) => `${x(idx).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
         const dots = values.map((v, idx) => {
-          const title = `${names[pi] || ""} ${idx === 0 ? "\u958b\u59cb" : `${idx}\u56de\u6226`} ${fmtV100(v)}pt`;
+          const title = `${names[pi] || ""} ${idx === 0 ? "開始" : `${idx}回戦`} ${fmtV100(v)}pt`;
           return `
             <circle cx="${x(idx).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${idx === values.length - 1 ? 5.2 : 4.1}" fill="${color}" stroke="#101010" stroke-width="2">
               <title>${escV100(title)}</title>
@@ -20016,21 +20016,21 @@ body.stats-landscape-mode #statsView .stats-scroll{
         `;
       }).join("");
 
-      const labels = names.map((name, i) => `<span style="color:${colors[i % colors.length]}">\u25a0 ${escV100(name)} ${fmtV100(cumulative[i][cumulative[i].length - 1])}pt</span>`).join("");
+      const labels = names.map((name, i) => `<span style="color:${colors[i % colors.length]}">■ ${escV100(name)} ${fmtV100(cumulative[i][cumulative[i].length - 1])}pt</span>`).join("");
       const roundRows = rounds.length ? rounds.map((round, roundIndex) => `
         <div class="daily-round-row">
-          <b>${roundIndex + 1}\u56de</b>
+          <b>${roundIndex + 1}回</b>
           ${names.map((name, i) => {
             const value = Number(round[i] || 0);
             const color = colors[i % colors.length];
             return `<span style="color:${color}">${escV100(name)} ${value > 0 ? "+" : ""}${fmtV100(value)}</span>`;
           }).join("")}
         </div>
-      `).join("") : '<div class="daily-round-row empty">\u307e\u3060\u56de\u6226\u30c7\u30fc\u30bf\u304c\u3042\u308a\u307e\u305b\u3093</div>';
+      `).join("") : '<div class="daily-round-row empty">まだ回戦データがありません</div>';
 
       return `
         <div class="daily-graph-box v98-daily-graph-box">
-          <svg style="width:${width}px;max-width:none" viewBox="0 0 ${width} ${height}" aria-label="\u305d\u306e\u65e5\u306e\u30dd\u30a4\u30f3\u30c8\u63a8\u79fb">
+          <svg style="width:${width}px;max-width:none" viewBox="0 0 ${width} ${height}" aria-label="その日のポイント推移">
             <rect x="0" y="0" width="${width}" height="${height}" fill="#101010"></rect>
             ${roundTicks}
             <line x1="${left}" y1="${zeroY.toFixed(1)}" x2="${width - right}" y2="${zeroY.toFixed(1)}" stroke="rgba(244,212,122,.44)" stroke-width="2"></line>
