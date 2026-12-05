@@ -20011,7 +20011,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
       return `
         <div class="daily-graph-box v98-daily-graph-box">
-          <svg style="width:${width}px;max-width:none" viewBox="0 0 ${width} ${height}" aria-label="その日のポイント推移">
+          <svg style="width:${width}px;max-width:none" viewBox="0 0 ${width} ${height}" role="img" aria-label="その日のポイント推移">
             <rect x="0" y="0" width="${width}" height="${height}" fill="#101010"></rect>
             ${roundTicks}
             <line x1="${left}" y1="${zeroY.toFixed(1)}" x2="${width - right}" y2="${zeroY.toFixed(1)}" stroke="rgba(244,212,122,.44)" stroke-width="2"></line>
