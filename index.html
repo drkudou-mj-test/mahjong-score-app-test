@@ -18103,17 +18103,21 @@ body.stats-landscape-mode #statsView .stats-scroll{
     if (typeof show === "function") show("iconView");
   }
 
+  function saveAndRefreshPlayerIcons(){
+    if (typeof save === "function") save();
+    renderIconPicker();
+    renderHomeIcons();
+    enhancePlayerCards();
+    decorateNameIcons();
+  }
+
   function selectIcon(iconId){
     ensureIconState();
     const name = state.iconPickerPlayerName || (state.roster || [])[0];
     if (!name) return;
     if (!iconChoices().some((icon) => icon.id === iconId)) return;
     state.playerIconMap[name] = iconId;
-    if (typeof save === "function") save();
-    renderIconPicker();
-    renderHomeIcons();
-    enhancePlayerCards();
-    decorateNameIcons();
+    saveAndRefreshPlayerIcons();
     if (typeof toast === "function") toast(TEXT.changed);
   }
 
@@ -18131,11 +18135,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       const custom = state.customPlayerIcons.find((item) => item && item.id === icon.id);
       if (custom) custom.label = trimmed;
     }
-    if (typeof save === "function") save();
-    renderIconPicker();
-    renderHomeIcons();
-    enhancePlayerCards();
-    decorateNameIcons();
+    saveAndRefreshPlayerIcons();
     if (typeof toast === "function") toast(TEXT.renamed);
   }
 
@@ -18177,11 +18177,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       state.customPlayerIcons.push(icon);
       const name = state.iconPickerPlayerName || (state.roster || [])[0];
       if (name) state.playerIconMap[name] = id;
-      if (typeof save === "function") save();
-      renderIconPicker();
-      renderHomeIcons();
-      enhancePlayerCards();
-      decorateNameIcons();
+      saveAndRefreshPlayerIcons();
       if (typeof toast === "function") toast(TEXT.added);
     } catch (error) {
       console.error(error);
