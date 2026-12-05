@@ -20804,20 +20804,22 @@ body.stats-landscape-mode #statsView .stats-scroll{
     loadExact108(findByKey108(button.dataset.v108HistoryKey || "", button.dataset.v108HistoryOpen));
   }, true);
 
+  function renderActiveHistory108() {
+    if (document.querySelector("#historyView.view.active")) renderHistory108();
+  }
+
   const oldRender108 = typeof render === "function" ? render : null;
   if (oldRender108 && !oldRender108.__v108HistoryRenderExactWrapped) {
     const wrapped = function(){
       const result = oldRender108.apply(this, arguments);
-      if (document.querySelector("#historyView.view.active")) renderHistory108();
+      renderActiveHistory108();
       return result;
     };
     wrapped.__v108HistoryRenderExactWrapped = true;
     render = wrapped;
   }
 
-  setTimeout(() => {
-    if (document.querySelector("#historyView.view.active")) renderHistory108();
-  }, 0);
+  setTimeout(renderActiveHistory108, 0);
 })();
 </script>
 <script id="v109-history-edit-touch-final-open">
