@@ -13853,7 +13853,8 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
   function setSessionChips(values){ ensureRoundArrays(); if (!(state.rounds || []).length) return; state.roundChips = state.rounds.map(() => zeroRow()); state.roundChips[state.rounds.length - 1] = (state.players || []).map((_, i) => Number(values[i] || 0)); if (typeof recomputeChips === 'function') recomputeChips(); else state.chips = sumRows(state.roundChips); }
   async function openChipEditor(){
     const chipTotal = sumRows(state.roundChips || []);
-    const html = `<div class="v68-chip-form"><div class="v68-note">対局全体のチップ枚数を入力してください。下の電卓で入力します。ポイントには入れず、金額計算だけに使います。</div><div class="v68-chip-head"><span>名前</span><span>チップ枚数</span></div>${(state.players || []).map((name, index) => { const value = Number(chipTotal[index] || 0); return `<label class="v68-chip-row"><span>${esc68(name)}</span><input class="v68-chip-input" data-index="${index}" type="text" inputmode="none" readonly placeholder="0" value="${value === 0 ? '' : value}"></label>`; }).join('')}<div id="v68ChipSum" class="v68-chip-sum"></div><div class="v68-keypad" aria-label="チップ入力用電卓">${['7','8','9','4','5','6','1','2','3','-/+','0','C'].map((key) => `<button data-v68-chip-key="${key}" type="button">${key}</button>`).join('')}</div></div>`;
+    const keyLabels = { "C": "入力したチップ枚数をクリア", "-/+": "チップ枚数の符号を切り替え" };
+    const html = `<div class="v68-chip-form"><div class="v68-note">対局全体のチップ枚数を入力してください。下の電卓で入力します。ポイントには入れず、金額計算だけに使います。</div><div class="v68-chip-head"><span>名前</span><span>チップ枚数</span></div>${(state.players || []).map((name, index) => { const value = Number(chipTotal[index] || 0); return `<label class="v68-chip-row"><span>${esc68(name)}</span><input class="v68-chip-input" data-index="${index}" type="text" inputmode="none" readonly placeholder="0" value="${value === 0 ? '' : value}"></label>`; }).join('')}<div id="v68ChipSum" class="v68-chip-sum"></div><div class="v68-keypad" aria-label="チップ入力用電卓">${['7','8','9','4','5','6','1','2','3','-/+','0','C'].map((key) => `<button data-v68-chip-key="${key}" type="button"${keyLabels[key] ? ` aria-label="${keyLabels[key]}"` : ""}>${key}</button>`).join('')}</div></div>`;
     const promise = dramaticConfirm({ title:'チップ枚数の入力', html, warning:'合計が0ならOKです。0でない場合は保存時に止めます。', okLabel:'保存', cancelLabel:'キャンセル' });
     let activeInput = null; let guard = null;
     const inputs = () => Array.from(document.querySelectorAll('.v68-chip-input'));
@@ -14373,7 +14374,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     const html = `<div class="v70-streak-form">
       <div class="v70-streak-note">3連勝・4連勝は300円オール。5連勝以降は500円オール。上部は固定、追加欄だけ下でスクロールします。</div>
       <div class="v70-streak-add"><label>連勝数<input id="v70StreakCount" class="v70-streak-count" type="text" inputmode="none" readonly placeholder="3" value=""></label><button id="v70AddStreak" class="v70-add-btn" type="button">3連勝を追加</button></div>
-      <div class="v70-streak-keypad" aria-label="連勝数入力用電卓">${['0','1','2','3','4','5','6','7','8','9','←','C'].map((key) => `<button data-v70-streak-key="${key}" type="button"${key === "←" ? ' aria-label="連勝数の末尾1桁を削除"' : ''}>${key}</button>`).join('')}</div>
+      <div class="v70-streak-keypad" aria-label="連勝数入力用電卓">${['0','1','2','3','4','5','6','7','8','9','←','C'].map((key) => `<button data-v70-streak-key="${key}" type="button"${key === "←" ? ' aria-label="連勝数の末尾1桁を削除"' : key === "C" ? ' aria-label="入力した連勝数をクリア"' : ''}>${key}</button>`).join('')}</div>
       <div id="v70StreakPreview" class="v70-streak-preview"></div>
       <div id="v70StreakRows" class="v70-streak-rows">${records.map((record, i) => rowHtml(record, i)).join('')}</div>
     </div>`;
