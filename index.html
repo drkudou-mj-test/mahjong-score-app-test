@@ -19173,12 +19173,16 @@ body.stats-landscape-mode #statsView .stats-scroll{
     return { sort: `${y}-${m}-${d}`, day: `${m}/${d}`, month: `${y}/${m}`, year: y };
   }
 
+  function trendEntry(game, index){
+    return { game, index, score: Number(game?.score?.[index] || 0), date: game?.date || "" };
+  }
+
   function sourceEntries(){
     const player = selectedPlayer();
     try {
       if (typeof analysisGames === "function") {
         return analysisGames(player)
-          .map(({ game, index }) => ({ game, index, score: Number(game?.score?.[index] || 0), date: game?.date || "" }))
+          .map(({ game, index }) => trendEntry(game, index))
           .filter((entry) => entry.game && Number.isFinite(entry.score));
       }
     } catch (error) {}
@@ -19186,7 +19190,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     return history.flatMap((game) => {
       const index = Array.isArray(game?.names) ? game.names.indexOf(player) : -1;
       if (index < 0) return [];
-      return [{ game, index, score: Number(game?.score?.[index] || 0), date: game?.date || "" }];
+      return [trendEntry(game, index)];
     });
   }
 
