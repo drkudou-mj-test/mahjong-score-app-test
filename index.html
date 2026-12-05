@@ -7002,8 +7002,9 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const pointSum = points.reduce((sum, point) => sum + Number(point || 0), 0);
     const expected = Number(state.startPoint || 0) * state.players.length;
     const pointDiff = pointSum - expected;
-    notice.classList.toggle('warn', pointDiff !== 0 || balance !== 0);
-    notice.classList.toggle('error', pointDiff !== 0 || balance !== 0);
+    const hasImbalance = pointDiff !== 0 || balance !== 0;
+    notice.classList.toggle('warn', hasImbalance);
+    notice.classList.toggle('error', hasImbalance);
     if (pointDiff !== 0) {
       notice.textContent = `終局点合計が ${pointDiff > 0 ? '+' : ''}${fmt(pointDiff)} 点です`;
       return;
