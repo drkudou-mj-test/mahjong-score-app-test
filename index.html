@@ -17976,6 +17976,11 @@ body.stats-landscape-mode #statsView .stats-scroll{
     return `${inlineIconMarkup(name, index, iconClass)}<span class="v84-inline-name-text">${escapeText(name)}</span>`;
   }
 
+  function selectedPlayerIndex(element, fallbackIndex){
+    const index = Number(element.dataset.selectPlayer);
+    return Number.isInteger(index) ? index : fallbackIndex;
+  }
+
   function decorateNameIcons(){
     ensureIconState();
     try {
@@ -17990,8 +17995,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       });
 
       document.querySelectorAll("#windTabs .wind-tab").forEach((tab, fallbackIndex) => {
-        const index = Number(tab.dataset.selectPlayer);
-        const playerIndex = Number.isInteger(index) ? index : fallbackIndex;
+        const playerIndex = selectedPlayerIndex(tab, fallbackIndex);
         const name = playerNames[playerIndex] || tab.querySelector(".wind-name")?.textContent?.trim() || "";
         const nameCell = tab.querySelector(".wind-name");
         if (!name || !nameCell) return;
@@ -18002,8 +18006,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       });
 
       document.querySelectorAll("#inputPlayerList .input-row").forEach((row, fallbackIndex) => {
-        const index = Number(row.dataset.selectPlayer);
-        const playerIndex = Number.isInteger(index) ? index : fallbackIndex;
+        const playerIndex = selectedPlayerIndex(row, fallbackIndex);
         const name = playerNames[playerIndex] || row.children[0]?.textContent?.trim() || "";
         const nameCell = row.children[0];
         if (!name || !nameCell) return;
