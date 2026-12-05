@@ -20682,7 +20682,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       <article class="history-item" data-v108-history-item="${historyIndex}" data-v108-history-key="${attr108(key)}">
         <div class="history-fold-head">
           <div class="history-fold-date">${esc108(dateOnly108(game.date))}</div>
-          <button class="history-toggle-btn" data-v108-history-toggle="${historyIndex}" data-v108-history-key="${attr108(key)}" type="button">開く</button>
+          <button class="history-toggle-btn" data-v108-history-toggle="${historyIndex}" data-v108-history-key="${attr108(key)}" type="button" aria-expanded="false">開く</button>
         </div>
         <div class="history-fold-body" data-v108-history-body="${historyIndex}" data-v108-history-key="${attr108(key)}" hidden>
           <div class="history-grid">
@@ -20717,6 +20717,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       if (!body) return;
       const opening = body.hidden;
       body.hidden = !opening;
+      toggle.setAttribute("aria-expanded", String(opening));
       toggle.textContent = opening ? "閉じる" : "開く";
       return;
     }
