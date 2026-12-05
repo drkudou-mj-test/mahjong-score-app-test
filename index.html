@@ -11777,10 +11777,13 @@ body.stats-v59-landscape #statsView.view.active{
     if (Array.isArray(state.yakumanRecords) && state.yakumanRecords.length) return v63YakumanIncome(state.yakumanRecords, state.players || []);
     return v63SumRows(state.roundExtras, 'shugi');
   }
+  function v63CurrentStreakIncome(){
+    return v63StreakIncome(state.streakRecords || [], state.players || []);
+  }
   function v63PatchDetailIncomeRows(){
     const grid = document.querySelector('#roundGrid');
     if (!grid) return;
-    const streakMoney = v63StreakIncome(state.streakRecords || [], state.players || []);
+    const streakMoney = v63CurrentStreakIncome();
     v63RemoveIncomeRow('連勝収支');
     const totalRowBefore = v63FindGridRow('合計収支');
     if (totalRowBefore) {
@@ -11802,7 +11805,7 @@ body.stats-v59-landscape #statsView.view.active{
   function v63PatchBonusSummary(){
     const summary = document.querySelector('#detailBonusSummary');
     if (!summary) return;
-    const streakMoney = v63StreakIncome(state.streakRecords || [], state.players || []);
+    const streakMoney = v63CurrentStreakIncome();
     let line = summary.querySelector('.v63-streak-line');
     const html = `<button class="bonus-line-btn" data-action="v63StreakForm" type="button">連勝</button>${streakMoney.map((value) => `<span>${formatRoundedMoney(value)}</span>`).join('')}`;
     if (!line) {
