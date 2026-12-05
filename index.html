@@ -14826,6 +14826,12 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     const currentSeat = Number(state.seatCount || (state.players && state.players.length) || 4);
     const editingHistory = Boolean(state.v58EditingHistoryDate);
     const store = liveStore();
+    const clearHistoryEditingState = () => {
+      delete state.v58EditingHistoryDate;
+      delete state.v59AllowHistoryWrite;
+      delete state.v67LiveGameSnapshot;
+      delete state.v67LiveGameSnapshotReason;
+    };
 
     if (state.v67LiveGameSnapshot) storeSnapshotForSeat(state.v67LiveGameSnapshot);
     if (hasActiveGame() && !editingHistory) {
@@ -14845,7 +14851,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       if (resume) {
         if (!sameActive && saved) applyGame(saved);
         if (saved) delete store[String(seatCount)];
-        delete state.v58EditingHistoryDate; delete state.v59AllowHistoryWrite; delete state.v67LiveGameSnapshot; delete state.v67LiveGameSnapshotReason;
+        clearHistoryEditingState();
         if (typeof beginPointInput === 'function') beginPointInput();
         if (typeof save === 'function') save();
         if (typeof show === 'function') show('inputView');
@@ -14856,7 +14862,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     }
 
     if (currentSeat !== seatCount && !editingHistory) storeCurrentIfLive();
-    delete state.v58EditingHistoryDate; delete state.v59AllowHistoryWrite; delete state.v67LiveGameSnapshot; delete state.v67LiveGameSnapshotReason;
+    clearHistoryEditingState();
     const selected = Array.isArray(state.players) ? state.players.filter(Boolean) : [];
     if (selected.length < seatCount && Array.isArray(state.roster) && state.roster.length >= seatCount) state.players = state.roster.slice(0, seatCount);
     else state.players = selected.slice(0, seatCount);
