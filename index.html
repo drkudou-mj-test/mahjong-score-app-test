@@ -4810,8 +4810,8 @@ function historyEditGameKey(game) {
           </div>
         </div>
         <label class="wide-btn icon-add-btn" for="iconPhotoInput">写真から追加</label>
-        <input id="iconPhotoInput" class="icon-photo-input" type="file" accept="image/*">
-        <div class="icon-photo-note">画像は自動で256pxの正方形に切り抜かれます。</div>
+        <input id="iconPhotoInput" class="icon-photo-input" type="file" accept="image/*" aria-describedby="iconPhotoNote">
+        <div class="icon-photo-note" id="iconPhotoNote">画像は自動で256pxの正方形に切り抜かれます。</div>
         <div class="icon-grid" id="iconGrid"></div>
       </div>
     </section>
