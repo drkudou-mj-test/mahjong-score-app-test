@@ -20457,13 +20457,15 @@ body.stats-landscape-mode #statsView .stats-scroll{
       || "";
   }
 
+  function historyKey107(element){
+    return element.dataset.v104HistoryKey
+      || element.dataset.v103HistoryKey
+      || element.dataset.v101HistoryKey;
+  }
+
   function rowKey107(button){
     const row = row107(button);
-    return button.dataset.v104HistoryKey
-      || button.dataset.v103HistoryKey
-      || button.dataset.v101HistoryKey
-      || (row && (row.dataset.v104HistoryKey || row.dataset.v103HistoryKey || row.dataset.v101HistoryKey))
-      || "";
+    return historyKey107(button) || (row && historyKey107(row)) || "";
   }
 
   function rowDate107(button){
