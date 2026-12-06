@@ -19600,16 +19600,17 @@ body.stats-landscape-mode #statsView .stats-scroll{
   }
 
   async function askDeletePlayer(name){
+    const message = `${name}${TEXT.messageSuffix}`;
     if (typeof dramaticConfirm === "function") {
       return await dramaticConfirm({
         title: TEXT.title,
-        message: `${name}${TEXT.messageSuffix}`,
+        message,
         warning: TEXT.warning,
         okLabel: TEXT.ok,
         cancelLabel: TEXT.cancel
       });
     }
-    return window.confirm(`${name}${TEXT.messageSuffix}\n${TEXT.warning}`);
+    return window.confirm(`${message}\n${TEXT.warning}`);
   }
 
   async function deleteRosterPlayer(name){
