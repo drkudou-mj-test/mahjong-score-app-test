@@ -3978,6 +3978,11 @@ function escapeHistoryAttribute(value) {
   return escapeHistoryHtml(value).replace(/`/g, "&#96;");
 }
 
+function historyDateLabelFromText(text) {
+  const match = text.match(/^\d{4}\/\d{2}\/\d{2}/);
+  return match ? match[0] : text.split(' ')[0];
+}
+
 function historyEditGameKey(game) {
   "use strict";
   if (!game) return "";
@@ -10439,8 +10444,7 @@ body.stats-v59-landscape #statsView.view.active{
   }
   function v59DateOnly(value){
     const text = String(value || '日付なし');
-    const match = text.match(/^\d{4}\/\d{2}\/\d{2}/);
-    return match ? match[0] : text.split(' ')[0];
+    return historyDateLabelFromText(text);
   }
   function v59Ranks(scores){
     const order = (scores || []).map((score, index) => ({ score:Number(score || 0), index })).sort((a,b) => b.score - a.score);
@@ -15368,8 +15372,7 @@ body.stats-landscape-mode #statsView .stats-grid{
     const text = String(value || '日付なし');
     if (typeof v59DateOnly === 'function') return v59DateOnly(text);
     if (typeof v58DateOnly === 'function') return v58DateOnly(text);
-    const match = text.match(/^\d{4}\/\d{2}\/\d{2}/);
-    return match ? match[0] : text.split(' ')[0];
+    return historyDateLabelFromText(text);
   }
 
   function filterSetV78(){
@@ -15900,8 +15903,7 @@ body.stats-landscape-mode #statsView .stats-grid{
     const text = String(value || '日付なし');
     if (typeof v59DateOnly === 'function') return v59DateOnly(text);
     if (typeof v58DateOnly === 'function') return v58DateOnly(text);
-    const match = text.match(/^\d{4}\/\d{2}\/\d{2}/);
-    return match ? match[0] : text.split(' ')[0];
+    return historyDateLabelFromText(text);
   }
   function filterSet80(){
     try {
@@ -16159,8 +16161,7 @@ body.stats-landscape-mode #statsView .stats-grid{
     const text = String(value || '日付なし');
     try { if (typeof v59DateOnly === 'function') return v59DateOnly(text); } catch(e){}
     try { if (typeof v58DateOnly === 'function') return v58DateOnly(text); } catch(e){}
-    const match = text.match(/^\d{4}\/\d{2}\/\d{2}/);
-    return match ? match[0] : text.split(' ')[0];
+    return historyDateLabelFromText(text);
   }
 
   function filterSet82(){
@@ -17214,8 +17215,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const text = String(value || '日付なし');
     try { if (typeof v59DateOnly === 'function') return v59DateOnly(text); } catch(e){}
     try { if (typeof v58DateOnly === 'function') return v58DateOnly(text); } catch(e){}
-    const match = text.match(/^\d{4}\/\d{2}\/\d{2}/);
-    return match ? match[0] : text.split(' ')[0];
+    return historyDateLabelFromText(text);
   }
 
   function filterSet81(){
