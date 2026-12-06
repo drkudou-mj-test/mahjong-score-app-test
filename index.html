@@ -5457,11 +5457,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       renderSettings();
       updateInputNotice();
     }
+    const MENU_CLOSE_BUTTON_HTML = `<button class="menu-close-btn" data-action="closeMenu" type="button">閉じる</button>`;
+
     function openMenu() {
       const active = activeViewId();
       const sheet = $("#menuSheet");
       sheet.className = "sheet fold-sheet";
-      const closeButton = `<button class="menu-close-btn" data-action="closeMenu" type="button">閉じる</button>`;
       if (active === "playerView") {
         sheet.classList.add("player-sheet");
         sheet.innerHTML = `
@@ -5472,7 +5473,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="newGame" data-seats="3" type="button">上位3人で開始</button>
           <button data-action="settings" type="button">ルール設定</button>
           <button data-action="backup" type="button">バックアップ</button>
-          ${closeButton}
+          ${MENU_CLOSE_BUTTON_HTML}
         `;
       } else if (active === "detailView") {
         sheet.classList.add("detail-sheet");
@@ -5486,7 +5487,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="analysis" type="button">グラフを見る</button>
           <button data-action="share" type="button">結果をシェア</button>
           <button data-action="clear" type="button">この対局を消去</button>
-          ${closeButton}
+          ${MENU_CLOSE_BUTTON_HTML}
         `;
       } else if (active === "historyView") {
         sheet.classList.add("history-sheet");
@@ -5498,7 +5499,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="import" type="button">バックアップを読み込み</button>
           <button data-action="stats" type="button">成績表を見る</button>
           <button data-action="home" type="button">HOMEへ戻る</button>
-          ${closeButton}
+          ${MENU_CLOSE_BUTTON_HTML}
         `;
       } else if (active === "statsView") {
         sheet.classList.add("stats-sheet");
@@ -5510,7 +5511,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="settings" type="button">集計ルールを確認</button>
           <button data-action="analysis" type="button">詳細分析へ移動</button>
           <button data-action="home" type="button">HOMEへ戻る</button>
-          ${closeButton}
+          ${MENU_CLOSE_BUTTON_HTML}
         `;
       } else if (active === "analysisView") {
         sheet.classList.add("analysis-sheet");
@@ -5523,7 +5524,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="backup" type="button">データをバックアップ</button>
           <button data-action="settings" type="button">集計設定を開く</button>
           <button data-action="home" type="button">HOMEへ戻る</button>
-          ${closeButton}
+          ${MENU_CLOSE_BUTTON_HTML}
         `;
       } else if (active === "inputView") {
         sheet.classList.add("input-sheet");
@@ -5536,7 +5537,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="detail" type="button">現在の対局詳細</button>
           <button data-action="finishGame" type="button">対局終了</button>
           <button data-action="home" type="button">HOMEへ戻る</button>
-          ${closeButton}
+          ${MENU_CLOSE_BUTTON_HTML}
         `;
       } else if (active === "settingsView") {
         sheet.classList.add("settings-sheet");
@@ -5547,7 +5548,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="import" type="button">バックアップを読み込み</button>
           <button data-action="history" type="button">対局履歴へ</button>
           <button data-action="home" type="button">HOMEへ戻る</button>
-          ${closeButton}
+          ${MENU_CLOSE_BUTTON_HTML}
         `;
       } else {
         sheet.innerHTML = `
@@ -5563,7 +5564,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="exportCsv" type="button">CSV出力</button>
           <button data-action="backup" type="button">バックアップ</button>
           <button data-action="clear" type="button">現在の対局を消去</button>
-          ${closeButton}
+          ${MENU_CLOSE_BUTTON_HTML}
         `;
       }
       $("#overlay").classList.add("show");
@@ -7143,7 +7144,6 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const sheet = $('#menuSheet');
     const active = activeViewId();
     sheet.className = 'sheet fold-sheet';
-    const closeButton = `<button class="menu-close-btn" data-action="closeMenu" type="button">閉じる</button>`;
     if (active === 'playerView') {
       sheet.innerHTML = `
         <div class="fold-title">プレイヤー選択メニュー</div>
@@ -7152,7 +7152,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         <button data-action="newGame" data-seats="4" type="button">この4人で開始</button>
         <button data-action="newGame" data-seats="3" type="button">上位3人で開始</button>
         <button data-action="settings" type="button">基本設定</button>
-        ${closeButton}`;
+        ${MENU_CLOSE_BUTTON_HTML}`;
     } else if (active === 'detailView') {
       sheet.classList.add('detail-sheet');
       sheet.innerHTML = `
@@ -7164,7 +7164,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         <button data-action="dailyGraph" type="button">その日のポイント推移</button>
         <button data-action="share" type="button">結果をシェア</button>
         <button data-action="clear" type="button">この対局を消去</button>
-        ${closeButton}`;
+        ${MENU_CLOSE_BUTTON_HTML}`;
     } else if (active === 'inputView') {
       sheet.classList.add('input-sheet');
       sheet.innerHTML = `
@@ -7174,7 +7174,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         <button data-action="detail" type="button">現在の対局詳細</button>
         <button data-action="finishGame" type="button">対局終了</button>
         <button data-action="home" type="button">HOMEへ戻る</button>
-        ${closeButton}`;
+        ${MENU_CLOSE_BUTTON_HTML}`;
     } else if (active === 'historyView') {
       sheet.classList.add('history-sheet');
       sheet.innerHTML = `
@@ -7184,7 +7184,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         <button data-action="backup" type="button">履歴データをバックアップ</button>
         <button data-action="stats" type="button">成績表を見る</button>
         <button data-action="home" type="button">HOMEへ戻る</button>
-        ${closeButton}`;
+        ${MENU_CLOSE_BUTTON_HTML}`;
     } else if (active === 'statsView') {
       sheet.classList.add('stats-sheet');
       sheet.innerHTML = `
@@ -7194,7 +7194,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         <button data-action="exportCsv" type="button">成績データを書き出し</button>
         <button data-action="analysis" type="button">詳細分析へ移動</button>
         <button data-action="home" type="button">HOMEへ戻る</button>
-        ${closeButton}`;
+        ${MENU_CLOSE_BUTTON_HTML}`;
     } else if (active === 'analysisView') {
       sheet.classList.add('analysis-sheet');
       sheet.innerHTML = `
@@ -7203,7 +7203,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         <button data-action="stats" type="button">横スクロール成績表へ</button>
         <button data-action="history" type="button">対局履歴を見る</button>
         <button data-action="home" type="button">HOMEへ戻る</button>
-        ${closeButton}`;
+        ${MENU_CLOSE_BUTTON_HTML}`;
     } else if (active === 'settingsView') {
       sheet.classList.add('settings-sheet');
       sheet.innerHTML = `
@@ -7213,7 +7213,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         <button data-action="import" type="button">バックアップを読み込み</button>
         <button data-action="history" type="button">対局履歴へ</button>
         <button data-action="home" type="button">HOMEへ戻る</button>
-        ${closeButton}`;
+        ${MENU_CLOSE_BUTTON_HTML}`;
     } else {
       sheet.innerHTML = `
         <div class="fold-title">メニュー</div>
@@ -7228,7 +7228,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         <button data-action="exportCsv" type="button">CSV出力</button>
         <button data-action="backup" type="button">バックアップ</button>
         <button data-action="clear" type="button">現在の対局を消去</button>
-        ${closeButton}`;
+        ${MENU_CLOSE_BUTTON_HTML}`;
     }
     $('#overlay').classList.add('show');
   };
