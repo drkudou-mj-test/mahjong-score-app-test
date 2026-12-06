@@ -14398,11 +14398,16 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     };
+    const appendRow = () => {
+      const box = document.querySelector('#v70StreakRows');
+      if (!box) return false;
+      box.insertAdjacentHTML('beforeend', rowHtml({ count:currentCount(), winner:null }, rows().length));
+      return true;
+    };
     const ensureTargetRow = () => {
       let row = targetRow();
       if (!row) {
-        const box = document.querySelector('#v70StreakRows');
-        if (box) box.insertAdjacentHTML('beforeend', rowHtml({ count:currentCount(), winner:null }, rows().length));
+        appendRow();
         row = targetRow();
       }
       return row;
@@ -14463,12 +14468,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       const add = document.querySelector('#v70AddStreak');
       if (add) add.onclick = (event) => {
         event.preventDefault();
-        const box = document.querySelector('#v70StreakRows');
-        let newRow = null;
-        if (box) {
-          box.insertAdjacentHTML('beforeend', rowHtml({ count:currentCount(), winner:null }, rows().length));
-          newRow = rows().at(-1);
-        }
+        const newRow = appendRow() ? rows().at(-1) : null;
         bindRows();
         update();
         scrollRowsToNew(newRow);
