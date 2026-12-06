@@ -20630,13 +20630,15 @@ body.stats-landscape-mode #statsView .stats-scroll{
       historyList.innerHTML = '<div class="v81-history-empty">フィルタ条件に合う履歴はありません。</div>';
       return;
     }
-    historyList.innerHTML = rows.map(({ game, historyIndex, key }) => `
-      <article class="history-item" data-v108-history-item="${historyIndex}" data-v108-history-key="${escapeHistoryAttribute(key)}">
+    historyList.innerHTML = rows.map(({ game, historyIndex, key }) => {
+      const escapedKey = escapeHistoryAttribute(key);
+      return `
+      <article class="history-item" data-v108-history-item="${historyIndex}" data-v108-history-key="${escapedKey}">
         <div class="history-fold-head">
           <div class="history-fold-date">${escapeHistoryHtml(dateOnly108(game.date))}</div>
-          <button class="history-toggle-btn" data-v108-history-toggle="${historyIndex}" data-v108-history-key="${escapeHistoryAttribute(key)}" type="button" aria-expanded="false">開く</button>
+          <button class="history-toggle-btn" data-v108-history-toggle="${historyIndex}" data-v108-history-key="${escapedKey}" type="button" aria-expanded="false">開く</button>
         </div>
-        <div class="history-fold-body" data-v108-history-body="${historyIndex}" data-v108-history-key="${escapeHistoryAttribute(key)}" hidden>
+        <div class="history-fold-body" data-v108-history-body="${historyIndex}" data-v108-history-key="${escapedKey}" hidden>
           <div class="history-grid">
             ${(game.names || []).map((name, i) => `
               <div>
@@ -20648,12 +20650,13 @@ body.stats-landscape-mode #statsView .stats-scroll{
           </div>
           <div class="history-draft-note">編集で開いても、履歴へ保存するまで元データは変更しません。</div>
           <div class="history-actions-row">
-            <button class="mini-btn" data-v108-history-open="${historyIndex}" data-v108-history-key="${escapeHistoryAttribute(key)}" type="button">編集で開く</button>
+            <button class="mini-btn" data-v108-history-open="${historyIndex}" data-v108-history-key="${escapedKey}" type="button">編集で開く</button>
             <button class="mini-btn" data-v82-delete-history="${historyIndex}" type="button">削除</button>
           </div>
         </div>
       </article>
-    `).join("");
+    `;
+    }).join("");
   }
 
   renderHistory = renderHistory108;
