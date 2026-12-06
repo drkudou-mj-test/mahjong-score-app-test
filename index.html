@@ -14362,7 +14362,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
   function rowHtml(record, idx){
     const r = normalize(record || { count:3, winner:null });
     return `<div class="v70-streak-row" data-v70-streak-row="${idx}" data-count="${r.count}">
-      <div class="v70-row-head"><span>${idx + 1}回目：${r.count}連勝</span><button class="v70-delete-btn" data-v70-streak-remove type="button">削除</button></div>
+      <div class="v70-row-head"><span>${idx + 1}回目：${r.count}連勝</span><button class="v70-delete-btn" data-v70-streak-remove type="button" aria-label="${r.count}連勝の記録を削除">削除</button></div>
       <div class="v70-streak-meta">${fmtLocal(rate(r.count))}円オール。勝ったプレイヤーを押してください。</div>
       <div class="v70-player-buttons">${players().map((name, i) => `<button class="v70-player-btn v70-streak-choice${r.winner === i ? ' active' : ''}" data-index="${i}" aria-pressed="${r.winner === i ? 'true' : 'false'}" type="button">${esc(name)}</button>`).join('')}</div>
     </div>`;
