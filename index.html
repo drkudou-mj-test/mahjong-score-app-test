@@ -5767,7 +5767,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       renderInputs();
     }
     function resetInputDrafts() {
-      if (state.inputMode === "editRound" && Number.isInteger(state.editingRoundIndex) && state.rounds[state.editingRoundIndex]) {
+      if (isEditingRound() && state.rounds[state.editingRoundIndex]) {
         state.pointDrafts = state.rounds[state.editingRoundIndex].map((value) => Number(value || 0));
       } else {
         state.pointDrafts = Array(state.players.length).fill(null);
@@ -6324,9 +6324,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         </div>
       `;
     }
+    function isEditingRound() {
+      return state.inputMode === "editRound" && Number.isInteger(state.editingRoundIndex);
+    }
     function renderInputs() {
       ensurePointDrafts();
-      const isEdit = state.inputMode === "editRound" && Number.isInteger(state.editingRoundIndex);
+      const isEdit = isEditingRound();
       const roundNumber = isEdit ? state.editingRoundIndex + 1 : state.rounds.length + 1;
       $("#inputSub").textContent = isEdit ? `${roundNumber}回戦を修正` : `${roundNumber}回戦`;
       const guide = $("#scoreGuideTitle");
@@ -6393,7 +6396,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     function updateInputNotice() {
       const points = currentPointInputs();
       const notice = $("#notice");
-      const isEdit = state.inputMode === "editRound" && Number.isInteger(state.editingRoundIndex);
+      const isEdit = isEditingRound();
       const missing = points.filter((point) => point == null).length;
       if (missing) {
         $("#autoPointPreview").innerHTML = `${missing}人が未入力です`;
@@ -6446,7 +6449,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         toast("未入力のプレイヤーがあります");
         return;
       }
-      const isEdit = state.inputMode === "editRound" && Number.isInteger(state.editingRoundIndex);
+      const isEdit = isEditingRound();
       const row = isEdit ? points.map((value) => Number(value || 0)) : pointRowFromEndPoints(points);
       const chips = $$(".chipInput").map((input) => Number(input.value || 0));
       const yakitori = $$(".yakitoriInput").map((input) => Number(input.value || 0));
@@ -6956,7 +6959,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
 
   renderInputs = function () {
     ensurePointDrafts();
-    const isEdit = state.inputMode === 'editRound' && Number.isInteger(state.editingRoundIndex);
+    const isEdit = isEditingRound();
     const roundNumber = isEdit ? state.editingRoundIndex + 1 : state.rounds.length + 1;
     $('#inputSub').textContent = isEdit ? `${roundNumber}回戦を修正` : `${roundNumber}回戦`;
     const guide = $('#scoreGuideTitle');
@@ -7027,7 +7030,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       toast('未入力のプレイヤーがあります');
       return;
     }
-    const isEdit = state.inputMode === 'editRound' && Number.isInteger(state.editingRoundIndex);
+    const isEdit = isEditingRound();
     const row = pointRowFromEndPoints(points);
     const roundIndex = isEdit ? state.editingRoundIndex : state.rounds.length;
     const balance = scoreBalance(row);
