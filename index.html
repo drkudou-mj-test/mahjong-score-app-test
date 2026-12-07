@@ -19047,7 +19047,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const html = `<div class="v93-analysis-picker">${list.map((name, index) => {
       const selected = index === active;
       const meta = selected ? TEXT.selected : `${gameCount(name)}${TEXT.games}`;
-      return `<button class="v93-analysis-player ${selected ? "active" : ""}" data-v93-analysis-player="${esc(name)}" type="button" aria-current="${selected}"><span class="v93-analysis-icon"><img src="${esc(iconFor(name, index))}" alt=""></span><span class="v93-analysis-name">${esc(name)}</span><span class="v93-analysis-meta">${esc(meta)}</span></button>`;
+      const escapedName = esc(name);
+      return `<button class="v93-analysis-player ${selected ? "active" : ""}" data-v93-analysis-player="${escapedName}" type="button" aria-current="${selected}"><span class="v93-analysis-icon"><img src="${esc(iconFor(name, index))}" alt=""></span><span class="v93-analysis-name">${escapedName}</span><span class="v93-analysis-meta">${esc(meta)}</span></button>`;
     }).join("")}</div>`;
     if (typeof dramaticConfirm === "function") {
       const promise = dramaticConfirm({ title: TEXT.title, html, okLabel: TEXT.close, cancelLabel: TEXT.back });
