@@ -8776,7 +8776,10 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   }
   function v55YakumanOptions(selected) {
     const current = selected || V55_YAKUMAN_NAMES[0];
-    return V55_YAKUMAN_NAMES.map((name) => `<option value="${escapeHtml(name)}" ${name === current ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('');
+    return V55_YAKUMAN_NAMES.map((name) => {
+      const escapedName = escapeHtml(name);
+      return `<option value="${escapedName}" ${name === current ? 'selected' : ''}>${escapedName}</option>`;
+    }).join('');
   }
   function v55YakumanText(record, names) {
     const players = names || state.players || [];
