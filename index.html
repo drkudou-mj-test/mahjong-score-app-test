@@ -18104,9 +18104,13 @@ body.stats-landscape-mode #statsView .stats-scroll{
     decorateNameIcons();
   }
 
+  function iconAssignmentPlayerName(){
+    return state.iconPickerPlayerName || (state.roster || [])[0];
+  }
+
   function selectIcon(iconId){
     ensureIconState();
-    const name = state.iconPickerPlayerName || (state.roster || [])[0];
+    const name = iconAssignmentPlayerName();
     if (!name) return;
     if (!iconChoices().some((icon) => icon.id === iconId)) return;
     state.playerIconMap[name] = iconId;
@@ -18168,7 +18172,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
         label: `${TEXT.custom} ${state.customPlayerIcons.length + 1}`
       };
       state.customPlayerIcons.push(icon);
-      const name = state.iconPickerPlayerName || (state.roster || [])[0];
+      const name = iconAssignmentPlayerName();
       if (name) state.playerIconMap[name] = id;
       saveAndRefreshPlayerIcons();
       if (typeof toast === "function") toast(TEXT.added);
