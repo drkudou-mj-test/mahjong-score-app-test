@@ -14450,7 +14450,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       preview.innerHTML = `<div class="v70-preview-title">清算プレビュー（名前を押して選択）</div><div class="v70-preview-grid">${players().map((name, i) => {
         const value = Number(income[i] || 0);
         const cls = value > 0 ? 'plus' : value < 0 ? 'minus' : '';
-        const selected = Number(activePreviewIndex) === i ? ' v70-preview-selected' : '';
+        const selected = activePreviewIndex === i ? ' v70-preview-selected' : '';
         return `<div class="v70-preview-row"><button class="${selected}" data-v70-streak-preview-player="${i}" type="button">${esc(name)}</button><strong class="${cls}">${signed(value)}円</strong></div>`;
       }).join('')}</div><div class="v70-preview-mini">${data.length ? `${data.length}回分を清算します。` : '連勝記録なし：全員0円です。'}</div>`;
     };
