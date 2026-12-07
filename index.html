@@ -19967,11 +19967,11 @@ body.stats-landscape-mode #statsView .stats-scroll{
       const roundLabel = (idx) => idx === 0 ? "開始" : `${idx}回戦`;
 
       const roundTicks = Array.from({ length: steps + 1 }, (_, idx) => {
-        const tx = x(idx);
+        const tickX = x(idx).toFixed(1);
         const label = roundLabel(idx);
         return `
-          <line x1="${tx.toFixed(1)}" y1="${top}" x2="${tx.toFixed(1)}" y2="${height - bottom}" stroke="rgba(255,255,255,.10)" stroke-width="1"></line>
-          <text x="${tx.toFixed(1)}" y="${height - 24}" fill="rgba(247,247,242,.76)" font-size="13" text-anchor="middle">${label}</text>
+          <line x1="${tickX}" y1="${top}" x2="${tickX}" y2="${height - bottom}" stroke="rgba(255,255,255,.10)" stroke-width="1"></line>
+          <text x="${tickX}" y="${height - 24}" fill="rgba(247,247,242,.76)" font-size="13" text-anchor="middle">${label}</text>
         `;
       }).join("");
 
