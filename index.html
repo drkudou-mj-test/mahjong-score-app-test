@@ -15168,7 +15168,7 @@ body.stats-landscape-mode #statsView .stats-grid{
       <label class="v65-wide">役満名<select class="v65YakumanName">${yakumanOptions(record.yakumanName || record.name)}</select></label>
       <label>和了者<select class="v65YakumanWinner">${playerOptions(record.winner, true)}</select></label>
       <label>和了<select class="v65YakumanType" aria-label="和了方法"><option value="ron" ${type !== 'tsumo' ? 'selected' : ''}>ロン</option><option value="tsumo" ${type === 'tsumo' ? 'selected' : ''}>ツモ</option></select></label>
-      <label>放銃者<select class="v65YakumanFrom">${playerOptions(record.from, true)}</select></label>
+      <label>放銃者<select class="v65YakumanFrom" aria-label="役満の放銃者">${playerOptions(record.from, true)}</select></label>
       <label>倍率<select class="v65YakumanMultiplier" aria-label="役満の倍率"><option value="1" ${multiplier === 1 ? 'selected' : ''}>役満</option><option value="2" ${multiplier === 2 ? 'selected' : ''}>ダブル役満</option></select></label>
     </div>`;
   }
