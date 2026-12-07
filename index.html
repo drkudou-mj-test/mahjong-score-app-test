@@ -6969,7 +6969,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     if (guideSub) guideSub.textContent = '持ち点入力モード';
     const winds = ['東', '南', '西', '北'];
     $('#windTabs').innerHTML = state.players.map((name, index) => `
-      <button class="wind-tab ${index === state.currentInputIndex ? 'active' : ''}" data-select-player="${index}" type="button">
+      <button class="wind-tab ${index === state.currentInputIndex ? 'active' : ''}" data-select-player="${index}" type="button" aria-pressed="${index === state.currentInputIndex}">
         <span class="wind-name">${escapeHtml(name)}</span><span class="wind-badge">${winds[index] || ''}</span>
       </button>
     `).join('');
