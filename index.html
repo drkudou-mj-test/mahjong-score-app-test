@@ -14381,7 +14381,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     const html = `<div class="v70-streak-form">
       <div class="v70-streak-note">3連勝・4連勝は300円オール。5連勝以降は500円オール。上部は固定、追加欄だけ下でスクロールします。</div>
       <div class="v70-streak-add"><label>連勝数<input id="v70StreakCount" aria-label="連勝数（画面内の電卓で入力）" class="v70-streak-count" type="text" inputmode="none" readonly placeholder="3" value=""></label><button id="v70AddStreak" class="v70-add-btn" type="button">3連勝を追加</button></div>
-      <div class="v70-streak-keypad" aria-label="連勝数入力用電卓">${['0','1','2','3','4','5','6','7','8','9','←','C'].map((key) => `<button data-v70-streak-key="${key}" type="button"${key === "←" ? ' aria-label="連勝数の末尾1桁を削除"' : key === "C" ? ' aria-label="入力した連勝数をクリア"' : ''}>${key}</button>`).join('')}</div>
+      <div class="v70-streak-keypad" role="group" aria-label="連勝数入力用電卓">${['0','1','2','3','4','5','6','7','8','9','←','C'].map((key) => `<button data-v70-streak-key="${key}" type="button"${key === "←" ? ' aria-label="連勝数の末尾1桁を削除"' : key === "C" ? ' aria-label="入力した連勝数をクリア"' : ''}>${key}</button>`).join('')}</div>
       <div id="v70StreakPreview" class="v70-streak-preview"></div>
       <div id="v70StreakRows" class="v70-streak-rows">${records.map((record, i) => rowHtml(record, i)).join('')}</div>
     </div>`;
