@@ -20031,8 +20031,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
       const content = (text.textContent || "").trim();
       const x = Number(text.getAttribute("x") || 0);
       const y = Number(text.getAttribute("y") || 0);
-      if (content.includes("pt") && y < 24) text.setAttribute("y", "24");
-      if (content.includes("pt") && x < 54) text.setAttribute("x", "56");
+      const isPointLabel = content.includes("pt");
+      if (isPointLabel && y < 24) text.setAttribute("y", "24");
+      if (isPointLabel && x < 54) text.setAttribute("x", "56");
       if (/^\d{1,2}\/\d{1,2}/.test(content) && x < 50) {
         text.setAttribute("x", "58");
         text.setAttribute("text-anchor", "start");
