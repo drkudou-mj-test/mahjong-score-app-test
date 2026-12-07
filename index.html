@@ -6210,6 +6210,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const ranks = entries.map(({ game, index }) => rankForGame(game, index));
       const games = entries.length;
       const avgRank = games ? ranks.reduce((sum, rank) => sum + rank, 0) / games : 0;
+      const avgRankText = games ? avgRank.toFixed(2) : "-";
       const topRate = games ? ranks.filter((rank) => rank === 1).length / games : 0;
       const secondRate = games ? ranks.filter((rank) => rank <= 2).length / games : 0;
       const rankCounts = [1, 2, 3, 4].map((rank) => ranks.filter((value) => value === rank).length);
@@ -6219,7 +6220,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       $("#analysisMetrics").innerHTML = [
         ["総対戦数", `${games} 戦`],
         ["総合pt", `${total > 0 ? "+" : ""}${total.toFixed(1)} pt`],
-        ["平均順位", games ? `${avgRank.toFixed(2)} 位` : "-"],
+        ["平均順位", games ? `${avgRankText} 位` : avgRankText],
         ["連対率", `${Math.round(secondRate * 1000) / 10} %`],
         ["最高pt", `${best > 0 ? "+" : ""}${best.toFixed(1)}`],
         ["最低pt", `${worst > 0 ? "+" : ""}${worst.toFixed(1)}`]
@@ -6231,7 +6232,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         return `<tr><td>${index + 1}位</td><td>${pct}%</td><td>${count}回</td></tr>`;
       }).join("");
       $("#rankDistribution").innerHTML = `
-        <div class="donut" style="${donutStyle(rankCounts, games)}"><span>平均順位<br>${games ? avgRank.toFixed(2) : "-"}</span></div>
+        <div class="donut" style="${donutStyle(rankCounts, games)}"><span>平均順位<br>${avgRankText}</span></div>
         <table class="mini-table"><tbody>${rankParts}</tbody></table>
       `;
       renderSeatStats(entries);
