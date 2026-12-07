@@ -19275,8 +19275,10 @@ body.stats-landscape-mode #statsView .stats-scroll{
     }).join("");
     const bars = rows.map((row, index) => {
       const x = xFor(index);
-      const y = row.score >= 0 ? yFor(row.cumulative) : yFor(row.cumulative - row.score);
-      const h = Math.abs(yFor(row.cumulative - row.score) - yFor(row.cumulative));
+      const previousY = yFor(row.cumulative - row.score);
+      const currentY = yFor(row.cumulative);
+      const y = row.score >= 0 ? currentY : previousY;
+      const h = Math.abs(previousY - currentY);
       const color = row.score >= 0 ? "rgba(19,183,129,.22)" : "rgba(224,80,80,.24)";
       return `<rect x="${(x - 3).toFixed(1)}" y="${Math.min(y, zeroY).toFixed(1)}" width="6" height="${Math.max(2, h).toFixed(1)}" rx="3" fill="${color}"></rect>`;
     }).join("");
