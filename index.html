@@ -6385,7 +6385,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const currentUma = (state.uma || []).join(",");
       body.innerHTML = `
         <div class="quick-rule-grid">
-          <label>スコア単価<input id="quickScoreRateInput" class="quickRuleInput" type="number" inputmode="numeric" value="${Number(state.scoreRate || 0)}"></label>
+          <label>スコア単価<input id="quickScoreRateInput" class="quickRuleInput" type="number" inputmode="numeric" enterkeyhint="next" value="${Number(state.scoreRate || 0)}"></label>
           <label>チップ単価<input id="quickChipRateInput" class="quickRuleInput" type="number" inputmode="numeric" value="${Number(state.chipRate || 0)}"></label>
           <label>開始持ち点<input id="quickStartPointInput" class="quickRuleInput" type="number" inputmode="numeric" value="${Number(state.startPoint || 25000)}"></label>
           <label>返し点<input id="quickReturnPointInput" class="quickRuleInput" type="number" inputmode="numeric" value="${Number(state.returnPoint || 30000)}"></label>
