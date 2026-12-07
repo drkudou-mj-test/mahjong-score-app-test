@@ -17908,12 +17908,15 @@ body.stats-landscape-mode #statsView .stats-scroll{
     ensureIconState();
     const originalIcons = (typeof PLAYER_AVATAR_IMAGES !== "undefined" && Array.isArray(PLAYER_AVATAR_IMAGES) ? PLAYER_AVATAR_IMAGES : [])
       .filter(Boolean)
-      .map((src, index) => ({
-        id: `original-${String(index + 1).padStart(2, "0")}`,
-        src,
-        label: `元 ${String(index + 1).padStart(2, "0")}`,
-        team: "元アイコン"
-      }));
+      .map((src, index) => {
+        const number = String(index + 1).padStart(2, "0");
+        return {
+          id: `original-${number}`,
+          src,
+          label: `元 ${number}`,
+          team: "元アイコン"
+        };
+      });
     const customIcons = (state.customPlayerIcons || []).map((icon, index) => ({
       ...icon,
       label: icon.label || `${TEXT.custom} ${index + 1}`,
