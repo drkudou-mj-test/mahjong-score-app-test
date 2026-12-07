@@ -19261,9 +19261,10 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const yFor = (value) => top + (max - value) / range * plotH;
     const points = rows.map((row, index) => `${xFor(index).toFixed(1)},${yFor(row.cumulative).toFixed(1)}`).join(" ");
     const zeroY = yFor(0);
+    const zeroYText = zeroY.toFixed(1);
     const labelCount = Math.min(4, rows.length);
     const labelIndices = new Set(Array.from({length: labelCount}, (_, i) => labelCount === 1 ? 0 : Math.round(i * (rows.length - 1) / (labelCount - 1))));
-    const area = `${left},${zeroY.toFixed(1)} ${points} ${xFor(rows.length - 1).toFixed(1)},${zeroY.toFixed(1)}`;
+    const area = `${left},${zeroYText} ${points} ${xFor(rows.length - 1).toFixed(1)},${zeroYText}`;
     const circles = rows.map((row, index) => {
       const x = xFor(index);
       const y = yFor(row.cumulative);
@@ -19293,7 +19294,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
           <stop offset="100%" stop-color="#f4d47a" stop-opacity=".02"></stop>
         </linearGradient>
       </defs>
-      <line x1="${left}" y1="${zeroY.toFixed(1)}" x2="${width - right}" y2="${zeroY.toFixed(1)}" stroke="rgba(255,255,255,.34)" stroke-dasharray="4 5"></line>
+      <line x1="${left}" y1="${zeroYText}" x2="${width - right}" y2="${zeroYText}" stroke="rgba(255,255,255,.34)" stroke-dasharray="4 5"></line>
       <line x1="${left}" y1="${top}" x2="${left}" y2="${height - bottom}" stroke="rgba(241,216,155,.24)"></line>
       <line x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}" stroke="rgba(241,216,155,.24)"></line>
       <text x="${left + 2}" y="14" fill="rgba(255,248,231,.78)" font-size="12">${niceNumber(max)}</text>
