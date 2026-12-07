@@ -11356,7 +11356,8 @@ body.stats-v59-landscape #statsView.view.active{
     if (!grid || !names) return;
     document.documentElement.style.setProperty('--stats-col-count', String(headers.length));
     names.innerHTML = rows.map((row) => `<div>${escapeHtml(row.name)}</div>`).join('');
-    const cells = [headers.map((h) => `<div class="stat-head${h === '上がり役満' ? ' stat-yakuman-types' : ''}${h.includes('焼き鳥') ? ' stat-yakitori-note' : ''}">${h}</div>`).join('')];
+    const columnClass = (header) => `${header === '上がり役満' ? ' stat-yakuman-types' : ''}${header.includes('焼き鳥') ? ' stat-yakitori-note' : ''}`;
+    const cells = [headers.map((h) => `<div class="stat-head${columnClass(h)}">${h}</div>`).join('')];
     rows.forEach(({ data }) => {
       const games = Number(data.games || 0);
       const avgRank = games ? (Number(data.rankSum || 0) / games).toFixed(2) : '0.00';
@@ -11388,7 +11389,7 @@ body.stats-v59-landscape #statsView.view.active{
         v62TypeText(data.yakumanTypes),
         data.yakumanDealIn || 0
       ];
-      cells.push(vals.map((v, i) => `<div class="stat-cell${headers[i] === '上がり役満' ? ' stat-yakuman-types' : ''}${headers[i].includes('焼き鳥') ? ' stat-yakitori-note' : ''}">${typeof fmtText === 'function' ? fmtText(v) : (Number.isFinite(v) ? fmt(v) : v)}</div>`).join(''));
+      cells.push(vals.map((v, i) => `<div class="stat-cell${columnClass(headers[i])}">${typeof fmtText === 'function' ? fmtText(v) : (Number.isFinite(v) ? fmt(v) : v)}</div>`).join(''));
     });
     grid.innerHTML = cells.join('');
   };
