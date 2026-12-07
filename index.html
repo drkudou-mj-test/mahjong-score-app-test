@@ -20655,7 +20655,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
           <div class="history-draft-note">編集で開いても、履歴へ保存するまで元データは変更しません。</div>
           <div class="history-actions-row">
             <button class="mini-btn" data-v108-history-open="${historyIndex}" data-v108-history-key="${escapedKey}" type="button">編集で開く</button>
-            <button class="mini-btn" data-v82-delete-history="${historyIndex}" type="button">削除</button>
+            <button class="mini-btn" data-v82-delete-history="${historyIndex}" type="button" aria-label="${escapeHistoryAttribute(dateOnly108(game.date))}の対局履歴を削除">削除</button>
           </div>
         </div>
       </article>
