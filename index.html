@@ -16612,6 +16612,7 @@ body.stats-landscape-mode #statsView .stat-cell{
 <script id="v119-detail-sticky-player-header-script">
 (() => {
   const SHELL_ID = "v119DetailStickyShell";
+  const VISIBLE_CLASS = "v119-show";
   let dirty = true;
   let frame = 0;
   let observedHead = null;
@@ -16678,7 +16679,7 @@ body.stats-landscape-mode #statsView .stat-cell{
 
   function hide(shell) {
     if (!shell) return;
-    shell.classList.remove("v119-show");
+    shell.classList.remove(VISIBLE_CLASS);
   }
 
   function update() {
@@ -16737,7 +16738,7 @@ body.stats-landscape-mode #statsView .stat-cell{
     clone.style.gridTemplateColumns = getComputedStyle(head).gridTemplateColumns;
     clone.style.transform = `translate3d(${-Math.round(table.scrollLeft)}px, 0, 0)`;
 
-    shell.classList.add("v119-show");
+    shell.classList.add(VISIBLE_CLASS);
   }
 
   function schedule() {
