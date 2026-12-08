@@ -17973,7 +17973,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
   function avatarMarkup(name, index, options = {}){
     const src = iconForPlayer(name, index);
     const editable = !!options.editable;
-    return `<span class="avatar v84-avatar ${editable ? "v84-avatar-button" : ""}" ${editable ? `data-v84-icon-player="${escapeAttr(name)}" role="button" tabindex="0" aria-label="${escapeAttr(name)}の${TEXT.choose}"` : "aria-hidden=\"true\""}><img src="${escapeAttr(src)}" alt=""></span>`;
+    const escapedName = editable ? escapeAttr(name) : "";
+    return `<span class="avatar v84-avatar ${editable ? "v84-avatar-button" : ""}" ${editable ? `data-v84-icon-player="${escapedName}" role="button" tabindex="0" aria-label="${escapedName}の${TEXT.choose}"` : "aria-hidden=\"true\""}><img src="${escapeAttr(src)}" alt=""></span>`;
   }
 
   function inlineIconMarkup(name, index, className = ""){
