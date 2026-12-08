@@ -17954,8 +17954,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
   }
 
   function rosterIndexOf(name){
-    const index = (state.roster || []).indexOf(name);
-    return index >= 0 ? index : 0;
+    return playerIconIndex(name);
   }
 
   function playerIconIndex(name, fallbackIndex = 0){
