@@ -756,3 +756,23 @@ archive-embedded-history/ に原文のまま保存してあります。index.htm
 ## 役満項目の分解と表示サイズの検証テスト
 
 - 2026-12-08（テーマ(e)38周目）に、役満項目の分解 `splitYakumanItem` と表示サイズ `yakumanNameSize` の検証テスト `tests/yakuman-item-split.test.cjs`（6件）を追加しました（a6ecbb1）。
+
+## クイックルール設定の返し点入力のエンターキー表示
+
+- 2026-12-08（テーマ(c)40周目）に、クイックルール設定の返し点入力 `#quickReturnPointInput` に `enterkeyhint="next"` を追加しました（2df4725）。
+
+## アバター表示の名前エスケープの共通化
+
+- 2026-12-08（テーマ(b)40周目）に、アバター表示 `avatarMarkup` で2回呼んでいた `escapeAttr(name)` をローカル定数 `escapedName` にまとめました（119c0d0）。
+
+## 点数入力キーパッドの入力値の読み上げ
+
+- 2026-12-08（テーマ(a)40周目）に、点数入力キーパッドの入力値表示 `#keypadDisplay` に `role="status"` を追加しました（5240d03）。
+
+## 役満の合計回数の検証テスト
+
+- 2026-12-08（テーマ(e)39周目）に、役満の合計回数を数える `yakumanCount` の検証テスト `tests/yakuman-count.test.cjs`（5件）を追加しました（2886a6f）。
+
+## テスト版の変更履歴5件の追記
+
+- 2026-12-08（テーマ(d)39周目）に、`TEST-CHANGES.md` に直近5件の変更履歴を追記しました（401d13b）。
