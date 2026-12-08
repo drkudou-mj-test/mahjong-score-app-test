@@ -21068,6 +21068,69 @@ function historyTime116(game) {
 })();
 </script>
 
+<script id="v124-history-rules-snapshot">
+/* MJ-STATS 履歴ルールのスナップショット（2026-12-09）:
+   ウマ等の設定は日によって変わりうるため、対局を履歴へ保存する時点の設定を
+   その履歴エントリ自身に rules として保存する。表示・集計・CSV・共有では
+   エントリの rules を使って計算し、rules の無い旧エントリは従来どおり
+   現在の設定で計算する（従来の表示と完全一致）。保存キーは変更しない。 */
+function mjSnapshotRules() {
+  return {
+    uma: Array.isArray(state.uma) ? [...state.uma] : state.uma,
+    startPoint: Number(state.startPoint || 0),
+    returnPoint: Number(state.returnPoint || 0),
+    scoreRate: Number(state.scoreRate || 0),
+    chipRate: Number(state.chipRate || 0),
+    tableFee: Number(state.tableFee || 0)
+  };
+}
+function mjGameRules(game) {
+  const rules = game && game.rules;
+  return rules && typeof rules === "object" && !Array.isArray(rules) ? rules : null;
+}
+function mjEditingTargetGame() {
+  const history = Array.isArray(state.history) ? state.history : [];
+  if (!history.length) return null;
+  const keys = [state.v109EditingHistoryKey, state.v108EditingHistoryKey, state.v105EditingHistoryKey, state.v104EditingHistoryKey, state.v103EditingHistoryKey, state.v101EditingHistoryKey].filter(Boolean);
+  let target = null;
+  if (keys.length && typeof historyEditGameKey === "function") {
+    target = history.find((game) => {
+      try { return keys.includes(historyEditGameKey(game)); } catch (e) { return false; }
+    }) || null;
+  }
+  if (!target && state.v58EditingHistoryDate) {
+    target = history.find((game) => game.date === state.v58EditingHistoryDate) || null;
+  }
+  if (!target) return null;
+  if (target.date !== state.date) return null;
+  if (JSON.stringify(target.names || []) !== JSON.stringify(state.players || [])) return null;
+  return target;
+}
+function mjContextRules() {
+  const target = mjEditingTargetGame();
+  return target ? mjGameRules(target) : null;
+}
+(function () {
+  const oldCurrentGameSummary = typeof currentGameSummary === "function" ? currentGameSummary : null;
+  if (!oldCurrentGameSummary || oldCurrentGameSummary.__v124RulesWrapped) return;
+  const wrappedSummary = function () {
+    const base = oldCurrentGameSummary.apply(this, arguments) || {};
+    const target = mjEditingTargetGame();
+    if (target) {
+      // 履歴の編集中は、元の対局に保存されたルールを引き継ぐ（無い旧対局には付けない）。
+      const rules = mjGameRules(target);
+      if (rules) base.rules = JSON.parse(JSON.stringify(rules));
+      else delete base.rules;
+    } else {
+      base.rules = mjSnapshotRules();
+    }
+    return base;
+  };
+  wrappedSummary.__v124RulesWrapped = true;
+  currentGameSummary = wrappedSummary;
+})();
+</script>
+
 <!-- MJ-STATS A/G (approved 2026-11-01): auto-import script v117-september-photo-bonuses removed. Data preserved verbatim in archive-embedded-history/v117-september-photo-bonuses.html.txt. This placeholder is inert and is not loaded. -->
 
 
