@@ -736,3 +736,23 @@ archive-embedded-history/ に原文のまま保存してあります。index.htm
 ## テスト版の変更履歴5件の追記
 
 - 2026-12-07（テーマ(d)37周目）に、`TEST-CHANGES.md` に直近5件の変更履歴を追記しました（5d4fbde）。
+
+## クイックルール設定の開始持ち点入力のエンターキー表示
+
+- 2026-12-08（テーマ(c)39周目）に、クイックルール設定の開始持ち点入力 `#quickStartPointInput` に `enterkeyhint="next"` を追加しました（ab9ff6c）。
+
+## アイコン選択肢のIDエスケープの共通化
+
+- 2026-12-08（テーマ(b)39周目）に、アイコン選択肢の生成で2回呼んでいた `escapeAttr(icon.id)` をローカル定数 `escapedIconId` にまとめました（c86cbb5）。
+
+## 焼き鳥入力画面の清算プレビューの読み上げ
+
+- 2026-12-08（テーマ(a)39周目）に、焼き鳥入力画面（v68）の清算プレビュー `#v68YakiPreview` に `role="status"` を追加しました（cc930f9）。
+
+## 表示・変換系3関数の検証テスト
+
+- 2026-12-08（テーマ(f)9回目）に、表示・変換系3関数（`fmt103`・`dateOnly102`・`escV100`）の検証テスト `tests/calc-coverage-9.test.cjs`（8件）を追加しました（f77f55d）。
+
+## 役満項目の分解と表示サイズの検証テスト
+
+- 2026-12-08（テーマ(e)38周目）に、役満項目の分解 `splitYakumanItem` と表示サイズ `yakumanNameSize` の検証テスト `tests/yakuman-item-split.test.cjs`（6件）を追加しました（a6ecbb1）。
