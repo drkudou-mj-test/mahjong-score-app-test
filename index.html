@@ -6318,7 +6318,8 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
             ${state.roster.map((name, index) => {
               const active = selected.has(name);
               const disabled = !active && selected.size >= max;
-              return `<button class="player-pick ${active ? "active" : ""} ${disabled ? "disabled" : ""}" data-action="toggleRosterPlayer" data-player-name="${escapeHtml(name)}" type="button">${avatarIllustration(index)}<span>${escapeHtml(name)}</span></button>`;
+              const escapedName = escapeHtml(name);
+              return `<button class="player-pick ${active ? "active" : ""} ${disabled ? "disabled" : ""}" data-action="toggleRosterPlayer" data-player-name="${escapedName}" type="button">${avatarIllustration(index)}<span>${escapedName}</span></button>`;
             }).join("")}
           </div>
           <div class="player-pick-help">タップで選択・解除。4人麻雀は4人、3人麻雀は上から3人を使用します。</div>
