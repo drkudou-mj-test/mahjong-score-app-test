@@ -15698,7 +15698,8 @@ body.stats-landscape-mode #statsView .stats-grid{
       <div class="v79-wind-grid">
         ${WINDS.slice(0, count).map((wind, index) => {
           const name = players[index] || '未選択';
-          return `<button class="v79-wind-slot ${selectedSlot === index ? 'active' : ''} ${players[index] ? '' : 'empty'}" data-v79-wind-slot="${index}" type="button" aria-pressed="${selectedSlot === index}" aria-label="${wind} ${esc(name)}">
+          const isSelected = selectedSlot === index;
+          return `<button class="v79-wind-slot ${isSelected ? 'active' : ''} ${players[index] ? '' : 'empty'}" data-v79-wind-slot="${index}" type="button" aria-pressed="${isSelected}" aria-label="${wind} ${esc(name)}">
             <span class="v79-wind-badge">${wind}</span>
             <span class="v79-wind-name">${esc(name)}</span>
           </button>`;
