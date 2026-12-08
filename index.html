@@ -5649,23 +5649,27 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       return Math.floor((value + 400) / 1000) * 1000;
     }
 
-    function pointRowFromEndPoints(points) {
+    function pointRowFromEndPoints(points, rules) {
       const ranked = points
         .map((pointsValue, index) => ({ points: Number(pointsValue || 0), index }))
         .sort((a, b) => b.points - a.points);
       const ranks = Array(points.length).fill(0);
       ranked.forEach((item, rankIndex) => ranks[item.index] = rankIndex + 1);
       const roundedPoints = points.map(roundFiveDownSixUp);
-      const oka = ((Number(state.returnPoint || 0) - Number(state.startPoint || 0)) * points.length) / 1000;
+      // rules が渡された場合はその対局に保存された設定で計算する（履歴の再計算用）。
+      const ruleUma = rules && Array.isArray(rules.uma) ? rules.uma : state.uma;
+      const ruleStartPoint = rules && rules.startPoint != null ? Number(rules.startPoint || 0) : Number(state.startPoint || 0);
+      const ruleReturnPoint = rules && rules.returnPoint != null ? Number(rules.returnPoint || 0) : Number(state.returnPoint || 0);
+      const oka = ((ruleReturnPoint - ruleStartPoint) * points.length) / 1000;
       const result = points.map((pointsValue, index) => {
         const rank = ranks[index];
-        const base = (Number(roundedPoints[index] || 0) - Number(state.returnPoint || 0)) / 1000;
-        const total = base + (rank === 1 ? oka : 0) + Number(state.uma?.[rank - 1] || 0);
+        const base = (Number(roundedPoints[index] || 0) - ruleReturnPoint) / 1000;
+        const total = base + (rank === 1 ? oka : 0) + Number(ruleUma?.[rank - 1] || 0);
         return Math.round(total * 10) / 10;
       });
       // Only balance rounding for a valid total and zero-sum uma.
-      const validTotal = points.reduce((sum, value) => sum + Number(value), 0) === Number(state.startPoint || 0) * points.length;
-      const umaTotal = points.reduce((sum, _, index) => sum + Number(state.uma?.[index] || 0), 0);
+      const validTotal = points.reduce((sum, value) => sum + Number(value), 0) === ruleStartPoint * points.length;
+      const umaTotal = points.reduce((sum, _, index) => sum + Number(ruleUma?.[index] || 0), 0);
       if (validTotal && umaTotal === 0 && ranked.length) {
         const balance = result.reduce((sum, value) => sum + value, 0);
         result[ranked[0].index] = Math.round((result[ranked[0].index] - balance) * 10) / 10;
@@ -5792,12 +5796,16 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         .filter((entry) => entry.index >= 0);
     }
 
-    function scoreIncome(score) {
-      return Math.round(score * Number(state.scoreRate || 0));
+    function scoreIncome(score, rules) {
+      const rate = rules && rules.scoreRate != null ? Number(rules.scoreRate || 0) : Number(state.scoreRate || 0);
+      return Math.round(score * rate);
     }
 
     function chipIncome(chip) {
-      return chip * Number(state.chipRate || 0);
+      // 第2引数 rules（対局に保存された設定）は任意。宣言の形は既存テスト抽出に合わせて変えない。
+      const rules = arguments[1];
+      const rate = rules && rules.chipRate != null ? Number(rules.chipRate || 0) : Number(state.chipRate || 0);
+      return chip * rate;
     }
 
     function currentGameSummary() {
@@ -6918,12 +6926,13 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     return ranks;
   }
 
-  function estimateEndPointsFromPtRow(row) {
-    if (!Array.isArray(row)) return zeroRow().map(() => Number(state.startPoint || 25000));
+  function estimateEndPointsFromPtRow(row, rules) {
+    // rules が渡された場合はその対局に保存された設定で逆算する（履歴の再計算用）。
+    const start = rules && rules.startPoint != null ? Number(rules.startPoint || 25000) : Number(state.startPoint || 25000);
+    if (!Array.isArray(row)) return zeroRow().map(() => start);
     const ranks = ranksFromValues(row);
-    const start = Number(state.startPoint || 25000);
-    const ret = Number(state.returnPoint || 30000);
-    const uma = Array.isArray(state.uma) ? state.uma : [30, 10, -10, -30];
+    const ret = rules && rules.returnPoint != null ? Number(rules.returnPoint || 30000) : Number(state.returnPoint || 30000);
+    const uma = rules && Array.isArray(rules.uma) ? rules.uma : (Array.isArray(state.uma) ? state.uma : [30, 10, -10, -30]);
     const oka = ((ret - start) * row.length) / 1000;
     const estimated = row.map((pt, index) => {
       const rank = ranks[index] || index + 1;
@@ -6941,7 +6950,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   function endPointsForRound(roundIndex) {
     const saved = state.roundEndPoints && state.roundEndPoints[roundIndex];
     if (Array.isArray(saved) && saved.length === state.players.length) return saved.map((value) => Number(value || 0));
-    return estimateEndPointsFromPtRow(state.rounds[roundIndex] || []);
+    return estimateEndPointsFromPtRow(state.rounds[roundIndex] || [], typeof mjContextRules === "function" ? mjContextRules() : null);
   }
 
   openRoundEdit = function (roundIndex) {
@@ -6976,7 +6985,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     `).join('');
     $('#keypadDisplay').textContent = displayInputValue();
     const allEntered = state.pointDrafts.every((point) => point != null);
-    const autoRow = allEntered ? pointRowFromEndPoints(state.pointDrafts) : [];
+    const autoRow = allEntered ? pointRowFromEndPoints(state.pointDrafts, typeof mjContextRules === "function" ? mjContextRules() : null) : [];
     $('#inputPlayerList').innerHTML = state.players.map((name, index) => {
       const value = state.pointDrafts[index];
       return `
@@ -7008,13 +7017,13 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       notice.textContent = '全員の終局点を入力するとptを自動計算します';
       return;
     }
-    const row = pointRowFromEndPoints(points);
+    const row = pointRowFromEndPoints(points, typeof mjContextRules === "function" ? mjContextRules() : null);
     const balance = scoreBalance(row);
     notice.classList.toggle('warn', balance !== 0);
     notice.classList.toggle('error', false);
     $('#autoPointPreview').innerHTML = state.players.map((name, index) => `${escapeHtml(name)}: ${fmtPt(row[index])}pt`).join('<br>');
     const pointSum = points.reduce((sum, point) => sum + Number(point || 0), 0);
-    const expected = Number(state.startPoint || 0) * state.players.length;
+    const expected = Number((typeof mjContextRules === "function" ? mjContextRules() : null)?.startPoint ?? state.startPoint ?? 0) * state.players.length;
     const pointDiff = pointSum - expected;
     const hasImbalance = pointDiff !== 0 || balance !== 0;
     notice.classList.toggle('warn', hasImbalance);
@@ -7033,7 +7042,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       return;
     }
     const isEdit = isEditingRound();
-    const row = pointRowFromEndPoints(points);
+    const row = pointRowFromEndPoints(points, typeof mjContextRules === "function" ? mjContextRules() : null);
     const roundIndex = isEdit ? state.editingRoundIndex : state.rounds.length;
     const balance = scoreBalance(row);
     const roundLabel = `${roundIndex + 1}回戦`;
@@ -7044,7 +7053,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         <span class="confirm-score-pt">${fmtPt(row[index])}pt</span>
       </div>
     `).join('')}</div>`;
-    const pointDiff = points.reduce((sum, point) => sum + Number(point || 0), 0) - Number(state.startPoint || 0) * state.players.length;
+    const pointDiff = points.reduce((sum, point) => sum + Number(point || 0), 0) - Number((typeof mjContextRules === "function" ? mjContextRules() : null)?.startPoint ?? state.startPoint ?? 0) * state.players.length;
     const warnings = [
       pointDiff !== 0 ? `終局点合計差: ${pointDiff > 0 ? '+' : ''}${fmt(pointDiff)}点` : '',
       balance !== 0 ? `pt合計差: ${balance > 0 ? '+' : ''}${fmt(balance)}` : ''
