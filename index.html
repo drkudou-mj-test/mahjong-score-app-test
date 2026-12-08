@@ -18103,7 +18103,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
         const active = activeId ? icon.id === activeId : icon.id === fallbackId;
         const label = iconDisplayLabel(icon);
         const escapedIconId = escapeAttr(icon.id);
-        return `<button class="icon-choice ${active ? "active" : ""}" data-v84-select-icon="${escapedIconId}" type="button" aria-pressed="${active}"><img src="${escapeAttr(icon.src)}" alt=""><span class="icon-label-row"><span class="icon-label-text">${escapeText(label)}</span><span class="icon-label-edit" data-v99-rename-icon="${escapedIconId}" title="${TEXT.rename}" aria-label="${TEXT.rename}" role="button" tabindex="0">\u270e</span></span></button>`;
+        return `<button class="icon-choice ${active ? "active" : ""}" data-v84-select-icon="${escapedIconId}" type="button" aria-pressed="${active}"><img src="${escapeAttr(icon.src)}" alt=""><span class="icon-label-row"><span class="icon-label-text">${escapeText(label)}</span><span class="icon-label-edit" data-v99-rename-icon="${escapedIconId}" title="${TEXT.rename}" aria-label="${escapeAttr(label)}の${TEXT.rename}" role="button" tabindex="0">\u270e</span></span></button>`;
       }).join("");
       return `<div class="icon-team-title">${escapeText(group.team)}</div>${icons}`;
     }).join("");
