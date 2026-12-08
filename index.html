@@ -18647,8 +18647,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
         cancelLabel: TEXT.back
       });
       const modal = document.querySelector("#confirmModal");
-      modal?.classList.add("v87-yakuman-detail-modal");
-      Promise.resolve(promise).finally(() => modal?.classList.remove("v87-yakuman-detail-modal"));
+      const detailModalClass = "v87-yakuman-detail-modal";
+      modal?.classList.add(detailModalClass);
+      Promise.resolve(promise).finally(() => modal?.classList.remove(detailModalClass));
       return;
     }
     alert(items.join("\n"));
