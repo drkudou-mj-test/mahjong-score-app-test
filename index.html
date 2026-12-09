@@ -18310,8 +18310,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
   }, true);
 
   document.addEventListener("keydown", (event) => {
+    const activationKeys = ["Enter", " "];
     const rename = event.target.closest && event.target.closest("[data-v99-rename-icon]");
-    if (rename && ["Enter", " "].includes(event.key)) {
+    if (rename && activationKeys.includes(event.key)) {
       event.preventDefault();
       event.stopPropagation();
       renameIconLabel(rename.dataset.v99RenameIcon);
@@ -18319,7 +18320,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     }
 
     const avatar = event.target.closest && event.target.closest("[data-v84-icon-player]");
-    if (!avatar || !["Enter", " "].includes(event.key)) return;
+    if (!avatar || !activationKeys.includes(event.key)) return;
     event.preventDefault();
     event.stopPropagation();
     openIconPicker(avatar.dataset.v84IconPlayer);
