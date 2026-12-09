@@ -17101,6 +17101,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
 (function(){
   if (window.__mahjongV77PatchInstalled) return;
   window.__mahjongV77PatchInstalled = true;
+  const ruleModalClass = 'v77-rule-modal';
 
   function esc77(s){
     return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -17132,7 +17133,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     setTimeout(async () => {
       const ok = await dramaticConfirm({ title:'ルール・レート変更', html, okLabel:'保存', cancelLabel:'キャンセル' });
       const modal = document.querySelector('#confirmModal');
-      if (modal) modal.classList.remove('v77-rule-modal');
+      if (modal) modal.classList.remove(ruleModalClass);
       if (!ok) return;
       state.scoreRate = numberValue('v77ScoreRate', Number(state.scoreRate || 30));
       state.chipRate = numberValue('v77ChipRate', Number(state.chipRate || 100));
@@ -17153,7 +17154,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     }, 80);
     setTimeout(() => {
       const modal = document.querySelector('#confirmModal');
-      if (modal) modal.classList.add('v77-rule-modal');
+      if (modal) modal.classList.add(ruleModalClass);
     }, 100);
   }
 
@@ -17184,7 +17185,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       const result = oldDramaticConfirmV77(options || {});
       setTimeout(() => {
         const modal = document.querySelector('#confirmModal');
-        if (modal) modal.classList.toggle('v77-rule-modal', String((options && options.title) || '').includes('ルール・レート変更'));
+        if (modal) modal.classList.toggle(ruleModalClass, String((options && options.title) || '').includes('ルール・レート変更'));
       }, 0);
       return result;
     };
