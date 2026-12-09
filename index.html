@@ -14926,14 +14926,15 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     const html = `<div class="v73-filter-form"><div class="v73-filter-note">チェックしたプレイヤーを含む履歴・成績だけ表示します。全員チェックで通常表示です。</div><div class="v73-filter-grid">${options}</div><div class="v73-filter-tools"><button id="v73FilterAll" type="button">全員</button><button id="v73FilterClear" type="button">解除</button></div></div>`;
     const modal = document.querySelector('#confirmModal');
     const promise = dramaticConfirm({title:'表示データのフィルタ', html, warning:'1人以上選んでください。', okLabel:'適用', cancelLabel:'キャンセル'});
-    modal?.classList.add('v73-filter-modal');
+    const filterModalClass = 'v73-filter-modal';
+    modal?.classList.add(filterModalClass);
     setTimeout(()=>{
       const checks = () => Array.from(document.querySelectorAll('.v73FilterCheck'));
       document.querySelector('#v73FilterAll')?.addEventListener('click',(e)=>{e.preventDefault();checks().forEach((input)=>input.checked=true);});
       document.querySelector('#v73FilterClear')?.addEventListener('click',(e)=>{e.preventDefault();checks().forEach((input)=>input.checked=false);});
     },0);
     const ok = await promise;
-    modal?.classList.remove('v73-filter-modal');
+    modal?.classList.remove(filterModalClass);
     if(!ok) return;
     const selected = Array.from(document.querySelectorAll('.v73FilterCheck:checked')).map((input)=>input.value);
     if(!selected.length){ if(typeof toast==='function') toast('1人以上選んでください'); return; }
