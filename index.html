@@ -10480,7 +10480,10 @@ body.stats-v59-landscape #statsView.view.active{
       <div class="v59-filter-form">
         <div class="v59-filter-note">チェックしたプレイヤーを含む履歴・成績だけ表示します。全員チェックで通常表示です。</div>
         <div class="v59-filter-grid">
-          ${all.map((name, i) => `<label class="v59-filter-item"><input class="v59FilterCheck" type="checkbox" value="${escapeHtml(name)}" ${checked.has(name) ? 'checked' : ''}>${escapeHtml(name)}</label>`).join('')}
+          ${all.map((name) => {
+            const escapedName = escapeHtml(name);
+            return `<label class="v59-filter-item"><input class="v59FilterCheck" type="checkbox" value="${escapedName}" ${checked.has(name) ? 'checked' : ''}>${escapedName}</label>`;
+          }).join('')}
         </div>
         <div class="v59-filter-tools">
           <button id="v59FilterAll" type="button">全員</button>
