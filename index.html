@@ -15222,6 +15222,7 @@ body.stats-landscape-mode #statsView .stats-grid{
     if(len) state.roundExtras[len - 1].shugi = yakumanIncome(state.yakumanRecords || []);
   }
   async function openYakumanEditorV74(){
+    const yakumanModalClass = 'v74-yakuman-modal';
     state.yakumanRecords = Array.isArray(state.yakumanRecords) ? state.yakumanRecords : [];
     const records = state.yakumanRecords.length ? state.yakumanRecords : [{}];
     const html = `<div class="v74-yakuman-form">
@@ -15234,7 +15235,7 @@ body.stats-landscape-mode #statsView .stats-grid{
     </div>`;
     const modal = document.querySelector('#confirmModal');
     const promise = dramaticConfirm({ title:'役満記録の入力', html, warning:'不要な記入欄は削除できます。空欄は保存時に無視します。', okLabel:'保存', cancelLabel:'キャンセル' });
-    setTimeout(() => document.querySelector('#confirmModal')?.classList.add('v74-yakuman-modal'), 0);
+    setTimeout(() => document.querySelector('#confirmModal')?.classList.add(yakumanModalClass), 0);
     const readRows = () => Array.from(document.querySelectorAll('[data-v65-yakuman-row]')).map((row) => {
       const winnerRaw = row.querySelector('.v65YakumanWinner')?.value ?? '';
       if (winnerRaw === '') return null;
@@ -15263,7 +15264,7 @@ body.stats-landscape-mode #statsView .stats-grid{
       bind(); update();
     }, 0);
     const ok = await promise;
-    document.querySelector('#confirmModal')?.classList.remove('v74-yakuman-modal');
+    document.querySelector('#confirmModal')?.classList.remove(yakumanModalClass);
     if (!ok) return;
     state.yakumanRecords = readRows();
     applyYakuman();
