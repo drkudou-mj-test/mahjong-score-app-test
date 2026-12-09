@@ -18999,6 +18999,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
 <script id="v93-analysis-player-picker-script">
 (function(){
+  const pickerModalClass = "v93-analysis-picker-modal";
   const TEXT = {
     title: "対象プレイヤーを選択",
     selected: "選択中",
@@ -19075,7 +19076,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     if (typeof renderAnalysis === "function") renderAnalysis();
     if (typeof closeDramaticConfirm === "function") closeDramaticConfirm(false);
     const modal = document.querySelector("#confirmModal");
-    modal?.classList.remove("v93-analysis-picker-modal");
+    modal?.classList.remove(pickerModalClass);
     if (typeof toast === "function") toast(TEXT.changed);
   }
 
@@ -19092,8 +19093,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
     if (typeof dramaticConfirm === "function") {
       const promise = dramaticConfirm({ title: TEXT.title, html, okLabel: TEXT.close, cancelLabel: TEXT.back });
       const modal = document.querySelector("#confirmModal");
-      modal?.classList.add("v93-analysis-picker-modal");
-      Promise.resolve(promise).finally(() => modal?.classList.remove("v93-analysis-picker-modal"));
+      modal?.classList.add(pickerModalClass);
+      Promise.resolve(promise).finally(() => modal?.classList.remove(pickerModalClass));
       return;
     }
     const fallback = list[0];
