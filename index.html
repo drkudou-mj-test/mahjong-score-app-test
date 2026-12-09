@@ -4985,10 +4985,10 @@ function historyEditGameKey(game) {
       </svg>
         </div>
         <div class="analysis-card">
-          <div class="section-title">順位成績</div>
+          <div class="section-title" id="rankStatsHeading">順位成績</div>
           <div class="rank-box" id="rankDistribution">
         <div class="donut" style="background: conic-gradient(#f1d89b 0% 50%,#17674f 50% 50%,#8f672a 50% 100%,rgba(255,255,255,.22) 100% 100%)"><span>平均順位<br>2.00</span></div>
-        <table class="mini-table"><tbody><tr><td>1位</td><td>50%</td><td>1回</td></tr><tr><td>2位</td><td>0%</td><td>0回</td></tr><tr><td>3位</td><td>50%</td><td>1回</td></tr><tr><td>4位</td><td>0%</td><td>0回</td></tr></tbody></table>
+        <table class="mini-table" aria-labelledby="rankStatsHeading"><tbody><tr><td>1位</td><td>50%</td><td>1回</td></tr><tr><td>2位</td><td>0%</td><td>0回</td></tr><tr><td>3位</td><td>50%</td><td>1回</td></tr><tr><td>4位</td><td>0%</td><td>0回</td></tr></tbody></table>
       </div>
         </div>
         <div class="analysis-card">
@@ -6241,7 +6241,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       }).join("");
       $("#rankDistribution").innerHTML = `
         <div class="donut" style="${donutStyle(rankCounts, games)}"><span>平均順位<br>${avgRankText}</span></div>
-        <table class="mini-table"><tbody>${rankParts}</tbody></table>
+        <table class="mini-table" aria-labelledby="rankStatsHeading"><tbody>${rankParts}</tbody></table>
       `;
       renderSeatStats(entries);
       renderOpponentStats(entries, player);
