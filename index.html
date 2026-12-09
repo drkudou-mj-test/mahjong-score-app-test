@@ -15189,7 +15189,13 @@ body.stats-landscape-mode #statsView .stats-grid{
     return total;
   }
   function playerOptions(selected, blank){ return `${blank ? '<option value="">未入力</option>' : ''}${players().map((name, i) => `<option value="${i}" ${Number(selected) === i ? 'selected' : ''}>${esc(name)}</option>`).join('')}`; }
-  function yakumanOptions(selected){ const current = selected || YAKUMAN_NAMES_V74[0]; return YAKUMAN_NAMES_V74.map((name) => `<option value="${esc(name)}" ${name === current ? 'selected' : ''}>${esc(name)}</option>`).join(''); }
+  function yakumanOptions(selected){
+    const current = selected || YAKUMAN_NAMES_V74[0];
+    return YAKUMAN_NAMES_V74.map((name) => {
+      const escapedName = esc(name);
+      return `<option value="${escapedName}" ${name === current ? 'selected' : ''}>${escapedName}</option>`;
+    }).join('');
+  }
   function yakumanText(record, names){
     const ps = players(names); const winner = ps[Number(record && record.winner)] || '-'; const mul = normalizeYakumanMultiplier(record); const prefix = mul >= 2 ? 'ダブル役満' : '役満'; const yaku = (record && (record.yakumanName || record.name)) || '役満';
     if (record && record.type === 'tsumo') return `${prefix} ${yaku} ツモ：${winner}（${fmtNum(2000 * mul)}円オール）`;
