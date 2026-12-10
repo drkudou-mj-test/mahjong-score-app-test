@@ -14972,7 +14972,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       const escapedName = esc(name);
       return `<label class="v73-filter-item"><input class="v73FilterCheck" type="checkbox" aria-label="${escapedName}を履歴・成績の表示対象にする" value="${escapedName}" ${checked.has(name)?'checked':''}>${escapedName}</label>`;
     }).join('');
-    const html = `<div class="v73-filter-form"><div class="v73-filter-note">チェックしたプレイヤーを含む履歴・成績だけ表示します。全員チェックで通常表示です。</div><div class="v73-filter-grid">${options}</div><div class="v73-filter-tools"><button id="v73FilterAll" type="button">全員</button><button id="v73FilterClear" type="button" aria-label="選択をすべて解除">解除</button></div></div>`;
+    const html = `<div class="v73-filter-form"><div class="v73-filter-note">チェックしたプレイヤーを含む履歴・成績だけ表示します。全員チェックで通常表示です。</div><div class="v73-filter-grid" role="group" aria-label="表示対象のプレイヤー">${options}</div><div class="v73-filter-tools"><button id="v73FilterAll" type="button">全員</button><button id="v73FilterClear" type="button" aria-label="選択をすべて解除">解除</button></div></div>`;
     const modal = document.querySelector('#confirmModal');
     const promise = dramaticConfirm({title:'表示データのフィルタ', html, warning:'1人以上選んでください。', okLabel:'適用', cancelLabel:'キャンセル'});
     const filterModalClass = 'v73-filter-modal';
