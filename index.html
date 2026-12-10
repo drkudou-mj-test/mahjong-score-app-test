@@ -14462,7 +14462,8 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     </div>`;
     const promise = dramaticConfirm({ title:'連勝の入力', html, warning:'', okLabel:'保存', cancelLabel:'キャンセル' });
     const modal = document.querySelector('#confirmModal');
-    modal?.classList.add('v70-streak-modal');
+    const streakModalClass = 'v70-streak-modal';
+    modal?.classList.add(streakModalClass);
     const rows = () => Array.from(document.querySelectorAll('[data-v70-streak-row]'));
     const currentCount = () => Math.max(3, Math.floor(Number(document.querySelector('#v70StreakCount')?.value || 3)));
     const readRows = () => rows().map((row) => {
@@ -14571,7 +14572,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       update();
     }, 0);
     const ok = await promise;
-    modal?.classList.remove('v70-streak-modal');
+    modal?.classList.remove(streakModalClass);
     if (!ok) return;
     state.streakRecords = readRows();
     saveRefresh('連勝を保存しました');
