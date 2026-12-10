@@ -6078,7 +6078,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           ${state.players.map((name, index) => `
             <label class="round-edit-row">
               <span>${escapeHtml(name)}</span>
-              <input class="round-edit-score" data-index="${index}" type="number" inputmode="numeric" value="${Number(round[index] || 0)}">
+              <input class="round-edit-score" aria-label="${escapeHtml(name)}の点数（pt）" data-index="${index}" type="number" inputmode="numeric" value="${Number(round[index] || 0)}">
               <input class="round-edit-chip" data-index="${index}" type="number" inputmode="numeric" value="${Number(chips[index] || 0)}">
             </label>
           `).join("")}
