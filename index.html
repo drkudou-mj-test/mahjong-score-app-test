@@ -15283,7 +15283,7 @@ body.stats-landscape-mode #statsView .stats-grid{
     const html = `<div class="v74-yakuman-form">
       <div class="v74-yakuman-fixed">
         <div class="v53-form-note">役満ロンは3,000円、ツモは2,000円オール。ダブル役満は金額を2倍で計算します。</div>
-        <div class="v74-yakuman-toolbar"><button class="v74-yakuman-add-btn" id="v74AddYakumanRow" type="button">追加</button></div>
+        <div class="v74-yakuman-toolbar"><button class="v74-yakuman-add-btn" id="v74AddYakumanRow" type="button" aria-label="役満記録を追加">追加</button></div>
         <div id="v74YakumanPreview" class="v74-yakuman-preview" role="status"></div>
       </div>
       <div class="v74-yakuman-list" id="v74YakumanList">${records.map((record, i) => yakumanRowHtml(record, i)).join('')}</div>
