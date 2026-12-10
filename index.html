@@ -13927,7 +13927,14 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     const readChipCount = (i) => Number(document.querySelector(`.v68-chip-input[data-index="${i}"]`)?.value || 0);
     const sumNow = () => (state.players || []).reduce((acc, _, i) => acc + readChipCount(i), 0);
     const setActive = (input) => { inputs().forEach((el) => el.classList.toggle('active', el === input)); activeInput = input || activeInput; };
-    const update = () => { const status = document.querySelector('#v68ChipSum'); if (!status) return; const sum = sumNow(); status.textContent = sum === 0 ? '合計 0：OK' : `合計 ${fmt68(sum)}：合っていません`; status.classList.toggle('bad', sum !== 0); };
+    const update = () => {
+      const status = document.querySelector('#v68ChipSum');
+      if (!status) return;
+      const sum = sumNow();
+      const isBalanced = sum === 0;
+      status.textContent = isBalanced ? '合計 0：OK' : `合計 ${fmt68(sum)}：合っていません`;
+      status.classList.toggle('bad', !isBalanced);
+    };
     setTimeout(() => {
       inputs().forEach((input) => { input.addEventListener('click', (e) => { e.preventDefault(); setActive(input); }); input.addEventListener('focus', () => setActive(input)); });
       setActive(inputs()[0] || null);
