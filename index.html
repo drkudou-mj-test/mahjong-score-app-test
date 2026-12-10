@@ -12748,8 +12748,8 @@ return [];
       document.querySelectorAll('.v64-yaki-choice').forEach((button) => {
         button.onclick = (event) => {
           event.preventDefault();
-          button.classList.toggle('active');
-          button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
+          const isSelected = button.classList.toggle('active');
+          button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           update();
         };
       });
