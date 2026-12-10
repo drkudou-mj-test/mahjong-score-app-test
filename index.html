@@ -14519,7 +14519,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       const data = readRows();
       const income = incomeFromRows(data);
       const activePreviewIndex = selectedIndex();
-      preview.innerHTML = `<div class="v70-preview-title">清算プレビュー（名前を押して選択）</div><div class="v70-preview-grid">${players().map((name, i) => {
+      preview.innerHTML = `<div class="v70-preview-title">清算プレビュー（名前を押して選択）</div><div class="v70-preview-grid" role="group" aria-label="連勝の勝者を選択">${players().map((name, i) => {
         const value = Number(income[i] || 0);
         const cls = value > 0 ? 'plus' : value < 0 ? 'minus' : '';
         const isSelected = activePreviewIndex === i;
