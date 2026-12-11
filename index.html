@@ -20169,8 +20169,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const totalIndex = labels.indexOf("合計スコア");
     const incomeIndex = labels.indexOf("収支");
     if (totalIndex < 0 || incomeIndex < 0) return;
+    const excludedIndices = [scoreIndex, totalIndex, incomeIndex];
     const order = [totalIndex, incomeIndex].concat(
-      labels.map((_, index) => index).filter((index) => ![scoreIndex, totalIndex, incomeIndex].includes(index))
+      labels.map((_, index) => index).filter((index) => !excludedIndices.includes(index))
     );
     const colCount = heads.length;
     const rowCount = Math.floor(cells.length / colCount);
