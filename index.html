@@ -3870,8 +3870,9 @@ body.stats-landscape-mode #statsView .stat-head{
     if (typeof dramaticConfirm === "function") {
       const promise = dramaticConfirm({ title: TEXT.title, html, okLabel: TEXT.close, cancelLabel: TEXT.back });
       const modal = document.querySelector("#confirmModal");
-      modal?.classList.add("v90-yakuman-metric-modal");
-      Promise.resolve(promise).finally(() => modal?.classList.remove("v90-yakuman-metric-modal"));
+      const metricModalClass = "v90-yakuman-metric-modal";
+      modal?.classList.add(metricModalClass);
+      Promise.resolve(promise).finally(() => modal?.classList.remove(metricModalClass));
       return;
     }
     alert(items.join("\n"));
