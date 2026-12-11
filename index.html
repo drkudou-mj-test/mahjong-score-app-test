@@ -21074,9 +21074,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const snapshot = historyScrollSnapshot;
     if (!snapshot) return;
     requestAnimationFrame(() => writeHistoryScroll(snapshot));
-    setTimeout(() => writeHistoryScroll(snapshot), 40);
-    setTimeout(() => writeHistoryScroll(snapshot), 140);
-    setTimeout(() => writeHistoryScroll(snapshot), 320);
+    for (const delay of [40, 140, 320]) {
+      setTimeout(() => writeHistoryScroll(snapshot), delay);
+    }
   }
 
   const oldShow = typeof show === "function" ? show : null;
