@@ -19403,9 +19403,10 @@ body.stats-landscape-mode #statsView .stats-scroll{
     }).join("");
 
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    const areaGradientId = "v94TrendArea";
     svg.innerHTML = `
       <defs>
-        <linearGradient id="v94TrendArea" x1="0" x2="0" y1="0" y2="1">
+        <linearGradient id="${areaGradientId}" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stop-color="#f4d47a" stop-opacity=".34"></stop>
           <stop offset="100%" stop-color="#f4d47a" stop-opacity=".02"></stop>
         </linearGradient>
@@ -19416,7 +19417,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       <text x="${left + 2}" y="14" fill="rgba(255,248,231,.78)" font-size="12">${niceNumber(max)}</text>
       <text x="${left + 2}" y="${plotBottom + 22}" fill="rgba(255,248,231,.78)" font-size="12">${niceNumber(min)}</text>
       ${bars}
-      <polygon points="${area}" fill="url(#v94TrendArea)"></polygon>
+      <polygon points="${area}" fill="url(#${areaGradientId})"></polygon>
       <polyline points="${points}" fill="none" stroke="#f4d47a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
       ${circles}
       ${xLabels}
