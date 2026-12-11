@@ -19338,6 +19338,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
       toolbar = document.createElement("div");
       toolbar.id = "analysisTrendToolbar";
       toolbar.className = "v94-trend-toolbar";
+      toolbar.setAttribute("role", "group");
+      toolbar.setAttribute("aria-label", "推移グラフの表示単位");
       svg.parentNode?.insertBefore(toolbar, svg);
     }
     const current = mode();
