@@ -6076,13 +6076,16 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const html = `
         <div class="round-edit-form">
           <div class="round-edit-head"><span>名前</span><span>pt</span><span>チップ</span></div>
-          ${state.players.map((name, index) => `
+          ${state.players.map((name, index) => {
+            const escapedName = escapeHtml(name);
+            return `
             <label class="round-edit-row">
-              <span>${escapeHtml(name)}</span>
-              <input class="round-edit-score" aria-label="${escapeHtml(name)}の点数（pt）" data-index="${index}" type="number" inputmode="numeric" value="${Number(round[index] || 0)}">
-              <input class="round-edit-chip" aria-label="${escapeHtml(name)}のチップ枚数" data-index="${index}" type="number" inputmode="numeric" value="${Number(chips[index] || 0)}">
+              <span>${escapedName}</span>
+              <input class="round-edit-score" aria-label="${escapedName}の点数（pt）" data-index="${index}" type="number" inputmode="numeric" value="${Number(round[index] || 0)}">
+              <input class="round-edit-chip" aria-label="${escapedName}のチップ枚数" data-index="${index}" type="number" inputmode="numeric" value="${Number(chips[index] || 0)}">
             </label>
-          `).join("")}
+          `;
+          }).join("")}
         </div>
       `;
       const confirmed = await dramaticConfirm({
