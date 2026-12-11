@@ -19611,8 +19611,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
     render = wrapped;
   }
 
+  const deleteIconButtonSelector = "[data-v95-delete-icon]";
   document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-v95-delete-icon]");
+    const button = event.target.closest(deleteIconButtonSelector);
     if (!button) return;
     event.preventDefault();
     event.stopPropagation();
@@ -19621,7 +19622,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
   }, true);
 
   document.addEventListener("keydown", (event) => {
-    const button = event.target.closest && event.target.closest("[data-v95-delete-icon]");
+    const button = event.target.closest && event.target.closest(deleteIconButtonSelector);
     if (!button || !["Enter", " "].includes(event.key)) return;
     event.preventDefault();
     event.stopPropagation();
