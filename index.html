@@ -19367,6 +19367,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
     const bottom = 72;
     const plotW = width - left - right;
     const plotH = height - top - bottom;
+    const plotBottom = height - bottom;
     const values = rows.map((row) => row.cumulative);
     const min = Math.min(0, ...values);
     const max = Math.max(0, ...values);
@@ -19409,10 +19410,10 @@ body.stats-landscape-mode #statsView .stats-scroll{
         </linearGradient>
       </defs>
       <line x1="${left}" y1="${zeroYText}" x2="${width - right}" y2="${zeroYText}" stroke="rgba(255,255,255,.34)" stroke-dasharray="4 5"></line>
-      <line x1="${left}" y1="${top}" x2="${left}" y2="${height - bottom}" stroke="rgba(241,216,155,.24)"></line>
-      <line x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}" stroke="rgba(241,216,155,.24)"></line>
+      <line x1="${left}" y1="${top}" x2="${left}" y2="${plotBottom}" stroke="rgba(241,216,155,.24)"></line>
+      <line x1="${left}" y1="${plotBottom}" x2="${width - right}" y2="${plotBottom}" stroke="rgba(241,216,155,.24)"></line>
       <text x="${left + 2}" y="14" fill="rgba(255,248,231,.78)" font-size="12">${niceNumber(max)}</text>
-      <text x="${left + 2}" y="${height - bottom + 22}" fill="rgba(255,248,231,.78)" font-size="12">${niceNumber(min)}</text>
+      <text x="${left + 2}" y="${plotBottom + 22}" fill="rgba(255,248,231,.78)" font-size="12">${niceNumber(min)}</text>
       ${bars}
       <polygon points="${area}" fill="url(#v94TrendArea)"></polygon>
       <polyline points="${points}" fill="none" stroke="#f4d47a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
