@@ -5599,6 +5599,10 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       return `${rounded > 0 ? "+" : ""}${text}`;
     }
 
+    function yakumanPlayerOptions(selected, includeBlank = false) {
+      return `${includeBlank ? '<option value="">未入力</option>' : ''}${state.players.map((name, i) => `<option value="${i}" ${Number(selected) === i ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('')}`;
+    }
+
     function escapeHtml(value) {
       return String(value ?? "")
         .replaceAll("&", "&amp;")
@@ -8426,9 +8430,6 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     ensureHomeButtons();
   };
 
-  function v53PlayerOptions(selected, includeBlank = false) {
-    return `${includeBlank ? '<option value="">未入力</option>' : ''}${state.players.map((name, i) => `<option value="${i}" ${Number(selected) === i ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('')}`;
-  }
   function v53OpenBonusMenu() {
     const html = `
       <div class="v53-bonus-menu">
@@ -8516,12 +8517,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       return `
         <div class="v53-yakuman-row">
           <div class="v53-yakuman-no">${i + 1}</div>
-          <label>和了者<select class="v53YakumanWinner" data-index="${i}">${v53PlayerOptions(record.winner, true)}</select></label>
+          <label>和了者<select class="v53YakumanWinner" data-index="${i}">${yakumanPlayerOptions(record.winner, true)}</select></label>
           <label>和了<select class="v53YakumanType" data-index="${i}">
             <option value="ron" ${type !== 'tsumo' ? 'selected' : ''}>ロン</option>
             <option value="tsumo" ${type === 'tsumo' ? 'selected' : ''}>ツモ</option>
           </select></label>
-          <label>放銃者<select class="v53YakumanFrom" data-index="${i}">${v53PlayerOptions(record.from, true)}</select></label>
+          <label>放銃者<select class="v53YakumanFrom" data-index="${i}">${yakumanPlayerOptions(record.from, true)}</select></label>
           <label>倍率<select class="v53YakumanMultiplier" data-index="${i}">
             <option value="1" ${multiplier === 1 ? 'selected' : ''}>役満</option>
             <option value="2" ${multiplier === 2 ? 'selected' : ''}>ダブル役満</option>
@@ -8828,9 +8829,6 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   function v55RecordMultiplier(record) {
     return Math.max(1, Number(record?.multiplier || record?.double || 1));
   }
-  function v55PlayerOptions(selected, includeBlank = false) {
-    return `${includeBlank ? '<option value="">未入力</option>' : ''}${state.players.map((name, i) => `<option value="${i}" ${Number(selected) === i ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('')}`;
-  }
   function v55YakumanOptions(selected) {
     const current = selected || V55_YAKUMAN_NAMES[0];
     return V55_YAKUMAN_NAMES.map((name) => {
@@ -8944,12 +8942,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       <div class="v55-yakuman-row" data-yakuman-row="${index}">
         <div class="v55-yakuman-no">${index + 1}</div>
         <label class="v55-wide">役満名<select class="v55YakumanName">${v55YakumanOptions(record.yakumanName)}</select></label>
-        <label>和了者<select class="v55YakumanWinner">${v55PlayerOptions(record.winner, true)}</select></label>
+        <label>和了者<select class="v55YakumanWinner">${yakumanPlayerOptions(record.winner, true)}</select></label>
         <label>和了<select class="v55YakumanType">
           <option value="ron" ${type !== 'tsumo' ? 'selected' : ''}>ロン</option>
           <option value="tsumo" ${type === 'tsumo' ? 'selected' : ''}>ツモ</option>
         </select></label>
-        <label>放銃者<select class="v55YakumanFrom">${v55PlayerOptions(record.from, true)}</select></label>
+        <label>放銃者<select class="v55YakumanFrom">${yakumanPlayerOptions(record.from, true)}</select></label>
         <label>倍率<select class="v55YakumanMultiplier">
           <option value="1" ${multiplier === 1 ? 'selected' : ''}>役満</option>
           <option value="2" ${multiplier === 2 ? 'selected' : ''}>ダブル役満</option>
