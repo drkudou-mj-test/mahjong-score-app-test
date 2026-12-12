@@ -10827,6 +10827,10 @@ body.stats-v59-landscape #statsView.view.active{
     toast(on ? '横画面表示にしました' : '通常表示に戻しました');
   };
 
+  function v59CloseMenuOverlay(){
+    document.querySelector('#overlay')?.classList.remove('show');
+  }
+
   document.addEventListener('click', (event) => {
     const target = event.target.closest('[data-action]');
     const action = target && target.dataset.action;
@@ -10834,7 +10838,7 @@ body.stats-v59-landscape #statsView.view.active{
     if (action === 'historyFilter') {
       event.preventDefault();
       event.stopImmediatePropagation();
-      document.querySelector('#overlay')?.classList.remove('show');
+      v59CloseMenuOverlay();
       v59OpenHistoryFilter();
       return;
     }
@@ -10847,7 +10851,7 @@ body.stats-v59-landscape #statsView.view.active{
     if (action === 'saveHistoryDraft') {
       event.preventDefault();
       event.stopImmediatePropagation();
-      document.querySelector('#overlay')?.classList.remove('show');
+      v59CloseMenuOverlay();
       v59SaveHistoryDraft();
       return;
     }
