@@ -15009,7 +15009,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     if(typeof render==='function') render();
     if(typeof toast==='function') toast('表示フィルタを適用しました');
   }
-  function patchFilterButtons(){ document.querySelectorAll('[data-action="historyFilter"]').forEach((button)=>{ button.dataset.action='v73HistoryFilter'; button.textContent='表示データをフィルタ'; }); }
+  function patchFilterButtons(){ document.querySelectorAll('[data-action="historyFilter"]').forEach((button)=>{ button.dataset.action='v73HistoryFilter'; button.setAttribute('aria-haspopup', 'dialog'); button.textContent='表示データをフィルタ'; }); }
   const oldOpenMenuV73 = typeof openMenu === 'function' ? openMenu : null;
   if(oldOpenMenuV73) openMenu = function(){ oldOpenMenuV73(); setTimeout(patchFilterButtons,0); };
   const oldRenderV73 = typeof render === 'function' ? render : null;
