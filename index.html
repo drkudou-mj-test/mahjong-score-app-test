@@ -20109,11 +20109,13 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
       const lines = cumulative.map((values, pi) => {
         const color = colors[pi % colors.length];
-        const pts = values.map((v, idx) => `${x(idx).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+        const coordinates = values.map((v, idx) => [x(idx).toFixed(1), y(v).toFixed(1)]);
+        const pts = coordinates.map(([cx, cy]) => `${cx},${cy}`).join(" ");
         const dots = values.map((v, idx) => {
+          const [cx, cy] = coordinates[idx];
           const title = `${names[pi] || ""} ${roundLabel(idx)} ${fmtV100(v)}pt`;
           return `
-            <circle cx="${x(idx).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${idx === values.length - 1 ? 5.2 : 4.1}" fill="${color}" stroke="#101010" stroke-width="2">
+            <circle cx="${cx}" cy="${cy}" r="${idx === values.length - 1 ? 5.2 : 4.1}" fill="${color}" stroke="#101010" stroke-width="2">
               <title>${escV100(title)}</title>
             </circle>
           `;
