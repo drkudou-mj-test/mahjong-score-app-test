@@ -18940,7 +18940,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       }
       strong.dataset.v90YakumanDetail = raw;
       const count = countItems(raw) || 1;
-      strong.innerHTML = `<button class="v90-yakuman-metric-open" data-v90-yakuman-open="${esc(raw)}" type="button">${YAKUMAN}<span>${count}${ITEM}</span></button>`;
+      strong.innerHTML = `<button class="v90-yakuman-metric-open" data-v90-yakuman-open="${esc(raw)}" type="button" aria-haspopup="dialog">${YAKUMAN}<span>${count}${ITEM}</span></button>`;
     });
   }
 
