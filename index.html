@@ -18113,8 +18113,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
       document.querySelectorAll("#windTabs .wind-tab").forEach((tab, fallbackIndex) => {
         const playerIndex = selectedPlayerIndex(tab, fallbackIndex);
-        const name = playerNames[playerIndex] || tab.querySelector(".wind-name")?.textContent?.trim() || "";
         const nameCell = tab.querySelector(".wind-name");
+        const name = playerNames[playerIndex] || nameCell?.textContent?.trim() || "";
         if (!name || !nameCell) return;
         tab.classList.add("v84-with-icon");
         tab.querySelector(".v84-wind-icon")?.remove();
