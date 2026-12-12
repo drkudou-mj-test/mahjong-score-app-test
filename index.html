@@ -20414,7 +20414,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
       event.stopPropagation();
       event.stopImmediatePropagation();
       const selector = `[data-v104-history-body="${toggle.dataset.v104HistoryToggle}"]`;
-      const body = Array.from(document.querySelectorAll(selector)).find((item) => item.dataset.v104HistoryKey === (toggle.dataset.v104HistoryKey || "")) || document.querySelector(selector);
+      const bodies = Array.from(document.querySelectorAll(selector));
+      const body = bodies.find((item) => item.dataset.v104HistoryKey === (toggle.dataset.v104HistoryKey || "")) || bodies[0];
       if (!body) return;
       const opening = body.hidden;
       body.hidden = !opening;
