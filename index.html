@@ -11719,8 +11719,11 @@ body.stats-v59-landscape #statsView.view.active{
     });
     return total;
   }
+  function v63StatsNames(game){
+    return game && game.names || state.players || [];
+  }
   function v63StreakStats(game){
-    const names = game && game.names || state.players || [];
+    const names = v63StatsNames(game);
     const income = v63StreakIncome(v63StreakRecords(game), names);
     const winCount = v63ZeroRow(names);
     const maxStreak = v63ZeroRow(names);
@@ -11733,7 +11736,7 @@ body.stats-v59-landscape #statsView.view.active{
     return { income, winCount, maxStreak };
   }
   function v63YakitoriStats(game){
-    const names = game && game.names || state.players || [];
+    const names = v63StatsNames(game);
     const income = v63ZeroRow(names);
     const count = v63ZeroRow(names);
     const paid = v63ZeroRow(names);
