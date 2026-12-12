@@ -17252,6 +17252,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.action = 'v77DetailRuleEditor';
+        btn.setAttribute('aria-haspopup', 'dialog');
         btn.textContent = 'ルール・レート変更';
         if (title && title.parentNode) title.insertAdjacentElement('afterend', btn);
         else sheet.prepend(btn);
