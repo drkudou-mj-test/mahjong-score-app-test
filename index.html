@@ -14480,7 +14480,8 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     const streakModalClass = 'v70-streak-modal';
     modal?.classList.add(streakModalClass);
     const rows = () => Array.from(document.querySelectorAll('[data-v70-streak-row]'));
-    const currentCount = () => Math.max(3, Math.floor(Number(document.querySelector('#v70StreakCount')?.value || 3)));
+    const streakCountSelector = '#v70StreakCount';
+    const currentCount = () => Math.max(3, Math.floor(Number(document.querySelector(streakCountSelector)?.value || 3)));
     const readRows = () => rows().map((row) => {
       const count = Math.max(3, Math.floor(Number(row.dataset.count || 3)));
       const active = row.querySelector('.v70-streak-choice.active');
@@ -14517,7 +14518,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       requestAnimationFrame(() => { box.scrollTop = Math.max(0, row.offsetTop - box.offsetTop - 6); });
     };
     const update = () => {
-      const input = document.querySelector('#v70StreakCount');
+      const input = document.querySelector(streakCountSelector);
       const add = document.querySelector('#v70AddStreak');
       const count = currentCount();
       if (input) input.classList.add('active');
@@ -14550,13 +14551,13 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       });
     };
     setTimeout(() => {
-      const input = document.querySelector('#v70StreakCount');
+      const input = document.querySelector(streakCountSelector);
       input?.addEventListener('click', (e) => { e.preventDefault(); input.classList.add('active'); });
       document.querySelectorAll('[data-v70-streak-key]').forEach((button) => {
         button.onclick = (event) => {
           event.preventDefault();
           const key = button.dataset.v70StreakKey;
-          const el = document.querySelector('#v70StreakCount');
+          const el = document.querySelector(streakCountSelector);
           if (!el) return;
           if (key === 'C') el.value = '';
           else if (key === '←') el.value = String(el.value || '').slice(0, -1);
