@@ -6401,7 +6401,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <div class="bonus-row">
             <div class="bonus-name">${escapeHtml(name)}</div>
             <label>チップ<input class="chipInput bonusInput" data-bonus-type="chips" data-index="${index}" type="number" inputmode="numeric" value="${bonusDraftValue("chips", index)}"></label>
-            <label>焼き鳥<input class="yakitoriInput bonusInput" data-bonus-type="yakitori" data-index="${index}" type="number" inputmode="numeric" value="${bonusDraftValue("yakitori", index)}"></label>
+            <label>焼き鳥<input class="yakitoriInput bonusInput" data-bonus-type="yakitori" data-index="${index}" type="number" inputmode="numeric" enterkeyhint="next" value="${bonusDraftValue("yakitori", index)}"></label>
             <label>祝儀<input class="shugiInput bonusInput" data-bonus-type="shugi" data-index="${index}" type="number" inputmode="numeric" value="${bonusDraftValue("shugi", index)}"></label>
           </div>
         `).join("");
