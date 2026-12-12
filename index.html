@@ -18734,7 +18734,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       }
       cell.dataset.v87YakumanDetail = raw;
       const count = yakumanCount(raw) || 1;
-      cell.innerHTML = `<button class="v87-yakuman-open" data-v87-yakuman-open="${esc(raw)}" type="button">${TEXT.yakuman}<span>${count}${TEXT.item}</span></button>`;
+      cell.innerHTML = `<button class="v87-yakuman-open" data-v87-yakuman-open="${esc(raw)}" type="button" aria-haspopup="dialog">${TEXT.yakuman}<span>${count}${TEXT.item}</span></button>`;
     });
   }
 
