@@ -20672,7 +20672,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
   function isEditButton107(button){
     if (!button || !row107(button)) return false;
-    if (button.matches("[data-v108-history-open]")) return false;
+    if (button.matches("[data-v108-history-open],[data-v108-history-toggle]")) return false;
     if (button.matches("[data-v82-delete-history],[data-v81-delete-history],[data-delete-history],[data-v104-history-toggle],[data-v103-history-toggle],[data-v101-history-toggle],[data-v81-history-toggle]")) return false;
     if (button.matches("[data-v104-history-detail],[data-v103-history-detail],[data-v101-history-detail],[data-v82-history-detail],[data-v81-history-detail],[data-v80-history-detail],[data-v78-history-detail],[data-v59-history-detail],[data-history-detail]")) return true;
     const text = (button.textContent || "").replace(/\s+/g, "");
