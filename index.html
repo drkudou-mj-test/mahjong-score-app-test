@@ -15792,8 +15792,8 @@ body.stats-landscape-mode #statsView .stats-grid{
     const players = selectedPlayers();
     const count = seatCountForPanel();
     return `<div class="v79-wind-panel" id="v79WindPanel">
-      <div class="v79-wind-title">東南西北を決める</div>
-      <div class="v79-wind-grid">
+      <div class="v79-wind-title" id="v79WindHeading">東南西北を決める</div>
+      <div class="v79-wind-grid" role="group" aria-labelledby="v79WindHeading">
         ${WINDS.slice(0, count).map((wind, index) => {
           const name = players[index] || '未選択';
           const isSelected = selectedSlot === index;
