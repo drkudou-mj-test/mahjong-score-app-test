@@ -19706,6 +19706,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
 <script id="v97-roster-player-delete-script">
 (function(){
+  const deletePlayerButtonSelector = "[data-v97-delete-player]";
   const TEXT = {
     title: "プレイヤーを削除",
     messageSuffix: "を登録済みプレイヤーから削除しますか？",
@@ -19821,7 +19822,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
   }
 
   document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-v97-delete-player]");
+    const button = event.target.closest(deletePlayerButtonSelector);
     if (!button) return;
     event.preventDefault();
     event.stopPropagation();
@@ -19830,7 +19831,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
   }, true);
 
   document.addEventListener("keydown", (event) => {
-    const button = event.target.closest && event.target.closest("[data-v97-delete-player]");
+    const button = event.target.closest && event.target.closest(deletePlayerButtonSelector);
     if (!button || !["Enter", " "].includes(event.key)) return;
     event.preventDefault();
     event.stopPropagation();
