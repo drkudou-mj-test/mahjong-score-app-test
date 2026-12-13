@@ -15413,15 +15413,16 @@ body.stats-landscape-mode #statsView .stats-grid{
     const existingButtons = Array.from(bar.children).filter(isButton);
     let back = existingButtons.find((b) => b.dataset.action === 'back');
     let home = existingButtons.find((b) => b.dataset.action === 'home' || b.classList.contains('home-top-btn'));
+    const settingsLabel = '設定';
     let settings = existingButtons.find((b) => b.dataset.action === 'menu' || b.dataset.action === 'settingsMenu' || b.classList.contains('hamburger') || b.classList.contains('top-settings-btn'));
 
     if (!back) back = makeButton('back', '戻る', 'rect v76-back-btn');
     if (!home) home = makeButton('home', 'HOME', 'rect home-top-btn');
-    if (!settings) settings = makeButton('menu', '設定', 'rect top-settings-btn');
+    if (!settings) settings = makeButton('menu', settingsLabel, 'rect top-settings-btn');
 
     back.dataset.action = 'back'; back.type = 'button'; back.textContent = '戻る'; back.classList.add('rect','v76-back-btn');
     home.dataset.action = 'home'; home.type = 'button'; home.textContent = 'HOME'; home.classList.add('rect','home-top-btn');
-    settings.dataset.action = 'menu'; settings.type = 'button'; settings.textContent = '設定'; settings.classList.remove('hamburger'); settings.classList.add('rect','top-settings-btn'); settings.setAttribute('aria-label','設定');
+    settings.dataset.action = 'menu'; settings.type = 'button'; settings.textContent = settingsLabel; settings.classList.remove('hamburger'); settings.classList.add('rect','top-settings-btn'); settings.setAttribute('aria-label',settingsLabel);
 
     const fixed = new Set([back, home, settings]);
     const extras = existingButtons.filter((b) => !fixed.has(b) && b.dataset.action !== 'back' && b.dataset.action !== 'home' && b.dataset.action !== 'menu' && b.dataset.action !== 'settingsMenu');
