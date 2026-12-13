@@ -7451,9 +7451,11 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       cancelLabel: 'キャンセル'
     });
     if (!ok) return;
-    const chips = state.players.map((_, i) => Number($(`.sessionChipInput[data-index="${i}"]`)?.value || 0));
-    const yakitori = state.players.map((_, i) => Number($(`.sessionYakitoriInput[data-index="${i}"]`)?.value || 0));
-    const shugi = state.players.map((_, i) => Number($(`.sessionShugiInput[data-index="${i}"]`)?.value || 0));
+    const readSessionInputs = (className) => state.players.map((_, i) =>
+      Number($(`.${className}[data-index="${i}"]`)?.value || 0));
+    const chips = readSessionInputs('sessionChipInput');
+    const yakitori = readSessionInputs('sessionYakitoriInput');
+    const shugi = readSessionInputs('sessionShugiInput');
     const last = Math.max(0, state.rounds.length - 1);
     state.roundChips = state.rounds.map(() => zeroRow());
     state.roundExtras = state.rounds.map(() => ({ yakitori: zeroRow(), shugi: zeroRow() }));
