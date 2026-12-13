@@ -15981,9 +15981,11 @@ body.stats-landscape-mode #statsView .stats-grid{
       const index = Number(tab.dataset.selectPlayer);
       const active = index === selectedInputWindIndex80;
       tab.classList.toggle('v80-swap-base', active);
-      tab.querySelector('.wind-badge')?.classList.toggle('v80-wind-selected', active);
       const badge = tab.querySelector('.wind-badge');
-      if (badge) badge.title = '東南西北を入れ替え';
+      if (badge) {
+        badge.classList.toggle('v80-wind-selected', active);
+        badge.title = '東南西北を入れ替え';
+      }
     });
   }
   const oldRenderInputs80 = typeof renderInputs === 'function' ? renderInputs : null;
