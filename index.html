@@ -19728,8 +19728,9 @@ body.stats-landscape-mode #statsView .stats-scroll{
       const name = normalizeName(card.dataset.playerName);
       if (!name) return;
 
-      const wrap = child.classList?.contains("v96-player-wrap") ? child : document.createElement("div");
-      if (!child.classList?.contains("v96-player-wrap")) {
+      const hasExistingWrapper = child.classList?.contains("v96-player-wrap");
+      const wrap = hasExistingWrapper ? child : document.createElement("div");
+      if (!hasExistingWrapper) {
         wrap.className = "v97-player-wrap";
         card.parentNode.insertBefore(wrap, card);
         wrap.appendChild(card);
