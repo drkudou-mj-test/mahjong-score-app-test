@@ -19291,7 +19291,10 @@ body.stats-landscape-mode #statsView .stats-scroll{
   function parseDate(value){
     const text = String(value || "");
     const match = text.match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
-    if (!match) return { sort: text, day: text || "-", month: text || "-", year: text || "-" };
+    if (!match) {
+      const label = text || "-";
+      return { sort: text, day: label, month: label, year: label };
+    }
     const y = match[1];
     const m = match[2].padStart(2, "0");
     const d = match[3].padStart(2, "0");
