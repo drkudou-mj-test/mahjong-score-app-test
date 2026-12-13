@@ -18371,6 +18371,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
     render = wrappedRender;
   }
 
+  const renameIconSelector = "[data-v99-rename-icon]";
+
   document.addEventListener("click", (event) => {
     const avatar = event.target.closest("[data-v84-icon-player]");
     if (avatar) {
@@ -18381,7 +18383,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       return;
     }
 
-    const rename = event.target.closest("[data-v99-rename-icon]");
+    const rename = event.target.closest(renameIconSelector);
     if (rename) {
       event.preventDefault();
       event.stopPropagation();
@@ -18401,7 +18403,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
   document.addEventListener("keydown", (event) => {
     const activationKeys = ["Enter", " "];
-    const rename = event.target.closest && event.target.closest("[data-v99-rename-icon]");
+    const rename = event.target.closest && event.target.closest(renameIconSelector);
     if (rename && activationKeys.includes(event.key)) {
       event.preventDefault();
       event.stopPropagation();
