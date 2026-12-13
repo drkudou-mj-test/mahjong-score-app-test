@@ -15356,7 +15356,7 @@ body.stats-landscape-mode #statsView .stats-grid{
   const oldOpenSessionBonusEditorV74 = typeof openSessionBonusEditor === 'function' ? openSessionBonusEditor : null;
   openSessionBonusEditor = function(){
     if (!(state.rounds || []).length) { if (typeof toast === 'function') toast('先に1回戦以上入力してください'); return; }
-    const html = `<div class="v53-bonus-menu"><button data-action="v68ChipForm" type="button">チップ枚数の入力</button><button data-action="v68YakitoriForm" type="button">焼き鳥の入力</button><button data-action="v74YakumanForm" type="button">役満記録の入力</button><button data-action="v70StreakForm" type="button">連勝の入力</button></div>`;
+    const html = `<div class="v53-bonus-menu"><button data-action="v68ChipForm" type="button" aria-haspopup="dialog">チップ枚数の入力</button><button data-action="v68YakitoriForm" type="button">焼き鳥の入力</button><button data-action="v74YakumanForm" type="button">役満記録の入力</button><button data-action="v70StreakForm" type="button">連勝の入力</button></div>`;
     dramaticConfirm({ title:'チップ・焼き鳥・役満・連勝', html, warning:'追加した記入欄は各画面の「削除」で消せます。', okLabel:'閉じる', cancelLabel:'戻る' });
   };
   const oldRenderV74 = typeof render === 'function' ? render : null;
