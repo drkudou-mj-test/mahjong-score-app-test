@@ -10170,8 +10170,10 @@ body.stats-virtual-landscape{
   function v58HideSettingsPreview(){
     const appInput = document.querySelector('#appNameInput');
     const share = document.querySelector('#sharePreview');
-    if (appInput && appInput.closest('label')) appInput.closest('label').style.display = 'none';
-    if (share && share.closest('label')) share.closest('label').style.display = 'none';
+    for (const element of [appInput, share]) {
+      const label = element?.closest('label');
+      if (label) label.style.display = 'none';
+    }
   }
   const oldRenderSettingsV58 = typeof renderSettings === 'function' ? renderSettings : null;
   if (oldRenderSettingsV58) {
