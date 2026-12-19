@@ -6448,11 +6448,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         notice.textContent = isEdit ? "全員の終局点を入力すると修正保存できます" : "全員の終局点を入力するとptを自動計算します";
         return;
       }
+      const previewHtml = (scores) => state.players.map((name, index) => `${escapeHtml(name)}: ${fmtPt(scores[index])}pt`).join("<br>");
       if (isEdit) {
         const balance = scoreBalance(points);
         notice.classList.toggle("warn", balance !== 0);
         notice.classList.toggle("error", false);
-        $("#autoPointPreview").innerHTML = state.players.map((name, index) => `${escapeHtml(name)}: ${fmtPt(points[index])}pt`).join("<br>");
+        $("#autoPointPreview").innerHTML = previewHtml(points);
         notice.textContent = balance === 0 ? "pt修正 OK" : `pt合計が ${balance > 0 ? "+" : ""}${fmt(balance)} です`;
         return;
       }
@@ -6460,7 +6461,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const balance = scoreBalance(row);
       notice.classList.toggle("warn", balance !== 0);
       notice.classList.toggle("error", false);
-      $("#autoPointPreview").innerHTML = state.players.map((name, index) => `${escapeHtml(name)}: ${fmtPt(row[index])}pt`).join("<br>");
+      $("#autoPointPreview").innerHTML = previewHtml(row);
       const pointSum = points.reduce((sum, point) => sum + Number(point || 0), 0);
       const expected = Number(state.startPoint || 0) * state.players.length;
       const pointDiff = pointSum - expected;
