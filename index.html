@@ -6255,13 +6255,15 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const best = scores.length ? Math.max(...scores) : 0;
       const worst = scores.length ? Math.min(...scores) : 0;
 
+      const formatSignedPt = (value) => `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
+
       $("#analysisMetrics").innerHTML = [
         ["総対戦数", `${games} 戦`],
-        ["総合pt", `${total > 0 ? "+" : ""}${total.toFixed(1)} pt`],
+        ["総合pt", `${formatSignedPt(total)} pt`],
         ["平均順位", games ? `${avgRankText} 位` : avgRankText],
         ["連対率", `${Math.round(secondRate * 1000) / 10} %`],
-        ["最高pt", `${best > 0 ? "+" : ""}${best.toFixed(1)}`],
-        ["最低pt", `${worst > 0 ? "+" : ""}${worst.toFixed(1)}`]
+        ["最高pt", formatSignedPt(best)],
+        ["最低pt", formatSignedPt(worst)]
       ].map(([label, value]) => `<div class="metric-card"><span>${label}</span><strong>${value}</strong></div>`).join("");
 
       renderTrendChart(scores);
