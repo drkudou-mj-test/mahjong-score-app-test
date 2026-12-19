@@ -5315,10 +5315,11 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     function dramaticConfirm({ title, message, html = "", warning = "", okLabel = "OK", cancelLabel = "キャンセル" }) {
       const modal = $("#confirmModal");
       $("#confirmTitle").textContent = title;
+      const messageElement = $("#confirmMessage");
       if (html) {
-        $("#confirmMessage").innerHTML = html;
+        messageElement.innerHTML = html;
       } else {
-        $("#confirmMessage").textContent = message;
+        messageElement.textContent = message;
       }
       $("#confirmWarning").textContent = warning;
       $("#confirmOk").textContent = okLabel;
