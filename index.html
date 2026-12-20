@@ -7084,6 +7084,11 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   };
 
   addRound = async function () {
+    function showNoticeError(message) {
+      $('#notice').classList.add('error');
+      $('#notice').textContent = message;
+    }
+
     const points = currentPointInputs();
     if (points.some((point) => point == null)) {
       toast('未入力のプレイヤーがあります');
@@ -7095,8 +7100,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const umaCheck = mjUmaBalance(effectiveUma);
     if (!umaCheck.balanced) {
       const message = `ウマの合計が0になっていません（現在 ${umaCheck.sum > 0 ? '+' : ''}${umaCheck.sum}）。設定を確認してください`;
-      $('#notice').classList.add('error');
-      $('#notice').textContent = message;
+      showNoticeError(message);
       toast(message);
       return;
     }
@@ -7118,8 +7122,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     ].filter(Boolean).join('\n');
     if (!Number.isFinite(pointDiff) || !Number.isFinite(balance) || pointDiff !== 0 || balance !== 0) {
       const message = '保存できません。持ち点の合計差とポイント合計を両方0にしてください。\n' + warnings;
-      $('#notice').classList.add('error');
-      $('#notice').textContent = message;
+      showNoticeError(message);
       window.alert(message);
       return;
     }
@@ -7131,8 +7134,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       cancelLabel: 'キャンセル'
     });
     if (!confirmed) {
-      $('#notice').classList.add('error');
-      $('#notice').textContent = '保存をキャンセルしました';
+      showNoticeError('保存をキャンセルしました');
       return;
     }
     if (isEdit) {
