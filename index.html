@@ -10780,6 +10780,7 @@ body.stats-v59-landscape #statsView.view.active{
     input.accept = 'image/*';
     input.className = 'file-input';
     input.id = 'v59PhotoFile';
+    input.setAttribute('aria-label', '対局写真を追加');
     document.body.appendChild(input);
     input.addEventListener('change', (event) => {
       const file = event.target.files && event.target.files[0];
