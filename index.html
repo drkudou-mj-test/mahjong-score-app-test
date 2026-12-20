@@ -5350,6 +5350,10 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     function activeViewId() {
       return ($(".view.active") || {}).id || "homeView";
     }
+    function hideNavigationOverlay() {
+      $("#overlay").classList.remove("show");
+    }
+
     function show(viewId, options = {}) {
       const current = activeViewId();
       if (viewId !== current) {
@@ -5362,7 +5366,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       $$(".view").forEach((view) => view.classList.toggle("active", view.id === viewId));
       const bottom = $("#bottomNav");
       if (bottom) bottom.hidden = true;
-      $("#overlay").classList.remove("show");
+      hideNavigationOverlay();
       render();
       ensureHomeButtons();
       requestAnimationFrame(() => {
@@ -5378,7 +5382,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
 
 
     function goBack() {
-      $("#overlay").classList.remove("show");
+      hideNavigationOverlay();
       const current = activeViewId();
       while (viewStack.length > 1 && viewStack[viewStack.length - 1] === current) viewStack.pop();
       const previous = viewStack.pop() || "homeView";
