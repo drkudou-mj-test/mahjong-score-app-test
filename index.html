@@ -5305,9 +5305,10 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     function toast(message) {
       const el = $("#toast");
       el.textContent = message;
-      el.classList.add("show");
+      const visibleClass = "show";
+      el.classList.add(visibleClass);
       clearTimeout(toast.timer);
-      toast.timer = setTimeout(() => el.classList.remove("show"), 1900);
+      toast.timer = setTimeout(() => el.classList.remove(visibleClass), 1900);
     }
 
     let confirmResolver = null;
