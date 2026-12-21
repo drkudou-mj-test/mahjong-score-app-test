@@ -18122,12 +18122,13 @@ body.stats-landscape-mode #statsView .stats-scroll{
     ensureIconState();
     try {
       const playerNames = Array.isArray(state.players) ? state.players : [];
+      const nameWithIconClass = "v84-name-with-icon";
       const scoreCells = Array.from(document.querySelectorAll("#scoreHead > div"))
         .filter((cell) => !cell.classList.contains("score-edit-hint"));
       playerNames.forEach((name, index) => {
         const cell = scoreCells[index];
         if (!cell || !name) return;
-        cell.classList.add("v84-name-with-icon", "v84-detail-name");
+        cell.classList.add(nameWithIconClass, "v84-detail-name");
         cell.innerHTML = nameWithIconMarkup(name, playerIconIndex(name, index), "v84-detail-icon");
       });
 
@@ -18147,21 +18148,21 @@ body.stats-landscape-mode #statsView .stats-scroll{
         const nameCell = row.children[0];
         const name = playerNames[playerIndex] || nameCell?.textContent?.trim() || "";
         if (!name || !nameCell) return;
-        nameCell.classList.add("v84-name-with-icon", "v84-input-name");
+        nameCell.classList.add(nameWithIconClass, "v84-input-name");
         nameCell.innerHTML = nameWithIconMarkup(name, playerIconIndex(name, playerIndex), "v84-input-row-icon");
       });
 
       document.querySelectorAll(".bonus-row .bonus-name").forEach((nameCell, index) => {
         const name = playerNames[index] || nameCell.textContent.trim();
         if (!name) return;
-        nameCell.classList.add("v84-name-with-icon", "v84-bonus-name");
+        nameCell.classList.add(nameWithIconClass, "v84-bonus-name");
         nameCell.innerHTML = nameWithIconMarkup(name, playerIconIndex(name, index), "v84-bonus-icon");
       });
 
       document.querySelectorAll("#statsNames > div").forEach((cell, index) => {
         const name = (cell.querySelector(".v84-inline-name-text")?.textContent || cell.textContent || "").trim();
         if (!name) return;
-        cell.classList.add("v84-name-with-icon", "v84-stats-name");
+        cell.classList.add(nameWithIconClass, "v84-stats-name");
         cell.innerHTML = nameWithIconMarkup(name, playerIconIndex(name, index), "v84-stats-icon");
       });
     } catch (error) {
