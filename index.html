@@ -15289,7 +15289,7 @@ body.stats-landscape-mode #statsView .stats-grid{
     const rowNumber = idx + 1;
     const type = record.type === 'tsumo' ? 'tsumo' : 'ron'; const multiplier = normalizeYakumanMultiplier(record || {});
     return `<div class="v65-yakuman-row" data-v65-yakuman-row="${idx}">
-      <div class="v65-row-head"><span>${rowNumber}回目</span><button class="v65-delete-btn" data-v65-yakuman-remove type="button" aria-label="役満記録を削除">削除</button></div>
+      <div class="v65-row-head"><span>${rowNumber}回目</span><button class="v65-delete-btn" data-v65-yakuman-remove type="button" aria-label="役満記録を削除" aria-controls="v74YakumanList">削除</button></div>
       <label class="v65-wide">役満名<select class="v65YakumanName" aria-label="役満名（${rowNumber}回目）">${yakumanOptions(record.yakumanName || record.name)}</select></label>
       <label>和了者<select class="v65YakumanWinner" aria-label="役満の和了者">${playerOptions(record.winner, true)}</select></label>
       <label>和了<select class="v65YakumanType" aria-label="和了方法"><option value="ron" ${type !== 'tsumo' ? 'selected' : ''}>ロン</option><option value="tsumo" ${type === 'tsumo' ? 'selected' : ''}>ツモ</option></select></label>
