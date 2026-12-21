@@ -18144,8 +18144,8 @@ body.stats-landscape-mode #statsView .stats-scroll{
 
       document.querySelectorAll("#inputPlayerList .input-row").forEach((row, fallbackIndex) => {
         const playerIndex = selectedPlayerIndex(row, fallbackIndex);
-        const name = playerNames[playerIndex] || row.children[0]?.textContent?.trim() || "";
         const nameCell = row.children[0];
+        const name = playerNames[playerIndex] || nameCell?.textContent?.trim() || "";
         if (!name || !nameCell) return;
         nameCell.classList.add("v84-name-with-icon", "v84-input-name");
         nameCell.innerHTML = nameWithIconMarkup(name, playerIconIndex(name, playerIndex), "v84-input-row-icon");
