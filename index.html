@@ -5323,11 +5323,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         messageElement.textContent = message;
       }
       $("#confirmWarning").textContent = warning;
-      $("#confirmOk").textContent = okLabel;
+      const okSelector = "#confirmOk";
+      $(okSelector).textContent = okLabel;
       $("#confirmCancel").textContent = cancelLabel;
       modal.hidden = false;
       requestAnimationFrame(() => modal.classList.add("show"));
-      setTimeout(() => $("#confirmOk").focus(), 40);
+      setTimeout(() => $(okSelector).focus(), 40);
       return new Promise((resolve) => {
         confirmResolver = resolve;
       });
