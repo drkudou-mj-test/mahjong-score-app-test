@@ -7496,10 +7496,11 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     }
   }, true);
 
-  const addRoundBtn = $('#addRoundBtn');
+  const addRoundSelector = '#addRoundBtn';
+  const addRoundBtn = $(addRoundSelector);
   if (addRoundBtn) {
     addRoundBtn.replaceWith(addRoundBtn.cloneNode(true));
-    $('#addRoundBtn').addEventListener('click', addRound);
+    $(addRoundSelector).addEventListener('click', addRound);
   }
 
   ensureHomeButtons();
