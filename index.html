@@ -7949,8 +7949,9 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         cancelLabel: "戻る"
       });
       const modal = document.querySelector("#confirmModal");
-      modal?.classList.add("v86-yakuman-detail-modal");
-      Promise.resolve(promise).finally(() => modal?.classList.remove("v86-yakuman-detail-modal"));
+      const detailModalClass = "v86-yakuman-detail-modal";
+      modal?.classList.add(detailModalClass);
+      Promise.resolve(promise).finally(() => modal?.classList.remove(detailModalClass));
       return;
     }
     alert(items.join("\n"));
