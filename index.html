@@ -5474,7 +5474,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       renderSettings();
       updateInputNotice();
     }
-    const MENU_CLOSE_BUTTON_HTML = `<button class="menu-close-btn" data-action="closeMenu" type="button">閉じる</button>`;
+    const MENU_CLOSE_BUTTON_HTML = `<button class="menu-close-btn" data-action="closeMenu" type="button" aria-label="操作メニューを閉じる">閉じる</button>`;
 
     function openMenu() {
       const active = activeViewId();
