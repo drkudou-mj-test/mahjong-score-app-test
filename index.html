@@ -16843,10 +16843,11 @@ body.stats-landscape-mode #statsView .stat-cell{
     shell.style.left = `${shellLeft}px`;
     shell.style.top = `${stickyTop}px`;
     shell.style.width = `${shellWidth}px`;
-    shell.style.height = `${headHeight}px`;
+    const heightPx = `${headHeight}px`;
+    shell.style.height = heightPx;
 
     clone.style.width = `${sourceWidth}px`;
-    clone.style.height = `${headHeight}px`;
+    clone.style.height = heightPx;
     clone.style.gridTemplateColumns = getComputedStyle(head).gridTemplateColumns;
     clone.style.transform = `translate3d(${-Math.round(table.scrollLeft)}px, 0, 0)`;
 
