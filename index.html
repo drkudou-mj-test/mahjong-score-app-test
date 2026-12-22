@@ -18386,10 +18386,11 @@ body.stats-landscape-mode #statsView .stats-scroll{
     render = wrappedRender;
   }
 
+  const avatarSelector = "[data-v84-icon-player]";
   const renameIconSelector = "[data-v99-rename-icon]";
 
   document.addEventListener("click", (event) => {
-    const avatar = event.target.closest("[data-v84-icon-player]");
+    const avatar = event.target.closest(avatarSelector);
     if (avatar) {
       event.preventDefault();
       event.stopPropagation();
@@ -18426,7 +18427,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       return;
     }
 
-    const avatar = event.target.closest && event.target.closest("[data-v84-icon-player]");
+    const avatar = event.target.closest && event.target.closest(avatarSelector);
     if (!avatar || !activationKeys.includes(event.key)) return;
     event.preventDefault();
     event.stopPropagation();
