@@ -14138,6 +14138,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
       }
       return row;
     };
+    const previewSelector = '#v69StreakPreview';
     const update = () => {
       const input = document.querySelector('#v69StreakCount');
       const add = document.querySelector('#v69AddStreak');
@@ -14151,7 +14152,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
         if (title) title.textContent = `${i + 1}回目：${c}連勝`;
         if (meta) meta.textContent = `${fmtLocal(rate(c))}円オール。勝ったプレイヤーを押してください。`;
       });
-      const preview = document.querySelector('#v69StreakPreview');
+      const preview = document.querySelector(previewSelector);
       if (!preview) return;
       const data = readRows();
       const income = incomeFromRows(data);
@@ -14194,7 +14195,7 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
         bindRows();
         update();
       };
-      const preview = document.querySelector('#v69StreakPreview');
+      const preview = document.querySelector(previewSelector);
       if (preview) preview.onclick = (event) => {
         const btn = event.target.closest('[data-v69-streak-preview-player]');
         if (!btn) return;
