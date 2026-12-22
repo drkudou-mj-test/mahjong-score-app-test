@@ -5311,6 +5311,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       toast.timer = setTimeout(() => el.classList.remove(visibleClass), 1900);
     }
 
+    const confirmVisibleClass = "show";
     let confirmResolver = null;
 
     function dramaticConfirm({ title, message, html = "", warning = "", okLabel = "OK", cancelLabel = "キャンセル" }) {
@@ -5327,7 +5328,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       $(okSelector).textContent = okLabel;
       $("#confirmCancel").textContent = cancelLabel;
       modal.hidden = false;
-      requestAnimationFrame(() => modal.classList.add("show"));
+      requestAnimationFrame(() => modal.classList.add(confirmVisibleClass));
       setTimeout(() => $(okSelector).focus(), 40);
       return new Promise((resolve) => {
         confirmResolver = resolve;
@@ -5339,7 +5340,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const resolve = confirmResolver;
       confirmResolver = null;
       const modal = $("#confirmModal");
-      modal.classList.remove("show");
+      modal.classList.remove(confirmVisibleClass);
       setTimeout(() => {
         modal.hidden = true;
       }, 160);
