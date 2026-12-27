@@ -14502,15 +14502,16 @@ body.stats-v68-landscape #statsView .stats-grid{grid-template-columns:repeat(var
     modal?.classList.add(streakModalClass);
     const rows = () => Array.from(document.querySelectorAll('[data-v70-streak-row]'));
     const streakCountSelector = '#v70StreakCount';
+    const activeWinner = (row) => row.querySelector('.v70-streak-choice.active');
     const currentCount = () => Math.max(3, Math.floor(Number(document.querySelector(streakCountSelector)?.value || 3)));
     const readRows = () => rows().map((row) => {
       const count = Math.max(3, Math.floor(Number(row.dataset.count || 3)));
-      const active = row.querySelector('.v70-streak-choice.active');
+      const active = activeWinner(row);
       if (!active) return null;
       return { count, winner:Number(active.dataset.index), rate:rate(count) };
     }).filter(Boolean);
-    const targetRow = () => rows().reverse().find((row) => !row.querySelector('.v70-streak-choice.active')) || rows().at(-1);
-    const selectedIndex = () => { const row = targetRow(); const active = row && row.querySelector('.v70-streak-choice.active'); return active ? Number(active.dataset.index) : null; };
+    const targetRow = () => rows().reverse().find((row) => !activeWinner(row)) || rows().at(-1);
+    const selectedIndex = () => { const row = targetRow(); const active = row && activeWinner(row); return active ? Number(active.dataset.index) : null; };
     const selectWinner = (row, index) => {
       if (!row) return;
       row.querySelectorAll('.v70-streak-choice').forEach((btn) => {
