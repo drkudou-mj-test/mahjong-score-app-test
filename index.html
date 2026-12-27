@@ -16726,6 +16726,7 @@ body.stats-landscape-mode #statsView .stat-cell{
 <script id="v119-detail-sticky-player-header-script">
 (() => {
   const SHELL_ID = "v119DetailStickyShell";
+  const HEAD_CLASS = "v119-detail-sticky-head";
   const VISIBLE_CLASS = "v119-show";
   let dirty = true;
   let frame = 0;
@@ -16781,7 +16782,7 @@ body.stats-landscape-mode #statsView .stat-cell{
   function copyHead(shell, head) {
     const clone = head.cloneNode(true);
     clone.removeAttribute("id");
-    clone.classList.add("v119-detail-sticky-head");
+    clone.classList.add(HEAD_CLASS);
     clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
 
     const computed = getComputedStyle(head);
@@ -16831,7 +16832,7 @@ body.stats-landscape-mode #statsView .stat-cell{
       return;
     }
 
-    let clone = shell.querySelector(".v119-detail-sticky-head");
+    let clone = shell.querySelector("." + HEAD_CLASS);
     if (dirty || !clone) clone = copyHead(shell, head);
 
     /* 実際に見えている round-table の幅だけ固定行を表示 */
