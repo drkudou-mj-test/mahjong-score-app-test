@@ -19751,11 +19751,12 @@ body.stats-landscape-mode #statsView .stats-scroll{
   function patchRosterDeleteButtons(){
     const grid = document.querySelector("#playerInputs .player-pick-grid");
     if (!grid) return;
+    const cardSelector = ".player-pick[data-action='toggleRosterPlayer']";
     Array.from(grid.children).forEach((child) => {
       if (child.classList?.contains("v97-player-wrap")) return;
-      const card = child.matches?.(".player-pick[data-action='toggleRosterPlayer']")
+      const card = child.matches?.(cardSelector)
         ? child
-        : child.querySelector?.(":scope > .player-pick[data-action='toggleRosterPlayer']");
+        : child.querySelector?.(`:scope > ${cardSelector}`);
       if (!card) return;
       const name = normalizeName(card.dataset.playerName);
       if (!name) return;
