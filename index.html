@@ -15440,11 +15440,12 @@ body.stats-landscape-mode #statsView .stats-grid{
 
     const backLabel = '戻る';
     if (!back) back = makeButton('back', backLabel, 'rect v76-back-btn');
-    if (!home) home = makeButton('home', 'HOME', 'rect home-top-btn');
+    const homeLabel = 'HOME';
+    if (!home) home = makeButton('home', homeLabel, 'rect home-top-btn');
     if (!settings) settings = makeButton('menu', settingsLabel, 'rect top-settings-btn');
 
     back.dataset.action = 'back'; back.type = 'button'; back.textContent = backLabel; back.classList.add('rect','v76-back-btn');
-    home.dataset.action = 'home'; home.type = 'button'; home.textContent = 'HOME'; home.classList.add('rect','home-top-btn');
+    home.dataset.action = 'home'; home.type = 'button'; home.textContent = homeLabel; home.classList.add('rect','home-top-btn');
     settings.dataset.action = 'menu'; settings.type = 'button'; settings.textContent = settingsLabel; settings.classList.remove('hamburger'); settings.classList.add('rect','top-settings-btn'); settings.setAttribute('aria-label',settingsLabel);
 
     const fixed = new Set([back, home, settings]);
