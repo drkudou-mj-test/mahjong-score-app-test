@@ -19772,6 +19772,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       button.className = "v97-player-delete";
       button.type = "button";
       button.dataset.v97DeletePlayer = name;
+      button.setAttribute("aria-haspopup", "dialog");
       button.setAttribute("aria-label", `${name} ${TEXT.label}`);
       button.textContent = "×";
       wrap.appendChild(button);
