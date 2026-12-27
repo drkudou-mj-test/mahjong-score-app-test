@@ -6040,9 +6040,10 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     function renderDetail() {
       $("#detailTitle").textContent = state.date;
       const columns = `72px repeat(${state.players.length}, minmax(0, 1fr))`;
-      $("#scoreHead").style.gridTemplateColumns = columns;
+      const scoreHead = $("#scoreHead");
+      scoreHead.style.gridTemplateColumns = columns;
       $("#roundGrid").style.gridTemplateColumns = columns;
-      $("#scoreHead").innerHTML = `<button class="score-edit-hint tap-edit-head" data-action="noop" type="button">タップ<br>編集</button>${state.players.map((name) => `<div>${escapeHtml(name)}</div>`).join("")}`;
+      scoreHead.innerHTML = `<button class="score-edit-hint tap-edit-head" data-action="noop" type="button">タップ<br>編集</button>${state.players.map((name) => `<div>${escapeHtml(name)}</div>`).join("")}`;
       const total = totals();
       const rows = [];
       if (!state.rounds.length) rows.push(`<div class="round-label">未入力</div>${state.players.map(() => `<div>0</div>`).join("")}`);
