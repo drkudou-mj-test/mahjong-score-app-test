@@ -18956,11 +18956,15 @@ body.stats-landscape-mode #statsView .stats-scroll{
     "'": "&#39;"
   })[ch]);
 
+  function isEmptyYakumanDetail(raw){
+    return !raw || raw === "-";
+  }
+
   function countItems(text){
     const raw = String(text || "").trim();
     const matches = Array.from(raw.matchAll(/(\d+)\s*\u56de/g));
     if (matches.length) return matches.reduce((total, match) => total + Number(match[1] || 0), 0);
-    if (!raw || raw === "-") return 0;
+    if (isEmptyYakumanDetail(raw)) return 0;
     return raw.split("/").map((item) => item.trim()).filter(Boolean).length;
   }
 
@@ -18971,7 +18975,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
       if (!strong) return;
       const raw = (strong.dataset.v90YakumanDetail || strong.textContent || "").trim();
       card.classList.add("v90-yakuman-metric");
-      if (!raw || raw === "-") {
+      if (isEmptyYakumanDetail(raw)) {
         strong.innerHTML = '<span class="v90-yakuman-empty">-</span>';
         return;
       }
