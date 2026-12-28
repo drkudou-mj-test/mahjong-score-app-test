@@ -18987,12 +18987,16 @@ body.stats-landscape-mode #statsView .stats-scroll{
     });
   }
 
+  function scheduleAnalysisYakumanUpdate(){
+    setTimeout(compactAnalysisYakuman, 0);
+  }
+
   const oldRenderAnalysisV92 = typeof renderAnalysis === "function" ? renderAnalysis : null;
   if (oldRenderAnalysisV92 && !oldRenderAnalysisV92.__v92YakumanWrapped) {
     const wrapped = function(){
       const result = oldRenderAnalysisV92.apply(this, arguments);
       compactAnalysisYakuman();
-      setTimeout(compactAnalysisYakuman, 0);
+      scheduleAnalysisYakumanUpdate();
       return result;
     };
     wrapped.__v92YakumanWrapped = true;
@@ -19003,14 +19007,14 @@ body.stats-landscape-mode #statsView .stats-scroll{
   if (oldRenderV92 && !oldRenderV92.__v92YakumanWrapped) {
     const wrapped = function(){
       const result = oldRenderV92.apply(this, arguments);
-      setTimeout(compactAnalysisYakuman, 0);
+      scheduleAnalysisYakumanUpdate();
       return result;
     };
     wrapped.__v92YakumanWrapped = true;
     render = wrapped;
   }
 
-  setTimeout(compactAnalysisYakuman, 0);
+  scheduleAnalysisYakumanUpdate();
 })();
 </script>
 
