@@ -7487,18 +7487,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   document.addEventListener('click', (event) => {
     const target = event.target.closest('[data-action]');
     const action = target?.dataset.action;
-    if (action === 'dailyGraph') {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      $('#overlay').classList.remove('show');
-      showDailyGraph();
-    }
-    if (action === 'sessionBonusInput') {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      $('#overlay').classList.remove('show');
-      openSessionBonusEditor();
-    }
+    if (action !== 'dailyGraph' && action !== 'sessionBonusInput') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    $('#overlay').classList.remove('show');
+    if (action === 'dailyGraph') showDailyGraph();
+    else openSessionBonusEditor();
   }, true);
 
   const addRoundSelector = '#addRoundBtn';
