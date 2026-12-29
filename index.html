@@ -15336,7 +15336,10 @@ body.stats-landscape-mode #statsView .stats-grid{
       if (type === 'ron' && (from == null || from === winner)) return null;
       return { yakumanName, winner, type, from:type === 'ron' ? from : null, multiplier };
     }).filter(Boolean);
-    const renumber = () => document.querySelectorAll('[data-v65-yakuman-row] .v65-row-head span').forEach((el, i) => { el.textContent = `${i + 1}回目`; });
+    const renumber = () => document.querySelectorAll('[data-v65-yakuman-row] .v65-row-head span').forEach((el, i) => {
+      el.textContent = `${i + 1}回目`;
+      el.closest('[data-v65-yakuman-row]').querySelector('.v65YakumanName').setAttribute('aria-label', `役満名（${el.textContent}）`);
+    });
     const update = () => {
       const rows = readRows(); const income = yakumanIncome(rows, state.players || []); const preview = document.querySelector('#v74YakumanPreview'); if (!preview) return;
       preview.innerHTML = `<div class="v74-preview-title">清算プレビュー</div><div class="v74-preview-grid">${players().map((name, i) => { const value = Number(income[i] || 0); const cls = value > 0 ? 'plus' : value < 0 ? 'minus' : ''; return `<span class="v74-preview-name">${esc(name)}</span><strong class="v74-preview-money ${cls}">${signed(value)}円</strong>`; }).join('')}</div><div class="v74-preview-mini">${rows.length ? rows.map((record, i) => `${i + 1}. ${esc(yakumanText(record))}`).join('<br>') : '役満記録なし：全員0円です。'}</div>`;
