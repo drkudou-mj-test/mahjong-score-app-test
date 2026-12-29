@@ -5483,6 +5483,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const bonusInputButtonHtml = `<button data-action="bonusInput" type="button">チップ・焼き鳥・祝儀を記入</button>`;
       const finishGameButtonHtml = `<button data-action="finishGame" type="button">対局終了</button>`;
       const homeButtonHtml = `<button data-action="home" type="button">HOMEへ戻る</button>`;
+      const shareButtonHtml = `<button data-action="share" type="button">結果をシェア</button>`;
       const active = activeViewId();
       const sheet = $("#menuSheet");
       sheet.className = "sheet fold-sheet";
@@ -5508,7 +5509,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="dateEdit" type="button">日付を変更</button>
           <button data-action="memoEdit" type="button">メモを編集</button>
           <button data-action="analysis" type="button">グラフを見る</button>
-          <button data-action="share" type="button">結果をシェア</button>
+          ${shareButtonHtml}
           <button data-action="clear" type="button">この対局を消去</button>
           ${MENU_CLOSE_BUTTON_HTML}
         `;
@@ -5583,7 +5584,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <button data-action="analysis" type="button">詳細分析</button>
           <button data-action="stats" type="button">成績を見る</button>
           <button data-action="history" type="button">対局履歴</button>
-          <button data-action="share" type="button">結果をシェア</button>
+          ${shareButtonHtml}
           <button data-action="exportCsv" type="button">CSV出力</button>
           ${backupButtonHtml}
           <button data-action="clear" type="button">現在の対局を消去</button>
