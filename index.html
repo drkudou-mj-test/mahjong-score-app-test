@@ -18802,26 +18802,24 @@ body.stats-landscape-mode #statsView .stats-scroll{
     alert(items.join("\n"));
   }
 
-  const oldRenderStatsV87 = typeof renderStats === "function" ? renderStats : null;
-  if (oldRenderStatsV87 && !oldRenderStatsV87.__v87YakumanWrapped) {
+  function wrapYakumanRender(original){
     const wrapped = function(){
-      const result = oldRenderStatsV87.apply(this, arguments);
+      const result = original.apply(this, arguments);
       collapseYakumanCells();
       return result;
     };
     wrapped.__v87YakumanWrapped = true;
-    renderStats = wrapped;
+    return wrapped;
+  }
+
+  const oldRenderStatsV87 = typeof renderStats === "function" ? renderStats : null;
+  if (oldRenderStatsV87 && !oldRenderStatsV87.__v87YakumanWrapped) {
+    renderStats = wrapYakumanRender(oldRenderStatsV87);
   }
 
   const oldRenderV87 = typeof render === "function" ? render : null;
   if (oldRenderV87 && !oldRenderV87.__v87YakumanWrapped) {
-    const wrapped = function(){
-      const result = oldRenderV87.apply(this, arguments);
-      collapseYakumanCells();
-      return result;
-    };
-    wrapped.__v87YakumanWrapped = true;
-    render = wrapped;
+    render = wrapYakumanRender(oldRenderV87);
   }
 
   document.addEventListener("click", (event) => {
