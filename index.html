@@ -5480,6 +5480,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
 
     function openMenu() {
       const backupButtonHtml = `<button data-action="backup" type="button">バックアップ</button>`;
+      const bonusInputButtonHtml = `<button data-action="bonusInput" type="button">チップ・焼き鳥・祝儀を記入</button>`;
       const finishGameButtonHtml = `<button data-action="finishGame" type="button">対局終了</button>`;
       const homeButtonHtml = `<button data-action="home" type="button">HOMEへ戻る</button>`;
       const active = activeViewId();
@@ -5503,7 +5504,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           <div class="fold-title">対局詳細の設定</div>
           <button data-action="settings" type="button">ルール設定・レート変更</button>
           <button data-action="input" type="button">次の対局を入力</button>
-          <button data-action="bonusInput" type="button">チップ・焼き鳥・祝儀を記入</button>
+          ${bonusInputButtonHtml}
           <button data-action="dateEdit" type="button">日付を変更</button>
           <button data-action="memoEdit" type="button">メモを編集</button>
           <button data-action="analysis" type="button">グラフを見る</button>
@@ -5553,7 +5554,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         sheet.innerHTML = `
           <div class="fold-title">入力ページの設定</div>
           <button data-action="toggleRulePanel" type="button">ルール設定を開閉</button>
-          <button data-action="bonusInput" type="button">チップ・焼き鳥・祝儀を記入</button>
+          ${bonusInputButtonHtml}
           <button data-action="fillRemaining" type="button">残り点を自動入力</button>
           <button data-action="resetInput" type="button">入力をリセット</button>
           <button data-action="detail" type="button">現在の対局詳細</button>
