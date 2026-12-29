@@ -5311,11 +5311,12 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       toast.timer = setTimeout(() => el.classList.remove(visibleClass), 1900);
     }
 
+    const confirmModalSelector = "#confirmModal";
     const confirmVisibleClass = "show";
     let confirmResolver = null;
 
     function dramaticConfirm({ title, message, html = "", warning = "", okLabel = "OK", cancelLabel = "キャンセル" }) {
-      const modal = $("#confirmModal");
+      const modal = $(confirmModalSelector);
       $("#confirmTitle").textContent = title;
       const messageElement = $("#confirmMessage");
       if (html) {
@@ -5339,7 +5340,7 @@ const PLAYER_AVATAR_IMAGES = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       if (!confirmResolver) return;
       const resolve = confirmResolver;
       confirmResolver = null;
-      const modal = $("#confirmModal");
+      const modal = $(confirmModalSelector);
       modal.classList.remove(confirmVisibleClass);
       setTimeout(() => {
         modal.hidden = true;
