@@ -20500,11 +20500,15 @@ body.stats-landscape-mode #statsView .stats-scroll{
     }
   }, true);
 
+  function renderActiveHistory104(){
+    if (document.querySelector("#historyView.view.active")) renderHistory104();
+  }
+
   const oldRender104 = typeof render === "function" ? render : null;
   if (oldRender104 && !oldRender104.__v104HistoryEditLastWinsWrapped) {
     const wrapped = function(){
       const result = oldRender104.apply(this, arguments);
-      if (document.querySelector("#historyView.view.active")) renderHistory104();
+      renderActiveHistory104();
       return result;
     };
     wrapped.__v104HistoryEditLastWinsWrapped = true;
@@ -20512,7 +20516,7 @@ body.stats-landscape-mode #statsView .stats-scroll{
   }
 
   setTimeout(() => {
-    if (document.querySelector("#historyView.view.active")) renderHistory104();
+    renderActiveHistory104();
   }, 0);
 })();
 </script>
