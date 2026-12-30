@@ -16801,6 +16801,17 @@ body.stats-landscape-mode #statsView .stat-cell{
     return clone;
   }
 
+  let safeTopProbe;
+  function getSafeTop(view) {
+    if (!safeTopProbe) {
+      safeTopProbe = document.createElement("div");
+      safeTopProbe.hidden = true;
+      safeTopProbe.style.paddingTop = "var(--v85-safe-top)";
+      view.appendChild(safeTopProbe);
+    }
+    return parseFloat(getComputedStyle(safeTopProbe).paddingTop) || 0;
+  }
+
   function hide(shell) {
     if (!shell) return;
     shell.classList.remove(VISIBLE_CLASS);
@@ -16824,7 +16835,8 @@ body.stats-landscape-mode #statsView .stat-cell{
     const headRect = head.getBoundingClientRect();
     const gridRect = grid.getBoundingClientRect();
 
-    const stickyTop = Math.max(0, Math.round(topbarRect.bottom));
+    const safeTop = getSafeTop(view);
+    const stickyTop = Math.max(safeTop, Math.round(topbarRect.bottom));
     const headHeight = Math.max(1, Math.round(headRect.height));
 
     /*
