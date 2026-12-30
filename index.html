@@ -21314,3 +21314,257 @@ function mjContextRules() {
 <!-- MJ-STATS A/G (approved 2026-11-01): auto-import script v122-photo-history removed. Data preserved verbatim in archive-embedded-history/v122-photo-history.html.txt. This placeholder is inert and is not loaded. -->
 
 <!-- MJ-STATS A/G (approved 2026-11-01): auto-import script v123-corrected-history removed. Data preserved verbatim in archive-embedded-history/v123-corrected-history.html.txt. This placeholder is inert and is not loaded. -->
+
+<script id="v125-wind-swap-bonus-records-fix">
+/* MJ-STATS v125 (2026-12-31): 東南西北入替と焼き鳥・連勝記録の保存不具合修正。
+   1) 風の入替はメンバー順序だけが変わる。同じ4人なら履歴保存を許可し、
+      各プレイヤーの数値は人について移動する（入替時に列ごと交換済み）。
+      別メンバーが混ざる場合は従来どおり中止する。
+   2) 履歴編集中に「対局終了」を押した場合も、焼き鳥・連勝記録を含む
+      編集内容を履歴へ保存してから終了する（記録が履歴に残らず消える問題）。
+   3) 履歴を開くとき、履歴側に記録が無くても、同じ対局の現在データや
+      ライブスナップショットに記録が残っていれば消さずに復元する。
+   4) 焼き鳥記録が無い旧履歴でも、保存済みの焼き鳥収支（roundExtras）が
+      あれば記録行にその金額を表示する（推測で記録は作らない）。
+   保存キー・計算式・デザインは変更しない。 */
+function mjSameMemberSet125(a, b) {
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length || !a.length) return false;
+  const rest = [...b];
+  for (const name of a) {
+    const i = rest.indexOf(name);
+    if (i < 0) return false;
+    rest.splice(i, 1);
+  }
+  return rest.length === 0;
+}
+function mjPermutation125(fromNames, toNames) {
+  // toNames[i] が fromNames の何番目か。同じメンバーでなければ null。
+  if (!mjSameMemberSet125(fromNames, toNames)) return null;
+  return toNames.map((name) => fromNames.indexOf(name));
+}
+function mjPermuteRow125(row, perm) {
+  if (!Array.isArray(row)) return row;
+  return perm.map((i) => row[i]);
+}
+function mjPermuteRecord125(record, perm) {
+  if (!record || typeof record !== "object") return record;
+  const out = { ...record };
+  ["selected", "income", "values", "chips", "yakitori", "shugi"].forEach((key) => {
+    if (Array.isArray(out[key])) out[key] = mjPermuteRow125(out[key], perm);
+  });
+  ["winner", "from", "dealer"].forEach((key) => {
+    if (Number.isInteger(out[key])) out[key] = perm.indexOf(out[key]);
+  });
+  return out;
+}
+function mjPermuteGame125(game, toNames) {
+  const perm = mjPermutation125(game && game.names, toNames);
+  if (!perm) return null;
+  const out = { ...game, names: [...toNames] };
+  ["score", "chips"].forEach((key) => { if (Array.isArray(out[key])) out[key] = mjPermuteRow125(out[key], perm); });
+  ["rounds", "roundChips", "roundEndPoints"].forEach((key) => {
+    if (Array.isArray(out[key])) out[key] = out[key].map((row) => mjPermuteRow125(row, perm));
+  });
+  if (Array.isArray(out.roundExtras)) {
+    out.roundExtras = out.roundExtras.map((extra) => {
+      if (!extra || typeof extra !== "object") return extra;
+      const e = { ...extra };
+      Object.keys(e).forEach((key) => { if (Array.isArray(e[key])) e[key] = mjPermuteRow125(e[key], perm); });
+      return e;
+    });
+  }
+  ["yakumanRecords", "yakitoriRecords", "streakRecords"].forEach((key) => {
+    if (Array.isArray(out[key])) out[key] = out[key].map((record) => mjPermuteRecord125(record, perm));
+  });
+  return out;
+}
+function mjYakitoriAggregate125(roundExtras, count) {
+  const total = Array.from({ length: count || 0 }, () => 0);
+  (Array.isArray(roundExtras) ? roundExtras : []).forEach((extra) => {
+    const row = extra && Array.isArray(extra.yakitori) ? extra.yakitori : [];
+    total.forEach((_, i) => { total[i] += Number(row[i] || 0); });
+  });
+  return total;
+}
+(function () {
+  if (window.__mahjongV125Installed) return;
+  window.__mahjongV125Installed = true;
+
+  function editingKeys125() {
+    return Object.keys(state).filter((key) => /^v\d+EditingHistory(Key|Date)$/.test(key) && state[key]);
+  }
+  function editingTarget125() {
+    const history = Array.isArray(state.history) ? state.history : [];
+    const keys = [state.v109EditingHistoryKey, state.v108EditingHistoryKey, state.v105EditingHistoryKey,
+      state.v104EditingHistoryKey, state.v103EditingHistoryKey, state.v101EditingHistoryKey].filter(Boolean);
+    let target = null;
+    if (keys.length && typeof historyEditGameKey === "function") {
+      target = history.find((game) => { try { return keys.includes(historyEditGameKey(game)); } catch (e) { return false; } }) || null;
+    }
+    if (!target && state.v58EditingHistoryDate) target = history.find((game) => game.date === state.v58EditingHistoryDate) || null;
+    return target;
+  }
+
+  // 1) 風入替（順序だけ変更）では履歴保存を中止しない。
+  const oldArchive125 = typeof archiveCurrentGame === "function" ? archiveCurrentGame : null;
+  if (oldArchive125 && !oldArchive125.__v125Wrapped) {
+    const wrappedArchive = function () {
+      try {
+        if (!editingKeys125().length || state.v59AllowHistoryWrite) {
+          const targets = (Array.isArray(state.history) ? state.history : []).filter((game) => game.date === state.date);
+          if (targets.length === 1 && mjSameMemberSet125(targets[0].names, state.players)
+              && JSON.stringify(targets[0].names) !== JSON.stringify(state.players)) {
+            // 同じ4人の順序変更。保存済みエントリを新しい席順に並べ替えてから
+            // 通常保存に渡す（数値は人について移動し、summary で置き換わる）。
+            const permuted = mjPermuteGame125(targets[0], state.players);
+            if (permuted) state.history = state.history.map((game) => game === targets[0] ? permuted : game);
+          }
+        }
+      } catch (e) {}
+      return oldArchive125.apply(this, arguments);
+    };
+    wrappedArchive.__v125Wrapped = true;
+    archiveCurrentGame = wrappedArchive;
+  }
+
+  // 履歴編集中に風を入れ替えた場合も、同じ4人なら保存できるようにする。
+  const oldSaveDraft125 = typeof v59SaveHistoryDraft === "function" ? v59SaveHistoryDraft : null;
+  if (oldSaveDraft125 && !oldSaveDraft125.__v125Wrapped) {
+    const wrappedSaveDraft = function () {
+      try {
+        const target = editingTarget125();
+        if (target && target.date === state.date && mjSameMemberSet125(target.names, state.players)
+            && JSON.stringify(target.names) !== JSON.stringify(state.players)) {
+          const permuted = mjPermuteGame125(target, state.players);
+          if (permuted) {
+            state.history = state.history.map((game) => game === target ? permuted : game);
+            if (typeof historyEditGameKey === "function") {
+              const newKey = historyEditGameKey(permuted);
+              ["v109EditingHistoryKey", "v108EditingHistoryKey", "v105EditingHistoryKey",
+               "v104EditingHistoryKey", "v103EditingHistoryKey", "v101EditingHistoryKey"].forEach((key) => {
+                if (state[key]) state[key] = newKey;
+              });
+            }
+          }
+        }
+      } catch (e) {}
+      return oldSaveDraft125.apply(this, arguments);
+    };
+    wrappedSaveDraft.__v125Wrapped = true;
+    v59SaveHistoryDraft = wrappedSaveDraft;
+  }
+
+  // 2) 履歴編集中の「対局終了」は、先に履歴へ保存してから終了する。
+  const oldFinish125 = typeof finishGame === "function" ? finishGame : null;
+  if (oldFinish125 && !oldFinish125.__v125Wrapped) {
+    const wrappedFinish = function () {
+      if (editingKeys125().length && typeof v59SaveHistoryDraft === "function") {
+        v59SaveHistoryDraft();
+        if (editingKeys125().length) {
+          // 保存できなかった場合は終了せず、記録を消さない。
+          if (typeof toast === "function") toast("履歴へ保存できなかったため、対局終了を中止しました");
+          return;
+        }
+      }
+      return oldFinish125.apply(this, arguments);
+    };
+    wrappedFinish.__v125Wrapped = true;
+    finishGame = wrappedFinish;
+  }
+
+  // 3) 履歴を開くとき、同じ対局の記録が現在データ／スナップショットに
+  //    残っていれば、履歴側に無くても消さずに復元する。
+  function snapshotCandidates125() {
+    const list = [];
+    if (state.v67LiveGameSnapshot) list.push(state.v67LiveGameSnapshot);
+    const bySeat = state.v73LiveBySeat;
+    if (bySeat && typeof bySeat === "object") Object.values(bySeat).forEach((snap) => { if (snap) list.push(snap); });
+    return list;
+  }
+  function restoreRecords125(before) {
+    const target = editingTarget125();
+    if (!target || target.date !== state.date) return false;
+    let changed = false;
+    [["yakitoriRecords", before.yakitoriRecords], ["streakRecords", before.streakRecords]].forEach(([key, beforeRecords]) => {
+      const gameRecords = Array.isArray(target[key]) ? target[key] : [];
+      const stateRecords = Array.isArray(state[key]) ? state[key] : [];
+      if (gameRecords.length && !stateRecords.length) {
+        const perm = mjPermutation125(target.names, state.players);
+        if (perm) { state[key] = gameRecords.map((r) => mjPermuteRecord125(JSON.parse(JSON.stringify(r)), perm)); changed = true; }
+        return;
+      }
+      if (gameRecords.length || stateRecords.length) return;
+      // 同じ日時・同じメンバーで記録が残っている候補だけを使う（推測しない）。
+      const sources = [];
+      if (before.date === state.date && mjSameMemberSet125(before.players, state.players) && beforeRecords && beforeRecords.length) {
+        sources.push({ names: before.players, records: beforeRecords });
+      }
+      snapshotCandidates125().forEach((snap) => {
+        const records = Array.isArray(snap[key]) ? snap[key] : [];
+        if (snap.date === state.date && records.length && mjSameMemberSet125(snap.players, state.players)) {
+          sources.push({ names: snap.players, records });
+        }
+      });
+      const source = sources[0];
+      if (!source) return;
+      const perm = mjPermutation125(source.names, state.players);
+      if (!perm) return;
+      const restored = source.records.map((r) => mjPermuteRecord125(JSON.parse(JSON.stringify(r)), perm));
+      state[key] = restored;
+      const permBack = mjPermutation125(state.players, target.names);
+      if (permBack) target[key] = restored.map((r) => mjPermuteRecord125(JSON.parse(JSON.stringify(r)), permBack));
+      changed = true;
+    });
+    if (changed) {
+      if (typeof save === "function") save();
+      if (typeof renderDetail === "function") { try { renderDetail(); } catch (e) {} }
+    }
+    return changed;
+  }
+  const oldShow125 = typeof show === "function" ? show : null;
+  if (oldShow125 && !oldShow125.__v125Wrapped) {
+    const wrappedShow = function (viewId) {
+      const before = {
+        date: state.date,
+        players: Array.isArray(state.players) ? [...state.players] : [],
+        yakitoriRecords: Array.isArray(state.yakitoriRecords) ? JSON.parse(JSON.stringify(state.yakitoriRecords)) : [],
+        streakRecords: Array.isArray(state.streakRecords) ? JSON.parse(JSON.stringify(state.streakRecords)) : []
+      };
+      const result = oldShow125.apply(this, arguments);
+      if (viewId === "detailView") {
+        try { restoreRecords125(before); } catch (e) {}
+        setTimeout(() => { try { restoreRecords125(before); } catch (e) {} }, 0);
+      }
+      return result;
+    };
+    wrappedShow.__v125Wrapped = true;
+    show = wrappedShow;
+  }
+
+  // 4) 焼き鳥記録が無い旧履歴でも、保存済み焼き鳥収支を記録行に表示する。
+  const oldRenderDetail125 = typeof renderDetail === "function" ? renderDetail : null;
+  if (oldRenderDetail125 && !oldRenderDetail125.__v125Wrapped) {
+    const wrappedRenderDetail = function () {
+      const result = oldRenderDetail125.apply(this, arguments);
+      try {
+        const records = Array.isArray(state.yakitoriRecords) ? state.yakitoriRecords : [];
+        if (!records.length) {
+          const aggregate = mjYakitoriAggregate125(state.roundExtras, (state.players || []).length);
+          if (aggregate.some((value) => value !== 0)) {
+            document.querySelectorAll("#detailBonusSummary .bonus-line").forEach((line) => {
+              const btn = line.querySelector("button");
+              if (!btn || btn.textContent.trim() !== "焼き鳥") return;
+              line.querySelectorAll("span").forEach((span, i) => {
+                if (i < aggregate.length) span.textContent = (typeof fmt === "function" ? fmt(aggregate[i]) : String(aggregate[i]));
+              });
+            });
+          }
+        }
+      } catch (e) {}
+      return result;
+    };
+    wrappedRenderDetail.__v125Wrapped = true;
+    renderDetail = wrappedRenderDetail;
+  }
+})();
+</script>
