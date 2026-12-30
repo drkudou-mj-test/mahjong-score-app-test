@@ -16805,8 +16805,8 @@ body.stats-landscape-mode #statsView .stat-cell{
   function getSafeTop(view) {
     if (!safeTopProbe) {
       safeTopProbe = document.createElement("div");
-      safeTopProbe.hidden = true;
-      safeTopProbe.style.paddingTop = "var(--v85-safe-top)";
+      safeTopProbe.setAttribute("aria-hidden", "true");
+      safeTopProbe.style.cssText = "position:fixed;top:-100px;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-top:var(--v85-safe-top);";
       view.appendChild(safeTopProbe);
     }
     return parseFloat(getComputedStyle(safeTopProbe).paddingTop) || 0;

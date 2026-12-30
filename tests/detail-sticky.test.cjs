@@ -7,7 +7,7 @@ const script = html.match(/<script id="v119-detail-sticky-player-header-script">
 
 test('detail header follows the bar, clears the safe area and hides on exit', () => {
   let active = true, top = 119, barBottom = 119, bottom = 900, inset = '59px', update;
-  const probe = {style: {}};
+  const probe = {style: {}, setAttribute() {}};
   const classes = new Set();
   const clone = {style: {}, classList: {add() {}}, removeAttribute() {}, querySelectorAll: () => []};
   const shell = {
@@ -26,7 +26,7 @@ test('detail header follows the bar, clears the safe area and hides on exit', ()
     window: {addEventListener() {}}, MutationObserver: class {observe() {}},
     getComputedStyle: el => ({
       getPropertyValue: () => 'env(safe-area-inset-top, 0px)',
-      paddingTop: el === probe && el.style.paddingTop === 'var(--v85-safe-top)' ? inset : '0px'
+      paddingTop: el === probe && String(el.style.cssText).includes('padding-top:var(--v85-safe-top)') ? inset : '0px'
     }),
     setTimeout: fn => fn(), requestAnimationFrame: fn => { update = fn; return 1; }
   });
